@@ -1,0 +1,9 @@
+{
+  "controller": "sog-cache",
+  "omitFromOverview": true,
+  "description": "管理场景缓存",
+  "methods": [
+    { "command": "status", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/sog-cache/status" } },
+    { "command": "ensure", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/sog-cache/ensure" } }
+  ]
+}

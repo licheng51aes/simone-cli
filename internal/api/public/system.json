@@ -1,0 +1,45 @@
+{
+  "controller": "system",
+  "description": "管理仿真系统配置",
+  "methods": [
+    {
+      "command": "health",
+      "requiresAuth": true,
+      "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/health" }
+    },
+    {
+      "command": "info",
+      "requiresAuth": true,
+      "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/system/info" }
+    },
+    {
+      "command": "env-presets",
+      "requiresAuth": true,
+      "openapi": {
+        "file": "api-task.json",
+        "method": "GET",
+        "path": "/api/system/envPresets"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "agent",
+      "description": "管理计算节点",
+      "methods": [
+        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/agent" } },
+        { "command": "get", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/agent/{id}" } },
+        { "command": "status", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/agent/status" } }
+      ]
+    },
+    {
+      "name": "worker",
+      "description": "管理 Worker",
+      "methods": [
+        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/worker" } },
+        { "command": "get", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/worker/{id}" } },
+        { "command": "metadata", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/worker/metadata" } }
+      ]
+    }
+  ]
+}

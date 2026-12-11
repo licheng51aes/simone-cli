@@ -1,0 +1,78 @@
+{
+  "controller": "asset",
+  "description": "资源管理",
+  "groups": [
+    {
+      "name": "static-scene",
+      "description": "静态场景资源",
+      "methods": [
+        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-scene.json", "method": "GET", "path": "/scene-assets" } },
+        { "command": "get", "requiresAuth": true, "openapi": { "file": "api-scene.json", "method": "GET", "path": "/scene-assets/{id}" } }
+      ]
+    },
+    {
+      "name": "replay",
+      "description": "Replay 场景资源",
+      "methods": [
+        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-scene.json", "method": "GET", "path": "/replay-assets" } },
+        { "command": "get", "requiresAuth": true, "openapi": { "file": "api-scene.json", "method": "GET", "path": "/replay-assets/{id}" } }
+      ]
+    },
+    {
+      "name": "map",
+      "description": "地图和地图分类",
+      "methods": [
+        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-case.json", "method": "GET", "path": "/maps" } },
+        { "command": "search", "requiresAuth": true, "openapi": { "file": "api-case.json", "method": "GET", "path": "/maps/search" } },
+        { "command": "count", "requiresAuth": true, "openapi": { "file": "api-case.json", "method": "GET", "path": "/maps/count" } },
+        { "command": "exists", "requiresAuth": true, "openapi": { "file": "api-case.json", "method": "GET", "path": "/maps/exists" } },
+        { "command": "get", "requiresAuth": true, "openapi": { "file": "api-case.json", "method": "GET", "path": "/maps/{id}" } },
+        { "command": "update", "requiresAuth": true, "openapi": { "file": "api-case.json", "method": "PATCH", "path": "/maps/{id}" } },
+        { "command": "trash", "requiresAuth": true, "openapi": { "file": "api-case.json", "method": "POST", "path": "/maps/trash" } },
+        { "command": "category-list", "requiresAuth": true, "openapi": { "file": "api-case.json", "method": "GET", "path": "/mapcategories" } },
+        { "command": "category-create", "requiresAuth": true, "openapi": { "file": "api-case.json", "method": "POST", "path": "/mapcategories" } },
+        { "command": "category-exists", "requiresAuth": true, "openapi": { "file": "api-case.json", "method": "GET", "path": "/mapcategories/exists" } },
+        { "command": "category-get", "requiresAuth": true, "openapi": { "file": "api-case.json", "method": "GET", "path": "/mapcategories/{id}" } },
+        { "command": "category-update", "requiresAuth": true, "openapi": { "file": "api-case.json", "method": "PATCH", "path": "/mapcategories/{id}" } },
+        { "command": "category-delete", "requiresAuth": true, "openapi": { "file": "api-case.json", "method": "DELETE", "path": "/mapcategories/{id}" } }
+      ]
+    },
+    {
+      "name": "model",
+      "description": "场景模型资源",
+      "methods": [
+        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-scene.json", "method": "GET", "path": "/model-assets" } },
+        { "command": "get", "requiresAuth": true, "openapi": { "file": "api-scene.json", "method": "GET", "path": "/model-assets/{id}" } }
+      ]
+    },
+    {
+      "name": "vehicle-model",
+      "description": "主车模型资源",
+      "methods": [
+        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-asset.json", "method": "GET", "path": "/assets", "fixedQuery": { "schema": "vehicleModel" } } }
+      ]
+    },
+    {
+      "name": "sensor",
+      "description": "主车传感器资源",
+      "methods": [
+        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-asset.json", "method": "GET", "path": "/assets", "fixedQuery": { "schema": "sensor", "vehicleOnly": "true" } } }
+      ]
+    },
+    {
+      "name": "dynamics",
+      "description": "主车动力学资源",
+      "methods": [
+        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-asset.json", "method": "GET", "path": "/assets", "fixedQuery": { "schema": "dynamics", "vehicleOnly": "true" } } }
+      ]
+    },
+    {
+      "name": "sync",
+      "description": "资源同步",
+      "methods": [
+        { "command": "status", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/rclone/status" } },
+        { "command": "start", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/rclone/sync" } }
+      ]
+    }
+  ]
+}

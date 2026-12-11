@@ -1,0 +1,9 @@
+{
+  "controller": "juicefs",
+  "omitFromOverview": true,
+  "description": "管理 JuiceFS 预热",
+  "methods": [
+    { "command": "status", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/juicefs/status" } },
+    { "command": "warmup", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/juicefs/warmup" } }
+  ]
+}

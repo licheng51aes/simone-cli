@@ -1,0 +1,9 @@
+{
+  "controller": "hil",
+  "description": "管理 HIL 设备",
+  "methods": [
+    { "command": "status", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/hilmanager/HILStatus" } },
+    { "command": "start", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/hilmanager/launchHILFacility" } },
+    { "command": "stop", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/hilmanager/stopHILFacility" } }
+  ]
+}

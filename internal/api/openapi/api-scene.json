@@ -1,0 +1,2307 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "scene-server",
+    "version": "0.0.1",
+    "description": "SimOne Scene Server",
+    "license": {
+      "name": "UNLICENSED"
+    },
+    "contact": {}
+  },
+  "servers": [
+    {
+      "url": "/api-scene"
+    }
+  ],
+  "security": [
+    {
+      "tokenAuth": []
+    }
+  ],
+  "paths": {
+    "/scene-assets": {
+      "get": {
+        "tags": [
+          "场景资产"
+        ],
+        "operationId": "ListSceneAssets",
+        "summary": "查询场景资产列表",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "description": "按资产 ID 搜索。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "description": "按名称搜索。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "资产状态，可重复。默认只返回 available。",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "description": "资产格式。",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "collectPlatform",
+            "in": "query",
+            "required": false,
+            "description": "采集平台。",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "trainModelFilter",
+            "in": "query",
+            "required": false,
+            "description": "训练模型。",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "semanticType",
+            "in": "query",
+            "required": false,
+            "description": "语义类型。",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "psnrMin",
+            "in": "query",
+            "required": false,
+            "description": "PSNR 下界。",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "psnrMax",
+            "in": "query",
+            "required": false,
+            "description": "PSNR 上界。",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "ssimMin",
+            "in": "query",
+            "required": false,
+            "description": "SSIM 下界。",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "ssimMax",
+            "in": "query",
+            "required": false,
+            "description": "SSIM 上界。",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "lpipsMin",
+            "in": "query",
+            "required": false,
+            "description": "LPIPS 下界。",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "lpipsMax",
+            "in": "query",
+            "required": false,
+            "description": "LPIPS 上界。",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "rawId",
+            "in": "query",
+            "required": false,
+            "description": "原始数据 ID。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rawDataName",
+            "in": "query",
+            "required": false,
+            "description": "原始数据名称。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "creator",
+            "in": "query",
+            "required": false,
+            "description": "创建者。",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "createTimeStart",
+            "in": "query",
+            "required": false,
+            "description": "创建时间起点（毫秒时间戳）。",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "createTimeEnd",
+            "in": "query",
+            "required": false,
+            "description": "创建时间终点（毫秒时间戳）。",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "updateTimeStart",
+            "in": "query",
+            "required": false,
+            "description": "更新时间起点（毫秒时间戳）。",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "updateTimeEnd",
+            "in": "query",
+            "required": false,
+            "description": "更新时间终点（毫秒时间戳）。",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": false,
+            "description": "任务 ID。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "description": "标签。",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "场景资产分页结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneAssetPage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scene-assets/{id}": {
+      "get": {
+        "tags": [
+          "场景资产"
+        ],
+        "operationId": "GetSceneAsset",
+        "summary": "获取场景资产详情",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "场景资产详情",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "asset": {
+                      "$ref": "#/components/schemas/SceneAssetItem"
+                    }
+                  },
+                  "required": [
+                    "asset"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scene-assets/batch-query": {
+      "post": {
+        "tags": [
+          "场景资产"
+        ],
+        "operationId": "BatchQuerySceneAssets",
+        "summary": "按 ID 批量查询场景资产",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "场景资产列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SceneAssetItem"
+                      }
+                    }
+                  },
+                  "required": [
+                    "list"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scene-assets/batch-delete": {
+      "post": {
+        "tags": [
+          "场景资产"
+        ],
+        "operationId": "DeleteSceneAssets",
+        "summary": "批量删除场景资产",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "删除结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scene-assets/batch-tags": {
+      "patch": {
+        "tags": [
+          "场景资产"
+        ],
+        "operationId": "UpdateSceneAssetTags",
+        "summary": "批量更新场景资产标签",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchTagsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "更新结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scene-assets/batch-status": {
+      "post": {
+        "tags": [
+          "场景资产"
+        ],
+        "operationId": "UpdateSceneAssetStatus",
+        "summary": "批量更新场景资产状态",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchStatusRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "更新结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scene-assets/{id}/update": {
+      "post": {
+        "tags": [
+          "场景资产"
+        ],
+        "operationId": "UpdateSceneAsset",
+        "summary": "更新场景资产",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/SceneAssetUpdateForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "更新结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/model-assets": {
+      "get": {
+        "tags": [
+          "模型资产"
+        ],
+        "operationId": "ListModelAssets",
+        "summary": "查询模型资产列表",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "description": "按资产 ID 搜索。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "description": "按名称搜索。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "资产状态，可重复。默认只返回 available。",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "description": "模型类型。",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "sourceType",
+            "in": "query",
+            "required": false,
+            "description": "来源方式。",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "semanticType",
+            "in": "query",
+            "required": false,
+            "description": "语义类型。",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "psnrMin",
+            "in": "query",
+            "required": false,
+            "description": "PSNR 下界。",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "psnrMax",
+            "in": "query",
+            "required": false,
+            "description": "PSNR 上界。",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "ssimMin",
+            "in": "query",
+            "required": false,
+            "description": "SSIM 下界。",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "ssimMax",
+            "in": "query",
+            "required": false,
+            "description": "SSIM 上界。",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "lpipsMin",
+            "in": "query",
+            "required": false,
+            "description": "LPIPS 下界。",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "lpipsMax",
+            "in": "query",
+            "required": false,
+            "description": "LPIPS 上界。",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "rawId",
+            "in": "query",
+            "required": false,
+            "description": "原始数据 ID。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rawDataName",
+            "in": "query",
+            "required": false,
+            "description": "原始数据名称。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "creator",
+            "in": "query",
+            "required": false,
+            "description": "创建者。",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "createTimeStart",
+            "in": "query",
+            "required": false,
+            "description": "创建时间起点（毫秒时间戳）。",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "createTimeEnd",
+            "in": "query",
+            "required": false,
+            "description": "创建时间终点（毫秒时间戳）。",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "updateTimeStart",
+            "in": "query",
+            "required": false,
+            "description": "更新时间起点（毫秒时间戳）。",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "updateTimeEnd",
+            "in": "query",
+            "required": false,
+            "description": "更新时间终点（毫秒时间戳）。",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": false,
+            "description": "任务 ID。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "description": "标签。",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "模型资产分页结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelAssetPage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/model-assets/{id}": {
+      "get": {
+        "tags": [
+          "模型资产"
+        ],
+        "operationId": "GetModelAsset",
+        "summary": "获取模型资产详情",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "模型资产详情",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "asset": {
+                      "$ref": "#/components/schemas/ModelAssetItem"
+                    }
+                  },
+                  "required": [
+                    "asset"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/model-assets/import": {
+      "post": {
+        "tags": [
+          "模型资产"
+        ],
+        "operationId": "ImportModelAsset",
+        "summary": "导入模型资产",
+        "description": "multipart 上传模型文件；geometrySize 为 JSON 字符串，tags 为逗号分隔字符串。",
+        "parameters": [
+          {
+            "name": "X-Username",
+            "in": "header",
+            "required": false,
+            "description": "操作用户 ID。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelImportForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "导入结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/model-assets/{id}/update": {
+      "post": {
+        "tags": [
+          "模型资产"
+        ],
+        "operationId": "UpdateModelAsset",
+        "summary": "更新模型资产",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelAssetUpdateForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "更新结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/model-assets/batch-delete": {
+      "post": {
+        "tags": [
+          "模型资产"
+        ],
+        "operationId": "DeleteModelAssets",
+        "summary": "批量删除模型资产",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "删除结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/model-assets/batch-tags": {
+      "patch": {
+        "tags": [
+          "模型资产"
+        ],
+        "operationId": "UpdateModelAssetTags",
+        "summary": "批量更新模型资产标签",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchTagsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "更新结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/model-assets/batch-status": {
+      "post": {
+        "tags": [
+          "模型资产"
+        ],
+        "operationId": "UpdateModelAssetStatus",
+        "summary": "批量更新模型资产状态",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchStatusRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "更新结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/replay-assets": {
+      "get": {
+        "tags": [
+          "回放资产"
+        ],
+        "operationId": "ListReplayAssets",
+        "summary": "查询回放资产列表",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "description": "按资产 ID 搜索。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "description": "按名称搜索。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "description": "回放格式。",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "description": "标签。",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "collectPlatform",
+            "in": "query",
+            "required": false,
+            "description": "采集平台。",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "creator",
+            "in": "query",
+            "required": false,
+            "description": "创建者。",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "rawId",
+            "in": "query",
+            "required": false,
+            "description": "原始数据 ID。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rawDataName",
+            "in": "query",
+            "required": false,
+            "description": "原始数据名称。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": false,
+            "description": "任务 ID。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "createTimeStart",
+            "in": "query",
+            "required": false,
+            "description": "创建时间起点（毫秒时间戳）。",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "createTimeEnd",
+            "in": "query",
+            "required": false,
+            "description": "创建时间终点（毫秒时间戳）。",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "updateTimeStart",
+            "in": "query",
+            "required": false,
+            "description": "更新时间起点（毫秒时间戳）。",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "updateTimeEnd",
+            "in": "query",
+            "required": false,
+            "description": "更新时间终点（毫秒时间戳）。",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "回放资产分页结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayAssetPage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/replay-assets/formats": {
+      "get": {
+        "tags": [
+          "回放资产"
+        ],
+        "operationId": "ListReplayFormats",
+        "summary": "查询回放格式字典",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "回放格式",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ReplayFormatOption"
+                      }
+                    }
+                  },
+                  "required": [
+                    "list"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/replay-assets/{id}": {
+      "get": {
+        "tags": [
+          "回放资产"
+        ],
+        "operationId": "GetReplayAsset",
+        "summary": "获取回放资产详情",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "回放资产详情",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayAssetItem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "回放资产"
+        ],
+        "operationId": "UpdateReplayAsset",
+        "summary": "更新回放资产",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplayAssetUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "更新结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneralResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/replay-assets/batch-delete": {
+      "post": {
+        "tags": [
+          "回放资产"
+        ],
+        "operationId": "DeleteReplayAssets",
+        "summary": "批量删除回放资产",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "删除成功"
+          }
+        }
+      }
+    },
+    "/replay-assets/batch-tags": {
+      "patch": {
+        "tags": [
+          "回放资产"
+        ],
+        "operationId": "UpdateReplayAssetTags",
+        "summary": "批量更新回放资产标签",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplayBatchTagsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "更新成功"
+          }
+        }
+      }
+    },
+    "/replay-assets/references": {
+      "post": {
+        "tags": [
+          "回放资产"
+        ],
+        "operationId": "CheckReplayAssetReferences",
+        "summary": "检查回放资产是否被引用",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "引用检查结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "任意一个资产被场景引用时为 true。",
+                  "properties": {
+                    "anyReferenced": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "anyReferenced"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scenes/{sceneId}/replay-preview": {
+      "get": {
+        "tags": [
+          "回放资产"
+        ],
+        "operationId": "GetReplayPreview",
+        "summary": "获取回放预览",
+        "parameters": [
+          {
+            "name": "sceneId",
+            "in": "path",
+            "required": true,
+            "description": "场景 ID。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "回放预览信息",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayPreview"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scene-processes/sceneCasedefRelationByMapId": {
+      "get": {
+        "tags": [
+          "场景资产"
+        ],
+        "operationId": "GetSceneByMapId",
+        "summary": "按地图查询关联场景",
+        "parameters": [
+          {
+            "name": "mapId",
+            "in": "query",
+            "required": true,
+            "description": "地图 ID。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "关联场景 ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sceneId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "sceneId"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tags/all-tags": {
+      "get": {
+        "tags": [
+          "标签"
+        ],
+        "operationId": "ListTags",
+        "summary": "查询标签树",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "标签树",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Tag"
+                      }
+                    }
+                  },
+                  "required": [
+                    "list"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "tokenAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "UserServer 签发的 token，以 Authorization: <token> 发送，不带 Bearer 前缀。"
+      }
+    },
+    "parameters": {
+      "ProjectId": {
+        "name": "projectId",
+        "in": "header",
+        "required": false,
+        "description": "项目 ID，缺省为 default。",
+        "schema": {
+          "type": "string",
+          "default": "default"
+        }
+      },
+      "Language": {
+        "name": "language",
+        "in": "header",
+        "required": false,
+        "description": "界面语言，例如 zh-Hans / en。",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Page": {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        }
+      },
+      "PageSize": {
+        "name": "pageSize",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 20
+        }
+      }
+    },
+    "schemas": {
+      "SceneAssetItem": {
+        "type": "object",
+        "description": "场景资产。",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "id_": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "assetType": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fileSize": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "createTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "updateTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "deleteTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "creator": {
+            "type": "string"
+          },
+          "fileCollection": {
+            "type": "string"
+          },
+          "thumbnailUrl": {
+            "type": "string"
+          },
+          "rawId": {
+            "type": "string"
+          },
+          "rawDataName": {
+            "type": "string"
+          },
+          "taskId": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "collectPlatform": {
+            "type": "string"
+          },
+          "remark": {
+            "type": "string"
+          },
+          "trainModel": {
+            "type": "string"
+          },
+          "trainModelVersion": {
+            "type": "string"
+          },
+          "trainParams": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "gaussianPoints": {
+            "type": "number"
+          },
+          "psnr": {
+            "type": "number"
+          },
+          "ssim": {
+            "type": "number"
+          },
+          "lpips": {
+            "type": "number"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": true
+      },
+      "ModelAssetItem": {
+        "type": "object",
+        "description": "模型资产。",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "id_": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "modelType": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "semanticType": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fileSize": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "createTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "updateTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "deleteTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "creator": {
+            "type": "string"
+          },
+          "fileCollection": {
+            "type": "string"
+          },
+          "thumbnailUrl": {
+            "type": "string"
+          },
+          "rawId": {
+            "type": "string"
+          },
+          "rawDataName": {
+            "type": "string"
+          },
+          "taskId": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "remark": {
+            "type": "string"
+          },
+          "sourceType": {
+            "type": "string"
+          },
+          "geometrySize": {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string"
+              },
+              "width": {
+                "type": "number"
+              },
+              "height": {
+                "type": "number"
+              },
+              "length": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": true
+          },
+          "psnr": {
+            "type": "number"
+          },
+          "ssim": {
+            "type": "number"
+          },
+          "lpips": {
+            "type": "number"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": true
+      },
+      "ReplayAssetItem": {
+        "type": "object",
+        "description": "回放资产。",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fileSize": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "folderSize": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "createTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "updateTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "creator": {
+            "type": "string"
+          },
+          "updater": {
+            "type": "string"
+          },
+          "fileCollection": {
+            "type": "string"
+          },
+          "fileUrl": {
+            "type": "string"
+          },
+          "thumbnailUrl": {
+            "type": "string"
+          },
+          "rawId": {
+            "type": "string"
+          },
+          "rawDataName": {
+            "type": "string"
+          },
+          "taskId": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "collectPlatform": {
+            "type": "string"
+          },
+          "remark": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": true
+      },
+      "ReplayFormatOption": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name"
+        ],
+        "additionalProperties": true
+      },
+      "ReplayPreview": {
+        "type": "object",
+        "properties": {
+          "canPreview": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "asset_deleted",
+              "asset_file_missing",
+              "source_deleted",
+              "not_visualizable",
+              "check_failed"
+            ]
+          },
+          "dataUrl": {
+            "type": "string"
+          },
+          "notice": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "canPreview",
+          "reason",
+          "dataUrl"
+        ],
+        "additionalProperties": true
+      },
+      "Tag": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Tag"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": true
+      },
+      "SceneAssetPage": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SceneAssetItem"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "page",
+          "pageSize",
+          "list"
+        ],
+        "additionalProperties": true
+      },
+      "ModelAssetPage": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModelAssetItem"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "page",
+          "pageSize",
+          "list"
+        ],
+        "additionalProperties": true
+      },
+      "ReplayAssetPage": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReplayAssetItem"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "page",
+          "pageSize",
+          "list"
+        ],
+        "additionalProperties": true
+      },
+      "IdsRequest": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "additionalProperties": true
+      },
+      "BatchTagsRequest": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "description": "null 表示清空标签。"
+          }
+        },
+        "required": [
+          "ids",
+          "tags"
+        ],
+        "additionalProperties": true
+      },
+      "ReplayBatchTagsRequest": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "ids",
+          "tags"
+        ],
+        "additionalProperties": true
+      },
+      "BatchStatusRequest": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ids",
+          "status"
+        ],
+        "additionalProperties": true
+      },
+      "ReplayAssetUpdate": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "remark": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "ResultResponse": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": true
+      },
+      "GeneralResponse": {
+        "type": "object",
+        "description": "通用写操作响应。",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      },
+      "ModelImportForm": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary"
+          },
+          "thumbnail": {
+            "type": "string",
+            "format": "binary"
+          },
+          "name": {
+            "type": "string"
+          },
+          "modelType": {
+            "type": "string",
+            "default": "3DGS"
+          },
+          "type": {
+            "type": "string"
+          },
+          "semanticType": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "geometrySize": {
+            "type": "string",
+            "description": "JSON 字符串，包含 length、width、height。"
+          },
+          "tags": {
+            "type": "string",
+            "description": "逗号分隔的标签。"
+          },
+          "remark": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "file",
+          "name"
+        ]
+      },
+      "SceneAssetUpdateForm": {
+        "type": "object",
+        "properties": {
+          "thumbnail": {
+            "type": "string",
+            "format": "binary"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "remark": {
+            "type": "string"
+          },
+          "collectPlatform": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "string",
+            "description": "逗号分隔的标签。"
+          }
+        }
+      },
+      "ModelAssetUpdateForm": {
+        "type": "object",
+        "properties": {
+          "thumbnail": {
+            "type": "string",
+            "format": "binary"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "remark": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "semanticType": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "geometrySize": {
+            "type": "string",
+            "description": "JSON 字符串，包含 length、width、height。"
+          },
+          "tags": {
+            "type": "string",
+            "description": "逗号分隔的标签。"
+          }
+        }
+      }
+    }
+  }
+}

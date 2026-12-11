@@ -1,0 +1,2684 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "data-server",
+    "version": "0.0.1",
+    "description": "SimOne Data Server",
+    "license": {
+      "name": "UNLICENSED"
+    },
+    "contact": {}
+  },
+  "servers": [
+    {
+      "url": "/api-case"
+    }
+  ],
+  "security": [
+    {
+      "tokenAuth": []
+    }
+  ],
+  "paths": {
+    "/cases": {
+      "get": {
+        "tags": [
+          "用例"
+        ],
+        "summary": "查询用例列表",
+        "description": "分页查询用例。filter 为 URI 编码后的 JSON（FilterParameter），可配合 page/pageSize/recursive 使用；suite 用于按用例集过滤。",
+        "operationId": "ListCases",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 20
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "FilterParameter 的 JSON 字符串，需要 encodeURIComponent。",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{\"categories\":[\"cat-1\"],\"keyword\":\"demo\",\"owner\":\"project\"}"
+          },
+          {
+            "name": "recursive",
+            "in": "query",
+            "description": "是否递归查询子分类。有关键字或多分类时为 true。",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "suite",
+            "in": "query",
+            "description": "按用例集过滤。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "用例分页结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CasePageResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/count": {
+      "get": {
+        "tags": [
+          "用例"
+        ],
+        "summary": "用例总数",
+        "operationId": "CountCases",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "总数",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "count"
+                  ],
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/exists": {
+      "get": {
+        "tags": [
+          "用例"
+        ],
+        "summary": "检查用例名称是否重复",
+        "operationId": "CaseNameExists",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "categoryId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "description": "重命名时排除自身。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "是否重复",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IsRepeatResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/ids": {
+      "get": {
+        "tags": [
+          "用例"
+        ],
+        "summary": "按分类查询用例 ID",
+        "operationId": "GetCaseIds",
+        "parameters": [
+          {
+            "name": "categoryIds",
+            "in": "query",
+            "description": "逗号分隔的分类 ID 列表。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "分类下的用例 ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseIdsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/tags": {
+      "get": {
+        "tags": [
+          "用例"
+        ],
+        "summary": "查询用例标签",
+        "operationId": "GetCaseTags",
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "标签列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TagsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/{id}": {
+      "get": {
+        "tags": [
+          "用例"
+        ],
+        "summary": "获取用例详情",
+        "operationId": "GetCase",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "用例详情",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseDefEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "用例不存在"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "用例"
+        ],
+        "summary": "更新用例定义",
+        "operationId": "UpdateCaseDef",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseDefUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "更新后的用例定义",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CaseDef"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/{id}/data": {
+      "get": {
+        "tags": [
+          "用例"
+        ],
+        "summary": "获取用例数据",
+        "operationId": "GetCaseData",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "keys",
+            "in": "query",
+            "description": "逗号分隔的字段名，只返回指定字段。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "用例数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseData"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/{id}/revisions": {
+      "get": {
+        "tags": [
+          "用例"
+        ],
+        "summary": "获取用例修订列表",
+        "operationId": "GetCaseRevisions",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "修订列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Revision"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/{id}/revisions/{revision}": {
+      "get": {
+        "tags": [
+          "用例"
+        ],
+        "summary": "获取指定修订",
+        "operationId": "GetCaseRevision",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "修订内容",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseRevisionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/batch": {
+      "post": {
+        "tags": [
+          "用例"
+        ],
+        "summary": "批量查询用例",
+        "operationId": "BatchGetCases",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseBatchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "用例列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseBatchResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/datas/batch": {
+      "post": {
+        "tags": [
+          "用例"
+        ],
+        "summary": "批量查询用例数据",
+        "operationId": "BatchGetCaseDatas",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseDataBatchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "用例数据列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseDataBatchResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/referenced": {
+      "post": {
+        "tags": [
+          "用例"
+        ],
+        "summary": "查询用例是否被引用",
+        "operationId": "IsCaseReferenced",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseReferencedRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "引用该用例的用例列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseDefList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/trash": {
+      "post": {
+        "tags": [
+          "用例"
+        ],
+        "summary": "删除用例（移入回收站）",
+        "operationId": "TrashCases",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseDeleteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "删除结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseDeleteResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/files/{fileId}": {
+      "get": {
+        "tags": [
+          "用例"
+        ],
+        "summary": "读取用例文件",
+        "description": "读取 casedef.file 指向的用例文件，例如 logsim 的 .traj。",
+        "operationId": "GetCaseFile",
+        "parameters": [
+          {
+            "name": "fileId",
+            "in": "path",
+            "required": true,
+            "description": "casedef.file 中的文件名部分，实际上是 /cases/files/<id>。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "文件文本内容",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "文件不存在"
+          }
+        }
+      }
+    },
+    "/categories": {
+      "get": {
+        "tags": [
+          "用例分类"
+        ],
+        "summary": "查询用例分类",
+        "operationId": "ListCaseCategories",
+        "parameters": [
+          {
+            "name": "withCases",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "owner",
+            "in": "query",
+            "description": "userId 或 project。",
+            "schema": {
+              "type": "string",
+              "default": "project"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "description": "用例类型，例如 openscenario。",
+            "schema": {
+              "type": "string",
+              "default": "openscenario"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "分类列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryListResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "用例分类"
+        ],
+        "summary": "新建用例分类",
+        "operationId": "CreateCaseCategory",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "新建结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryCreateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/categories/exists": {
+      "get": {
+        "tags": [
+          "用例分类"
+        ],
+        "summary": "检查分类名称是否重复",
+        "operationId": "CaseCategoryNameExists",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "是否重复",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IsRepeatResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/categories/move": {
+      "post": {
+        "tags": [
+          "用例分类"
+        ],
+        "summary": "移动用例分类",
+        "operationId": "MoveCaseCategory",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryMoveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "移动结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneralResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/categories/{id}": {
+      "get": {
+        "tags": [
+          "用例分类"
+        ],
+        "summary": "获取用例分类",
+        "operationId": "GetCaseCategory",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "分类详情",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Category"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "用例分类"
+        ],
+        "summary": "更新用例分类",
+        "operationId": "UpdateCaseCategory",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "更新后的分类",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategorySaveResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "用例分类"
+        ],
+        "summary": "删除用例分类",
+        "operationId": "DeleteCaseCategory",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "删除结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneralResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/maps": {
+      "get": {
+        "tags": [
+          "地图"
+        ],
+        "summary": "查询地图列表",
+        "operationId": "ListMaps",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "description": "按地图名称搜索。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "categories",
+            "in": "query",
+            "description": "逗号分隔的分类 ID。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "schema",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "clientId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "地图分页结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MapListResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/maps/search": {
+      "get": {
+        "tags": [
+          "地图"
+        ],
+        "summary": "搜索地图资产",
+        "description": "地图资产搜索接口。",
+        "operationId": "SearchMapAssets",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "description": "按名称搜索；keywordField 为 id 时改用 mapId，为 sceneAssetId 时改用 sceneAssetId。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mapId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sceneAssetId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mapType",
+            "in": "query",
+            "description": "地图格式，多值用逗号连接。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sourceId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sourceName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "description": "创建者 ID，多值用逗号连接。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAfter",
+            "in": "query",
+            "description": "创建时间下界（毫秒时间戳）。",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "createBefore",
+            "in": "query",
+            "description": "创建时间上界（毫秒时间戳）。",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "updateAfter",
+            "in": "query",
+            "description": "更新时间下界（毫秒时间戳）。",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "updateBefore",
+            "in": "query",
+            "description": "更新时间上界（毫秒时间戳）。",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "taskId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "description": "标签，多值用逗号连接。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "categories",
+            "in": "query",
+            "description": "分类，默认 customized。",
+            "schema": {
+              "type": "string",
+              "default": "customized"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "地图搜索结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MapSearchResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/maps/count": {
+      "get": {
+        "tags": [
+          "地图"
+        ],
+        "summary": "地图总数",
+        "operationId": "CountMaps",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "总数",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "count"
+                  ],
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/maps/exists": {
+      "get": {
+        "tags": [
+          "地图"
+        ],
+        "summary": "检查地图名称是否重复",
+        "operationId": "MapNameExists",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "description": "重命名时排除自身。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "是否重复",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IsRepeatResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/maps/{id}": {
+      "get": {
+        "tags": [
+          "地图"
+        ],
+        "summary": "获取地图详情",
+        "operationId": "GetMap",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "地图详情",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MapEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "地图不存在"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "地图"
+        ],
+        "summary": "更新地图",
+        "operationId": "UpdateMap",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MapUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "更新结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneralResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/maps/trash": {
+      "post": {
+        "tags": [
+          "地图"
+        ],
+        "summary": "删除地图（移入回收站）",
+        "operationId": "TrashMaps",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MapTrashRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "删除结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneralResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/maps/xodrs/{id}": {
+      "get": {
+        "tags": [
+          "地图"
+        ],
+        "summary": "下载地图 XODR",
+        "description": "路径中的 {id} 为带扩展名的地图文件名，例如 /maps/xodrs/map-1.xodr。",
+        "operationId": "DownloadMapXodr",
+        "security": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "带扩展名的地图文件名，例如 <mapId>.xodr。",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "XODR 文件",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "地图文件不存在"
+          }
+        }
+      }
+    },
+    "/maps/thumbnails/{fileName}": {
+      "get": {
+        "tags": [
+          "地图"
+        ],
+        "summary": "获取地图缩略图",
+        "description": "实际请求形如 /maps/thumbnails/<mapId>.png。",
+        "operationId": "GetMapThumbnail",
+        "security": [],
+        "parameters": [
+          {
+            "name": "fileName",
+            "in": "path",
+            "required": true,
+            "description": "<mapId>.png",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "PNG 图片",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "缩略图不存在"
+          }
+        }
+      }
+    },
+    "/maps/baseimage/{id}/{layer}": {
+      "get": {
+        "tags": [
+          "地图"
+        ],
+        "summary": "获取地图底图",
+        "description": "获取地图底图，layer 取 default 或具体图层名。",
+        "operationId": "GetMapBaseImage",
+        "security": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "layer",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "default"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "底图图片",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "底图不存在"
+          }
+        }
+      }
+    },
+    "/mapcategories": {
+      "get": {
+        "tags": [
+          "地图分类"
+        ],
+        "summary": "查询地图分类",
+        "operationId": "ListMapCategories",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "地图分类列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MapCategoryListResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "地图分类"
+        ],
+        "summary": "新建地图分类",
+        "operationId": "CreateMapCategory",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "新建结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryCreateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mapcategories/exists": {
+      "get": {
+        "tags": [
+          "地图分类"
+        ],
+        "summary": "检查地图分类名称是否重复",
+        "operationId": "MapCategoryNameExists",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "parentId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "是否重复",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IsRepeatResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mapcategories/{id}": {
+      "get": {
+        "tags": [
+          "地图分类"
+        ],
+        "summary": "获取地图分类",
+        "operationId": "GetMapCategory",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "地图分类详情",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MapCategory"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "地图分类"
+        ],
+        "summary": "更新地图分类",
+        "operationId": "UpdateMapCategory",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "更新后的分类",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategorySaveResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "地图分类"
+        ],
+        "summary": "删除地图分类",
+        "operationId": "DeleteMapCategory",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "删除结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneralResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "tokenAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "UserServer 签发的 token，以 Authorization: <token> 发送，不带 Bearer 前缀。"
+      }
+    },
+    "parameters": {
+      "ProjectId": {
+        "name": "projectId",
+        "in": "header",
+        "required": false,
+        "description": "项目 ID，缺省为 default。",
+        "schema": {
+          "type": "string",
+          "default": "default"
+        }
+      },
+      "Language": {
+        "name": "language",
+        "in": "header",
+        "required": false,
+        "description": "界面语言，例如 zh-Hans / en。",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Page": {
+        "name": "page",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        }
+      },
+      "PageSize": {
+        "name": "pageSize",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 20
+        }
+      }
+    },
+    "schemas": {
+      "Revision": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "memo": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "CaseDef": {
+        "type": "object",
+        "description": "用例定义。列出常用字段，其余字段透传。",
+        "required": [
+          "id",
+          "name",
+          "mapId"
+        ],
+        "properties": {
+          "schema": {
+            "type": "string",
+            "example": "casedef"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "created": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "lastModified": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "createUsername": {
+            "type": "string"
+          },
+          "updateUsername": {
+            "type": "string"
+          },
+          "opponent": {
+            "type": "string",
+            "description": "智能体/场景类型，例如 openscenario、worldsim、logsim。"
+          },
+          "originalOpponent": {
+            "type": "string"
+          },
+          "categoryId": {
+            "type": "string"
+          },
+          "mapId": {
+            "type": "string"
+          },
+          "mapName": {
+            "type": "string"
+          },
+          "vehicles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "vehicleId": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          },
+          "thumbnail": {
+            "type": "string"
+          },
+          "builtIn": {
+            "type": "boolean"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": "string"
+          },
+          "caseType": {
+            "type": "string",
+            "enum": [
+              "worldsim",
+              "logsim",
+              "logreplay"
+            ]
+          },
+          "agentEnabled": {
+            "type": "boolean"
+          },
+          "sceneAssetId": {
+            "type": "string",
+            "nullable": true
+          },
+          "sceneAssetName": {
+            "type": "string",
+            "nullable": true
+          },
+          "sceneAssetType": {
+            "type": "string",
+            "nullable": true
+          },
+          "sourceId": {
+            "type": "string"
+          },
+          "sourceMethod": {
+            "type": "string"
+          },
+          "sourceName": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string",
+            "description": "用例文件路径，例如 /cases/files/<id>。"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Revision"
+          }
+        },
+        "additionalProperties": true
+      },
+      "CaseData": {
+        "type": "object",
+        "description": "用例运行数据。字段随用例类型变化。",
+        "properties": {
+          "schema": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "mapId": {
+            "type": "string"
+          },
+          "vehicles": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "environments": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "algorithms": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "routes": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "CaseDefEnvelope": {
+        "type": "object",
+        "description": "用例详情外层，业务数据在 data 中。",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/CaseDef"
+          },
+          "builtIn": {
+            "type": "boolean"
+          },
+          "lastModified": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": true
+      },
+      "CaseDefList": {
+        "type": "object",
+        "properties": {
+          "byId": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CaseDef"
+            }
+          },
+          "allIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "CasePageResponse": {
+        "type": "object",
+        "required": [
+          "page",
+          "total",
+          "caseDefs"
+        ],
+        "properties": {
+          "page": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "caseDefs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CaseDefEnvelope"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "CaseIdsResponse": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "caseDefIds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "casedefId": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "CaseBatchRequest": {
+        "type": "object",
+        "required": [
+          "ids"
+        ],
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100
+          },
+          "withoutData": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "CaseBatchResponse": {
+        "type": "object",
+        "properties": {
+          "caseDefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "caseDef": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CaseDef"
+                    },
+                    "sceneAssetId": {
+                      "type": "string"
+                    },
+                    "sceneAssetName": {
+                      "type": "string"
+                    },
+                    "sceneAssetType": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "CaseDataBatchRequest": {
+        "type": "object",
+        "required": [
+          "ids"
+        ],
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100
+          },
+          "keys": {
+            "type": "string",
+            "description": "逗号分隔的字段名。"
+          }
+        },
+        "additionalProperties": true
+      },
+      "CaseDataBatchResponse": {
+        "type": "object",
+        "properties": {
+          "caseDatas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CaseData"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "CaseReferencedRequest": {
+        "type": "object",
+        "required": [
+          "id",
+          "filter"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "filter": {
+            "type": "string",
+            "enum": [
+              "mapId",
+              "vehicleId",
+              "rawId"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "CaseDeleteRequest": {
+        "type": "object",
+        "required": [
+          "ids"
+        ],
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "opponent": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "CaseDeleteResponse": {
+        "type": "object",
+        "properties": {
+          "deletedIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "CaseDefUpdateRequest": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Partial<CaseDef>"
+          },
+          "needRefresh": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      },
+      "CaseRevisionResponse": {
+        "type": "object",
+        "properties": {
+          "casedef": {
+            "$ref": "#/components/schemas/CaseDef"
+          },
+          "casedata": {
+            "$ref": "#/components/schemas/CaseData"
+          }
+        },
+        "additionalProperties": true
+      },
+      "TagsResponse": {
+        "type": "object",
+        "properties": {
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "Category": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "schema": {
+            "type": "string",
+            "example": "category"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "created": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "lastModified": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "parentId": {
+            "type": "string",
+            "description": "根分类为 null 或空串。"
+          },
+          "caseIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "builtIn": {
+            "type": "boolean"
+          },
+          "external": {
+            "type": "boolean"
+          },
+          "owner": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "CategoryListResponse": {
+        "type": "object",
+        "required": [
+          "categories"
+        ],
+        "properties": {
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "CategoryCreateRequest": {
+        "type": "object",
+        "required": [
+          "parentId",
+          "name"
+        ],
+        "properties": {
+          "parentId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "categoryType": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "CategoryCreateResponse": {
+        "type": "object",
+        "properties": {
+          "categoryId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "CategoryUpdateRequest": {
+        "type": "object",
+        "description": "Partial<Category>，按需传 name、parentId 等字段。",
+        "additionalProperties": true
+      },
+      "CategorySaveResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Category"
+          }
+        },
+        "additionalProperties": true
+      },
+      "CategoryMoveRequest": {
+        "type": "object",
+        "required": [
+          "dragId",
+          "dropId",
+          "state"
+        ],
+        "properties": {
+          "dragId": {
+            "type": "string"
+          },
+          "dropId": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "inside"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "MapCategory": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "schema": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "created": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "lastModified": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "parentId": {
+            "type": "string"
+          },
+          "builtIn": {
+            "type": "boolean"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "locked": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      },
+      "MapCategoryListResponse": {
+        "type": "object",
+        "required": [
+          "categories"
+        ],
+        "properties": {
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MapCategory"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "Map": {
+        "type": "object",
+        "description": "地图定义。字段随地图类型变化。",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "schema": {
+            "type": "string",
+            "example": "map"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "thumbnail": {
+            "type": "string"
+          },
+          "builtIn": {
+            "type": "boolean"
+          },
+          "format": {
+            "type": "string",
+            "example": ".xodr"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number"
+          },
+          "proj": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "background": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "sceneAssetId": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": true
+      },
+      "MapEnvelope": {
+        "type": "object",
+        "description": "地图详情/列表项外层，业务数据在 data 中。",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Map"
+          },
+          "builtIn": {
+            "type": "boolean"
+          },
+          "lastModified": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": true
+      },
+      "MapSearchItem": {
+        "type": "object",
+        "description": "地图搜索项，包含顶层元数据与 data。",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "id_": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "mapType": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "builtIn": {
+            "type": "boolean"
+          },
+          "created": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "lastModified": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Map"
+          }
+        },
+        "additionalProperties": true
+      },
+      "MapListResponse": {
+        "type": "object",
+        "required": [
+          "page",
+          "total",
+          "maps"
+        ],
+        "properties": {
+          "page": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "maps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MapEnvelope"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "MapSearchResponse": {
+        "type": "object",
+        "required": [
+          "page",
+          "total",
+          "maps"
+        ],
+        "properties": {
+          "page": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "maps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MapSearchItem"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "MapUpdateRequest": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Partial<Map>"
+          },
+          "needRefresh": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      },
+      "MapTrashRequest": {
+        "type": "object",
+        "required": [
+          "ids"
+        ],
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "IsRepeatResponse": {
+        "type": "object",
+        "required": [
+          "isRepeat"
+        ],
+        "properties": {
+          "isRepeat": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      },
+      "GeneralResponse": {
+        "type": "object",
+        "description": "通用写操作响应。",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "description": "错误响应，不同部署可能返回 code/msg/message/error 之一。",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "controller": "evaluation",
+  "description": "评测管理",
+  "groups": [
+    {
+      "name": "preset",
+      "description": "评测预设",
+      "methods": [
+        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-evaluation.json", "method": "GET", "path": "/presets/all" } },
+        { "command": "get", "requiresAuth": true, "openapi": { "file": "api-evaluation.json", "method": "GET", "path": "/presets/{id}" } }
+      ]
+    },
+    {
+      "name": "operator",
+      "description": "评测算子与镜像",
+      "methods": [
+        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-evaluation.json", "method": "GET", "path": "/algorithms/all" } },
+        { "command": "images", "requiresAuth": true, "openapi": { "file": "api-evaluation.json", "method": "GET", "path": "/images" } }
+      ]
+    },
+    {
+      "name": "suite",
+      "description": "评测用例集",
+      "methods": [
+        { "command": "get", "requiresAuth": true, "openapi": { "file": "api-evaluation.json", "method": "GET", "path": "/suites/{id}" } }
+      ]
+    }
+  ]
+}

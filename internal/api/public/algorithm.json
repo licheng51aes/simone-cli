@@ -1,0 +1,8 @@
+{
+  "controller": "algorithm",
+  "description": "查询算法",
+  "methods": [
+    { "command": "list", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/algorithms" } },
+    { "command": "exists", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/algorithms/exist" } }
+  ]
+}

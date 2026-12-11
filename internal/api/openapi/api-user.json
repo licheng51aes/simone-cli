@@ -1,0 +1,8957 @@
+{
+	"openapi": "3.0.0",
+	"components": {
+		"examples": {},
+		"headers": {},
+		"parameters": {},
+		"requestBodies": {},
+		"responses": {},
+		"schemas": {
+			"HasAuthorityResponse": {
+				"properties": {
+					"permitted": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"permitted"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"AssetPermissionResponse": {
+				"properties": {
+					"permission": {
+						"properties": {
+							"permit": {
+								"anyOf": [
+									{
+										"items": {
+											"type": "string"
+										},
+										"type": "array"
+									},
+									{
+										"type": "string",
+										"enum": [
+											"all"
+										]
+									}
+								]
+							},
+							"visible": {
+								"anyOf": [
+									{
+										"items": {
+											"type": "string"
+										},
+										"type": "array"
+									},
+									{
+										"type": "string",
+										"enum": [
+											"all"
+										]
+									}
+								]
+							}
+						},
+						"type": "object"
+					}
+				},
+				"type": "object",
+				"additionalProperties": true
+			},
+			"MaxPermissionResponse": {
+				"properties": {
+					"max": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"max"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Build": {
+				"properties": {
+					"url": {
+						"type": "string"
+					},
+					"publishTime": {
+						"type": "number",
+						"format": "double"
+					},
+					"releaseNotes": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"id": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"url",
+					"publishTime",
+					"version",
+					"id"
+				],
+				"type": "object"
+			},
+			"BuildListResponse": {
+				"properties": {
+					"list": {
+						"items": {
+							"$ref": "#/components/schemas/Build"
+						},
+						"type": "array"
+					},
+					"page": {
+						"type": "number",
+						"format": "double"
+					},
+					"pageSize": {
+						"type": "number",
+						"format": "double"
+					},
+					"total": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"list",
+					"page",
+					"pageSize",
+					"total"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"BuildLatestResponse": {
+				"properties": {
+					"build": {
+						"$ref": "#/components/schemas/Build"
+					}
+				},
+				"type": "object",
+				"additionalProperties": true
+			},
+			"BuildOneResponse": {
+				"properties": {
+					"build": {
+						"$ref": "#/components/schemas/Build"
+					}
+				},
+				"required": [
+					"build"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"BuildCreateResponse": {
+				"properties": {
+					"id": {
+						"type": "number",
+						"format": "double"
+					},
+					"version": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"version"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"BuildUpsertBody": {
+				"properties": {
+					"version": {
+						"type": "string"
+					},
+					"url": {
+						"type": "string"
+					},
+					"publishTime": {
+						"type": "number",
+						"format": "double"
+					},
+					"releaseNotes": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"version",
+					"url",
+					"publishTime"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"BuildUpdateResponse": {
+				"properties": {
+					"id": {
+						"type": "number",
+						"format": "double"
+					},
+					"version": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"version"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Partial_BuildUpsertBody_": {
+				"properties": {
+					"version": {
+						"type": "string"
+					},
+					"url": {
+						"type": "string"
+					},
+					"publishTime": {
+						"type": "number",
+						"format": "double"
+					},
+					"releaseNotes": {
+						"type": "string"
+					}
+				},
+				"type": "object",
+				"description": "Make all properties in T optional"
+			},
+			"BuildDeleteResponse": {
+				"properties": {
+					"version": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"version"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"CliAuthStartResponse": {
+				"properties": {
+					"deviceCode": {
+						"type": "string"
+					},
+					"userCode": {
+						"type": "string"
+					},
+					"expiresIn": {
+						"type": "number",
+						"format": "double",
+						"description": "device_code / user_code 的有效期（秒）"
+					},
+					"interval": {
+						"type": "number",
+						"format": "double",
+						"description": "轮询的最小间隔（秒）"
+					}
+				},
+				"required": [
+					"deviceCode",
+					"userCode",
+					"expiresIn",
+					"interval"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"CliAuthStartRequest": {
+				"properties": {
+					"clientName": {
+						"type": "string",
+						"description": "CLI 上报的名称（如 \"simone-cli @ HOSTNAME\"），仅用于确认页与设备列表展示"
+					}
+				},
+				"type": "object",
+				"additionalProperties": true
+			},
+			"CliAuthTokenStatus": {
+				"type": "string",
+				"enum": [
+					"pending",
+					"slow_down",
+					"approved",
+					"denied",
+					"expired"
+				]
+			},
+			"CliAuthTokenResponse": {
+				"properties": {
+					"status": {
+						"$ref": "#/components/schemas/CliAuthTokenStatus"
+					},
+					"token": {
+						"type": "string",
+						"description": "仅 approved 时返回，且只返回一次"
+					},
+					"interval": {
+						"type": "number",
+						"format": "double",
+						"description": "pending / slow_down 时返回当前应使用的轮询间隔（秒）"
+					}
+				},
+				"required": [
+					"status"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"CliAuthTokenRequest": {
+				"properties": {
+					"deviceCode": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"deviceCode"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"CliAuthPreviewResponse": {
+				"properties": {
+					"found": {
+						"type": "boolean"
+					},
+					"clientName": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "number",
+						"format": "double"
+					},
+					"expiresAt": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"found"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"CliAuthPreviewRequest": {
+				"properties": {
+					"userCode": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"userCode"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"CliAuthResultResponse": {
+				"properties": {
+					"success": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"success"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"CliAuthApproveRequest": {
+				"properties": {
+					"userCode": {
+						"type": "string"
+					},
+					"approve": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"userCode",
+					"approve"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"BaseResponse": {
+				"properties": {},
+				"type": "object",
+				"additionalProperties": true
+			},
+			"LimitConfig": {
+				"properties": {
+					"sensor": {
+						"type": "number",
+						"format": "double"
+					},
+					"map": {
+						"type": "number",
+						"format": "double"
+					},
+					"vehicle": {
+						"type": "number",
+						"format": "double"
+					},
+					"drivenData": {
+						"type": "number",
+						"format": "double"
+					},
+					"case": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Authority": {
+				"properties": {
+					"builtIn": {
+						"items": {
+							"type": "number",
+							"format": "double"
+						},
+						"type": "array"
+					},
+					"own": {
+						"items": {
+							"type": "number",
+							"format": "double"
+						},
+						"type": "array"
+					},
+					"others": {
+						"items": {
+							"type": "number",
+							"format": "double"
+						},
+						"type": "array"
+					},
+					"canNotModifySuperior": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"builtIn",
+					"own",
+					"others"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"CaseAuthority": {
+				"properties": {
+					"query": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"export": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"import": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"run": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"delete": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"edit": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"rename": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"new": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"copy": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"move": {
+						"$ref": "#/components/schemas/Authority"
+					}
+				},
+				"required": [
+					"query",
+					"export",
+					"import",
+					"run",
+					"delete",
+					"edit",
+					"rename",
+					"new",
+					"copy",
+					"move"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"CategoryAuthority": {
+				"properties": {
+					"query": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"delete": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"rename": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"new": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"move": {
+						"$ref": "#/components/schemas/Authority"
+					}
+				},
+				"required": [
+					"query",
+					"delete",
+					"rename",
+					"new",
+					"move"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"SuiteAuthority": {
+				"properties": {
+					"run": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"query": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"delete": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"rename": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"new": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"move": {
+						"$ref": "#/components/schemas/Authority"
+					}
+				},
+				"required": [
+					"run",
+					"query",
+					"delete",
+					"rename",
+					"new",
+					"move"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"AssetAuthority": {
+				"properties": {
+					"query": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"export": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"import": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"delete": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"edit": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"rename": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"new": {
+						"$ref": "#/components/schemas/Authority"
+					},
+					"copy": {
+						"$ref": "#/components/schemas/Authority"
+					}
+				},
+				"required": [
+					"query",
+					"export",
+					"import",
+					"delete",
+					"edit",
+					"rename",
+					"new",
+					"copy"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"AuthorityConfig": {
+				"properties": {
+					"case": {
+						"$ref": "#/components/schemas/CaseAuthority"
+					},
+					"category": {
+						"$ref": "#/components/schemas/CategoryAuthority"
+					},
+					"mapCategory": {
+						"$ref": "#/components/schemas/CategoryAuthority"
+					},
+					"suite": {
+						"$ref": "#/components/schemas/SuiteAuthority"
+					},
+					"asset": {
+						"$ref": "#/components/schemas/AssetAuthority"
+					}
+				},
+				"required": [
+					"case",
+					"category",
+					"mapCategory",
+					"suite",
+					"asset"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Department": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"parentId": {
+						"type": "string"
+					},
+					"index": {
+						"type": "number",
+						"format": "double"
+					},
+					"locked": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"id",
+					"name"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"DepartmentList": {
+				"properties": {
+					"byId": {
+						"properties": {},
+						"additionalProperties": {
+							"$ref": "#/components/schemas/Department"
+						},
+						"type": "object"
+					},
+					"allIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"byId",
+					"allIds"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"GeneralResponse": {
+				"properties": {
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"DepartmentCreateRequest": {
+				"properties": {
+					"parentId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"parentId",
+					"name"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"IsRepeatResponse": {
+				"properties": {
+					"isRepeat": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"isRepeat"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"IsRepeatRequest": {
+				"properties": {
+					"categoryId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"id": {
+						"type": "string"
+					},
+					"type": {
+						"type": "string"
+					},
+					"isProjectItem": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"name"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Partial_Department_": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"parentId": {
+						"type": "string"
+					},
+					"index": {
+						"type": "number",
+						"format": "double"
+					},
+					"locked": {
+						"type": "boolean"
+					}
+				},
+				"type": "object",
+				"description": "Make all properties in T optional"
+			},
+			"DepartmentSaveResponse": {
+				"properties": {
+					"data": {
+						"$ref": "#/components/schemas/Partial_Department_"
+					}
+				},
+				"required": [
+					"data"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"DepartmentSaveRequest": {
+				"properties": {
+					"data": {
+						"$ref": "#/components/schemas/Partial_Department_"
+					},
+					"userIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"delete": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"data"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"DepartmentDeleteResponse": {
+				"properties": {
+					"ids": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"ids"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"DepartmentDeleteRequest": {
+				"properties": {
+					"ids": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"ids"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"CategoryMoveResponse": {
+				"properties": {},
+				"type": "object",
+				"additionalProperties": true
+			},
+			"CategoryMoveRequest": {
+				"properties": {
+					"dragId": {
+						"type": "string"
+					},
+					"dropId": {
+						"type": "string"
+					},
+					"state": {
+						"type": "string",
+						"enum": [
+							"up",
+							"down",
+							"inside"
+						]
+					},
+					"opponent": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"dragId",
+					"dropId",
+					"state"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"HealthResponse": {
+				"properties": {
+					"message": {
+						"type": "string"
+					},
+					"current": {
+						"type": "number",
+						"format": "double"
+					},
+					"maximum": {
+						"type": "number",
+						"format": "double"
+					},
+					"version": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"version"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ReadinessResponse": {
+				"properties": {
+					"ready": {
+						"type": "boolean"
+					},
+					"checks": {
+						"properties": {
+							"redis": {
+								"type": "string"
+							},
+							"db": {
+								"type": "string"
+							},
+							"stage": {
+								"type": "string"
+							}
+						},
+						"required": [
+							"redis",
+							"db",
+							"stage"
+						],
+						"type": "object"
+					}
+				},
+				"required": [
+					"ready",
+					"checks"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Pick_Integration.Exclude_keyofIntegration.category__": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"webhook": {
+						"type": "string"
+					},
+					"secret": {
+						"type": "string"
+					},
+					"remark": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"webhook",
+					"secret"
+				],
+				"type": "object",
+				"description": "From T, pick a set of properties whose keys are in the union K"
+			},
+			"Omit_Integration.category_": {
+				"$ref": "#/components/schemas/Pick_Integration.Exclude_keyofIntegration.category__",
+				"description": "Construct a type with the properties of T except for those in type K."
+			},
+			"IntegrationControllerListItem": {
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/Omit_Integration.category_"
+					},
+					{
+						"properties": {
+							"category": {
+								"type": "string"
+							}
+						},
+						"required": [
+							"category"
+						],
+						"type": "object"
+					}
+				]
+			},
+			"IntegrationControllerListResponse": {
+				"properties": {
+					"list": {
+						"items": {
+							"$ref": "#/components/schemas/IntegrationControllerListItem"
+						},
+						"type": "array"
+					},
+					"page": {
+						"type": "number",
+						"format": "double"
+					},
+					"pageSize": {
+						"type": "number",
+						"format": "double"
+					},
+					"total": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"list",
+					"page",
+					"pageSize",
+					"total"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Dingtalk": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"category": {
+						"type": "string",
+						"enum": [
+							"dingtalk"
+						],
+						"nullable": false
+					},
+					"remark": {
+						"type": "string"
+					},
+					"webhook": {
+						"type": "string"
+					},
+					"secret": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"category",
+					"webhook",
+					"secret"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Integration": {
+				"$ref": "#/components/schemas/Dingtalk"
+			},
+			"IntegrationControllerOneResponse": {
+				"properties": {
+					"data": {
+						"$ref": "#/components/schemas/Integration"
+					}
+				},
+				"type": "object",
+				"additionalProperties": true
+			},
+			"IntegrationControllerIdResponse": {
+				"properties": {
+					"id": {
+						"type": "string"
+					}
+				},
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Partial_Integration_": {
+				"properties": {
+					"category": {
+						"type": "string",
+						"enum": [
+							"dingtalk"
+						],
+						"nullable": false
+					},
+					"webhook": {
+						"type": "string"
+					},
+					"secret": {
+						"type": "string"
+					},
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"remark": {
+						"type": "string"
+					}
+				},
+				"type": "object",
+				"description": "Make all properties in T optional"
+			},
+			"IntegrationControllerDeletedResponse": {
+				"properties": {
+					"deleted": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"deleted"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"IntegrationDeleteBody": {
+				"properties": {
+					"ids": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"ids"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"IntegrationControllerIsRepeatResponse": {
+				"properties": {
+					"isRepeat": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"isRepeat"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"IntegrationRepeatBody": {
+				"properties": {
+					"name": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"name"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"SuccessResponse": {
+				"properties": {
+					"success": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"success"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"LogRequest": {
+				"properties": {
+					"log": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"log"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"LogItem": {
+				"properties": {
+					"ver": {
+						"type": "string"
+					},
+					"time": {
+						"type": "string"
+					},
+					"category": {
+						"type": "string"
+					},
+					"producer": {
+						"type": "string"
+					},
+					"pid": {
+						"type": "string"
+					},
+					"level": {
+						"type": "string"
+					},
+					"message": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"ver",
+					"time",
+					"category",
+					"producer",
+					"pid",
+					"level",
+					"message"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Log": {
+				"properties": {
+					"logs": {
+						"items": {
+							"$ref": "#/components/schemas/LogItem"
+						},
+						"type": "array"
+					},
+					"next": {
+						"type": "string"
+					},
+					"prev": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"logs",
+					"next",
+					"prev"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"LogResponse": {
+				"properties": {
+					"log": {
+						"$ref": "#/components/schemas/Log"
+					}
+				},
+				"required": [
+					"log"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"NoticeType": {
+				"type": "string",
+				"enum": [
+					"notification",
+					"modal",
+					"organizationInvite",
+					"organizationDelete"
+				]
+			},
+			"Notice": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"sender": {
+						"type": "string"
+					},
+					"deadline": {
+						"type": "number",
+						"format": "double"
+					},
+					"content": {
+						"type": "string"
+					},
+					"type": {
+						"$ref": "#/components/schemas/NoticeType"
+					}
+				},
+				"required": [
+					"id",
+					"sender",
+					"content",
+					"type"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"NotificationListResponse": {
+				"properties": {
+					"list": {
+						"items": {
+							"$ref": "#/components/schemas/Notice"
+						},
+						"type": "array"
+					},
+					"page": {
+						"type": "number",
+						"format": "double"
+					},
+					"pageSize": {
+						"type": "number",
+						"format": "double"
+					},
+					"total": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"list",
+					"page",
+					"pageSize",
+					"total"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"NotificationCreateResponse": {
+				"properties": {
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"NoticeUnreadResponse": {
+				"properties": {
+					"notices": {
+						"items": {
+							"$ref": "#/components/schemas/Notice"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"notices"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"OrganizationUserState": {
+				"type": "string",
+				"enum": [
+					"invite",
+					"join",
+					"refuse",
+					"leave"
+				]
+			},
+			"OrganizationUserRecord": {
+				"properties": {
+					"state": {
+						"$ref": "#/components/schemas/OrganizationUserState"
+					},
+					"date": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"state",
+					"date"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"OrganizationUser": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"userId": {
+						"type": "string"
+					},
+					"organizationId": {
+						"type": "string"
+					},
+					"state": {
+						"$ref": "#/components/schemas/OrganizationUserState"
+					},
+					"record": {
+						"items": {
+							"$ref": "#/components/schemas/OrganizationUserRecord"
+						},
+						"type": "array"
+					},
+					"class": {
+						"type": "number",
+						"format": "double"
+					},
+					"avatar": {
+						"type": "string"
+					},
+					"isOwner": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"userId",
+					"organizationId",
+					"state",
+					"record",
+					"class"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"OrganizationUsersResponse": {
+				"properties": {
+					"organizationUsers": {
+						"items": {
+							"$ref": "#/components/schemas/OrganizationUser"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"organizationUsers"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"OrganizationUserIdsResponse": {
+				"properties": {
+					"userIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"userIds"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Organization": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"maxUser": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"maxUser"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"OrganizationCreateResponse": {
+				"properties": {
+					"organization": {
+						"$ref": "#/components/schemas/Organization"
+					}
+				},
+				"required": [
+					"organization"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"OrganizationCreateRequest": {
+				"properties": {
+					"name": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"name"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"OrganizationGetResponse": {
+				"properties": {
+					"organization": {
+						"$ref": "#/components/schemas/Organization"
+					},
+					"users": {
+						"items": {
+							"$ref": "#/components/schemas/OrganizationUser"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"organization",
+					"users"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"OrganizationDeleteResponse": {
+				"properties": {
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"OrganizationUpdateUserStateResponse": {
+				"properties": {
+					"organizationUser": {
+						"$ref": "#/components/schemas/OrganizationUser"
+					}
+				},
+				"required": [
+					"organizationUser"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"OrganizationUpdateUserStateRequest": {
+				"properties": {
+					"organizationUserId": {
+						"type": "string"
+					},
+					"state": {
+						"$ref": "#/components/schemas/OrganizationUserState"
+					}
+				},
+				"required": [
+					"organizationUserId",
+					"state"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"OrganizationInviteResponse": {
+				"properties": {
+					"organizationUser": {
+						"$ref": "#/components/schemas/OrganizationUser"
+					}
+				},
+				"required": [
+					"organizationUser"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"OrganizationInviteRequest": {
+				"properties": {
+					"organizationId": {
+						"type": "string"
+					},
+					"userId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"organizationId",
+					"userId"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"OrganizationUserDeleteResponse": {
+				"properties": {
+					"organizationUser": {
+						"$ref": "#/components/schemas/OrganizationUser"
+					}
+				},
+				"required": [
+					"organizationUser"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"OrganizationAddDefaultRequest": {
+				"properties": {
+					"userId": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"items": {
+									"type": "string"
+								},
+								"type": "array"
+							}
+						]
+					}
+				},
+				"required": [
+					"userId"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Project": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"name"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectGetResponse": {
+				"properties": {
+					"project": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/Project"
+							},
+							{
+								"properties": {
+									"ownerName": {
+										"type": "string"
+									},
+									"ownerId": {
+										"type": "string"
+									},
+									"createAt": {
+										"type": "string"
+									}
+								},
+								"required": [
+									"ownerName",
+									"ownerId",
+									"createAt"
+								],
+								"type": "object"
+							}
+						]
+					}
+				},
+				"required": [
+					"project"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectUser": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"userId": {
+						"type": "string"
+					},
+					"userClass": {
+						"type": "number",
+						"format": "double"
+					},
+					"projectId": {
+						"type": "string"
+					},
+					"projectName": {
+						"type": "string"
+					},
+					"projectRoleId": {
+						"type": "string"
+					},
+					"projectRoleName": {
+						"type": "string"
+					},
+					"projectRoleType": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"userId",
+					"userClass",
+					"projectId",
+					"projectName",
+					"projectRoleId",
+					"projectRoleName",
+					"projectRoleType"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectGetUserResponse": {
+				"properties": {
+					"projectUser": {
+						"$ref": "#/components/schemas/ProjectUser"
+					}
+				},
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Platform": {
+				"type": "string",
+				"enum": [
+					"system",
+					"simone",
+					"dataverse"
+				]
+			},
+			"ProjectUsersResponse": {
+				"properties": {
+					"list": {
+						"items": {
+							"allOf": [
+								{
+									"$ref": "#/components/schemas/ProjectUser"
+								},
+								{
+									"properties": {
+										"platforms": {
+											"items": {
+												"$ref": "#/components/schemas/Platform"
+											},
+											"type": "array"
+										},
+										"updateAt": {
+											"type": "string"
+										},
+										"createAt": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"updateAt",
+										"createAt"
+									],
+									"type": "object"
+								}
+							]
+						},
+						"type": "array"
+					},
+					"page": {
+						"type": "number",
+						"format": "double"
+					},
+					"pageSize": {
+						"type": "number",
+						"format": "double"
+					},
+					"total": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"list",
+					"page",
+					"pageSize",
+					"total"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"AssetPermission": {
+				"properties": {
+					"map": {
+						"type": "number",
+						"format": "double"
+					},
+					"case": {
+						"type": "number",
+						"format": "double"
+					},
+					"suiteCategory": {
+						"type": "number",
+						"format": "double"
+					},
+					"suite": {
+						"type": "number",
+						"format": "double"
+					},
+					"category": {
+						"type": "number",
+						"format": "double"
+					},
+					"mapCategory": {
+						"type": "number",
+						"format": "double"
+					},
+					"static": {
+						"type": "number",
+						"format": "double"
+					},
+					"dynamic": {
+						"type": "number",
+						"format": "double"
+					},
+					"model": {
+						"type": "number",
+						"format": "double"
+					},
+					"scene": {
+						"type": "number",
+						"format": "double"
+					},
+					"vehicle": {
+						"type": "number",
+						"format": "double"
+					},
+					"vehicleModel": {
+						"type": "number",
+						"format": "double"
+					},
+					"sensor": {
+						"type": "number",
+						"format": "double"
+					},
+					"rsesensor": {
+						"type": "number",
+						"format": "double"
+					},
+					"trafficflow": {
+						"type": "number",
+						"format": "double"
+					},
+					"environment": {
+						"type": "number",
+						"format": "double"
+					},
+					"dynamics": {
+						"type": "number",
+						"format": "double"
+					},
+					"judgement": {
+						"type": "number",
+						"format": "double"
+					},
+					"specialArea": {
+						"type": "number",
+						"format": "double"
+					},
+					"controller": {
+						"type": "number",
+						"format": "double"
+					},
+					"datasource": {
+						"type": "number",
+						"format": "double"
+					},
+					"evaluationPreset": {
+						"type": "number",
+						"format": "double"
+					},
+					"algorithm": {
+						"type": "number",
+						"format": "double"
+					},
+					"aideController": {
+						"type": "number",
+						"format": "double"
+					},
+					"hilobu": {
+						"type": "number",
+						"format": "double"
+					},
+					"triggerRef": {
+						"type": "number",
+						"format": "double"
+					},
+					"rawdata": {
+						"type": "number",
+						"format": "double"
+					},
+					"static_customized": {
+						"type": "number",
+						"format": "double"
+					},
+					"customizedMap": {
+						"type": "number",
+						"format": "double"
+					},
+					"stateMachineTestScript": {
+						"type": "number",
+						"format": "double"
+					},
+					"thirdPartyTrafficflow": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"map",
+					"case",
+					"suiteCategory",
+					"suite",
+					"category",
+					"mapCategory",
+					"static",
+					"dynamic",
+					"model",
+					"scene",
+					"vehicle",
+					"vehicleModel",
+					"sensor",
+					"rsesensor",
+					"trafficflow",
+					"environment",
+					"dynamics",
+					"judgement",
+					"specialArea",
+					"controller",
+					"datasource",
+					"evaluationPreset",
+					"algorithm",
+					"aideController",
+					"hilobu",
+					"triggerRef",
+					"rawdata",
+					"static_customized",
+					"customizedMap",
+					"stateMachineTestScript",
+					"thirdPartyTrafficflow"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectRole": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"type": {
+						"type": "string"
+					},
+					"projectAssetPermission": {
+						"$ref": "#/components/schemas/AssetPermission"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"type",
+					"projectAssetPermission"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectRolesResponse": {
+				"properties": {
+					"list": {
+						"items": {
+							"allOf": [
+								{
+									"$ref": "#/components/schemas/ProjectRole"
+								},
+								{
+									"properties": {
+										"users": {
+											"items": {
+												"type": "string"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"users"
+									],
+									"type": "object"
+								}
+							]
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"list"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectRoleResponse": {
+				"properties": {
+					"projectRole": {
+						"$ref": "#/components/schemas/ProjectRole"
+					}
+				},
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Record_string.any_": {
+				"properties": {},
+				"additionalProperties": {},
+				"type": "object",
+				"description": "Construct a type with a set of properties K of type T"
+			},
+			"UserPreference": {
+				"$ref": "#/components/schemas/Record_string.any_",
+				"description": "Preference of the user."
+			},
+			"HelpState": {
+				"type": "string",
+				"enum": [
+					"unused",
+					"open",
+					"closed"
+				]
+			},
+			"Help": {
+				"properties": {
+					"case_base": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"case_newLib": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"case_suite": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"case_edit": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"case_run": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"case_newSuite": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"case_addToSuite": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"case_manageSuite": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"case_runSuite": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"case_usercenter": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"case_distance": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"case_resource": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"case_submitcase": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"task_base": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"task_video": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"task_schedule": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"asset_base": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"asset_uploadMap": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"asset_vehicleFolder": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"asset_addVehicle": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"asset_editVehicle": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"asset_addData": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"asset_addDataStep1": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"asset_addDataStep2": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"asset_addDataStep3": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"caseEdit_case_base": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"caseEdit_trafficflow_base": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"caseEdit_case": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"caseEdit_trafficflow": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"caseEdit_openscenario": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"caseEdit_semanticOpponent": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"caseEdit_passStandard": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"caseEdit_list": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"caseEdit_changeSource": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"caseEdit_rebuild": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"caseEdit_webobserver_video": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"vehicle_base": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"vehicle_sensorFolder": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"vehicle_cameraFolder": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"vehicle_sensor": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"dataViewer_list": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"dataViewer_pannel": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"dataViewer_video": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"dataViewer_map": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"dataViewer_transfer": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"assist_help": {
+						"$ref": "#/components/schemas/HelpState"
+					},
+					"webobserver_video": {
+						"$ref": "#/components/schemas/HelpState"
+					}
+				},
+				"required": [
+					"case_base",
+					"case_newLib",
+					"case_suite",
+					"case_edit",
+					"case_run",
+					"case_newSuite",
+					"case_addToSuite",
+					"case_manageSuite",
+					"case_runSuite",
+					"case_usercenter",
+					"case_distance",
+					"case_resource",
+					"case_submitcase",
+					"task_base",
+					"task_video",
+					"task_schedule",
+					"asset_base",
+					"asset_uploadMap",
+					"asset_vehicleFolder",
+					"asset_addVehicle",
+					"asset_editVehicle",
+					"asset_addData",
+					"asset_addDataStep1",
+					"asset_addDataStep2",
+					"asset_addDataStep3",
+					"caseEdit_case_base",
+					"caseEdit_trafficflow_base",
+					"caseEdit_case",
+					"caseEdit_trafficflow",
+					"caseEdit_openscenario",
+					"caseEdit_semanticOpponent",
+					"caseEdit_passStandard",
+					"caseEdit_list",
+					"caseEdit_changeSource",
+					"caseEdit_rebuild",
+					"caseEdit_webobserver_video",
+					"vehicle_base",
+					"vehicle_sensorFolder",
+					"vehicle_cameraFolder",
+					"vehicle_sensor",
+					"dataViewer_list",
+					"dataViewer_pannel",
+					"dataViewer_video",
+					"dataViewer_map",
+					"dataViewer_transfer",
+					"assist_help",
+					"webobserver_video"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"WDPAccountInfoItem": {
+				"anyOf": [
+					{
+						"type": "string"
+					},
+					{
+						"type": "number",
+						"format": "double"
+					}
+				],
+				"nullable": true
+			},
+			"AccountProduct": {
+				"properties": {
+					"productName": {
+						"$ref": "#/components/schemas/WDPAccountInfoItem"
+					},
+					"productVersion": {
+						"$ref": "#/components/schemas/WDPAccountInfoItem"
+					},
+					"productAuthority": {
+						"$ref": "#/components/schemas/WDPAccountInfoItem"
+					},
+					"subscriptionTime": {
+						"$ref": "#/components/schemas/WDPAccountInfoItem"
+					},
+					"customerBeginTime": {
+						"$ref": "#/components/schemas/WDPAccountInfoItem"
+					},
+					"customerEndTime": {
+						"$ref": "#/components/schemas/WDPAccountInfoItem"
+					}
+				},
+				"required": [
+					"productName",
+					"productVersion",
+					"productAuthority",
+					"subscriptionTime",
+					"customerBeginTime",
+					"customerEndTime"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"WDPAccountInfo": {
+				"properties": {
+					"id": {
+						"$ref": "#/components/schemas/WDPAccountInfoItem"
+					},
+					"type": {
+						"$ref": "#/components/schemas/WDPAccountInfoItem"
+					},
+					"realName": {
+						"$ref": "#/components/schemas/WDPAccountInfoItem"
+					},
+					"mobile": {
+						"$ref": "#/components/schemas/WDPAccountInfoItem"
+					},
+					"mailbox": {
+						"$ref": "#/components/schemas/WDPAccountInfoItem"
+					},
+					"company": {
+						"$ref": "#/components/schemas/WDPAccountInfoItem"
+					},
+					"city": {
+						"$ref": "#/components/schemas/WDPAccountInfoItem"
+					},
+					"cityCode": {
+						"$ref": "#/components/schemas/WDPAccountInfoItem"
+					},
+					"accountType": {
+						"$ref": "#/components/schemas/WDPAccountInfoItem"
+					},
+					"status": {
+						"$ref": "#/components/schemas/WDPAccountInfoItem"
+					},
+					"inviteCode": {
+						"$ref": "#/components/schemas/WDPAccountInfoItem"
+					},
+					"industry": {
+						"$ref": "#/components/schemas/WDPAccountInfoItem"
+					},
+					"accountProduct": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/AccountProduct"
+							}
+						],
+						"nullable": true
+					}
+				},
+				"required": [
+					"id",
+					"type",
+					"realName",
+					"mobile",
+					"mailbox",
+					"company",
+					"city",
+					"cityCode",
+					"accountType",
+					"status",
+					"inviteCode",
+					"industry",
+					"accountProduct"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"User": {
+				"description": "User.",
+				"properties": {
+					"schema": {
+						"type": "string",
+						"enum": [
+							"user"
+						],
+						"nullable": false
+					},
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"email": {
+						"type": "string"
+					},
+					"preference": {
+						"$ref": "#/components/schemas/UserPreference"
+					},
+					"help": {
+						"$ref": "#/components/schemas/Help"
+					},
+					"class": {
+						"type": "number",
+						"format": "double"
+					},
+					"assist": {
+						"type": "string"
+					},
+					"configGuide": {
+						"type": "boolean"
+					},
+					"avatar": {
+						"type": "string"
+					},
+					"disabled": {
+						"type": "boolean"
+					},
+					"expirationdate": {
+						"type": "number",
+						"format": "double"
+					},
+					"organization": {
+						"type": "string"
+					},
+					"organizationId": {
+						"type": "string"
+					},
+					"address": {
+						"type": "string"
+					},
+					"position": {
+						"type": "string"
+					},
+					"wx": {
+						"type": "string"
+					},
+					"mobile": {
+						"type": "string"
+					},
+					"WDPAccountInfo": {
+						"$ref": "#/components/schemas/WDPAccountInfo"
+					},
+					"readReleaseNote": {
+						"type": "string"
+					},
+					"creator": {
+						"type": "string"
+					},
+					"projectIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"platforms": {
+						"items": {
+							"$ref": "#/components/schemas/Platform"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"schema",
+					"id",
+					"name",
+					"email",
+					"preference",
+					"help",
+					"class",
+					"assist"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectUserSearchResponse": {
+				"properties": {
+					"list": {
+						"items": {
+							"$ref": "#/components/schemas/User"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"list"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectCreateResponse": {
+				"properties": {
+					"projectId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"projectId"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectCreateRequest": {
+				"properties": {
+					"name": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"name"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectUserCreateResponse": {
+				"properties": {
+					"projectUserId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"projectUserId"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectUserCreateRequest": {
+				"properties": {
+					"userId": {
+						"type": "string"
+					},
+					"roleId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"userId",
+					"roleId"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectRoleCreateResponse": {
+				"properties": {
+					"projectRoleId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"projectRoleId"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectRoleCreateRequest": {
+				"properties": {
+					"name": {
+						"type": "string"
+					},
+					"type": {
+						"type": "string"
+					},
+					"projectAssetPermission": {
+						"$ref": "#/components/schemas/AssetPermission"
+					}
+				},
+				"required": [
+					"name",
+					"type"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectUpdateResponse": {
+				"properties": {
+					"projectId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"projectId"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectUpdateRequest": {
+				"properties": {
+					"name": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string"
+					}
+				},
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectUserUpdateResponse": {
+				"properties": {
+					"projectUserId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"projectUserId"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectUserUpdateRequest": {
+				"properties": {
+					"roleId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"roleId"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectRoleUpdateResponse": {
+				"properties": {
+					"projectRoleId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"projectRoleId"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectRoleUpdateRequest": {
+				"properties": {
+					"name": {
+						"type": "string"
+					},
+					"projectAssetPermission": {
+						"$ref": "#/components/schemas/AssetPermission"
+					}
+				},
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectDeleteResponse": {
+				"properties": {
+					"projectId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"projectId"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectUserDeleteResponse": {
+				"properties": {
+					"projectUserId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"projectUserId"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectRoleDeleteResponse": {
+				"properties": {
+					"projectRoleId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"projectRoleId"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"AssetPermissionCategory": {
+				"type": "string",
+				"enum": [
+					"category",
+					"map",
+					"case",
+					"suiteCategory",
+					"suite",
+					"mapCategory",
+					"static",
+					"dynamic",
+					"model",
+					"scene",
+					"vehicle",
+					"vehicleModel",
+					"sensor",
+					"rsesensor",
+					"trafficflow",
+					"environment",
+					"dynamics",
+					"judgement",
+					"specialArea",
+					"controller",
+					"datasource",
+					"evaluationPreset",
+					"algorithm",
+					"aideController",
+					"hilobu",
+					"triggerRef",
+					"rawdata",
+					"static_customized",
+					"customizedMap",
+					"stateMachineTestScript",
+					"thirdPartyTrafficflow"
+				],
+				"nullable": false
+			},
+			"AssetPermissionOperation": {
+				"type": "string",
+				"enum": [
+					"reserved5",
+					"reserved4",
+					"reserved3",
+					"reserved2",
+					"reserved1",
+					"run",
+					"export",
+					"import",
+					"rename",
+					"copy",
+					"move",
+					"new",
+					"delete",
+					"edit",
+					"query"
+				],
+				"nullable": false
+			},
+			"ProjectUpdateAuthorityRequest": {
+				"properties": {
+					"projectRoleId": {
+						"type": "string"
+					},
+					"category": {
+						"$ref": "#/components/schemas/AssetPermissionCategory"
+					},
+					"operation": {
+						"$ref": "#/components/schemas/AssetPermissionOperation"
+					},
+					"hasAuthority": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"projectRoleId",
+					"category",
+					"operation",
+					"hasAuthority"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"ProjectUpdateAuthorityBinaryRequest": {
+				"properties": {
+					"projectRoleId": {
+						"type": "string"
+					},
+					"category": {
+						"$ref": "#/components/schemas/AssetPermissionCategory"
+					},
+					"authorityBinary": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"projectRoleId",
+					"category",
+					"authorityBinary"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"SimoneTabDisabled": {
+				"properties": {},
+				"type": "object",
+				"additionalProperties": {
+					"type": "boolean"
+				}
+			},
+			"TaskPermission": {
+				"properties": {
+					"thread": {
+						"type": "number",
+						"format": "double"
+					},
+					"perDay": {
+						"type": "number",
+						"format": "double"
+					},
+					"submit": {
+						"type": "number",
+						"format": "double"
+					},
+					"duration": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"thread",
+					"perDay",
+					"submit",
+					"duration"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"SensorPermission": {
+				"properties": {
+					"case": {
+						"type": "number",
+						"format": "double"
+					},
+					"vehicle": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"case",
+					"vehicle"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Permission": {
+				"properties": {
+					"task": {
+						"$ref": "#/components/schemas/TaskPermission"
+					},
+					"sensor": {
+						"$ref": "#/components/schemas/SensorPermission"
+					}
+				},
+				"required": [
+					"task",
+					"sensor"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"RoleType": {
+				"type": "string",
+				"enum": [
+					"super_admin",
+					"admin",
+					"normal"
+				]
+			},
+			"SimoneRole": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"type": {
+						"$ref": "#/components/schemas/RoleType"
+					},
+					"platform": {
+						"$ref": "#/components/schemas/Platform"
+					},
+					"tabDisabled": {
+						"$ref": "#/components/schemas/SimoneTabDisabled"
+					},
+					"permission": {
+						"$ref": "#/components/schemas/Permission"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"type",
+					"platform",
+					"permission"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"DataverseTabDisabled": {
+				"properties": {},
+				"type": "object",
+				"additionalProperties": {
+					"type": "boolean"
+				}
+			},
+			"DataverseRole": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"type": {
+						"$ref": "#/components/schemas/RoleType"
+					},
+					"platform": {
+						"$ref": "#/components/schemas/Platform"
+					},
+					"tabDisabled": {
+						"$ref": "#/components/schemas/DataverseTabDisabled"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"type",
+					"platform"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"SystemTabDisabled": {
+				"properties": {},
+				"type": "object",
+				"additionalProperties": {
+					"type": "boolean"
+				}
+			},
+			"SystemRole": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"type": {
+						"$ref": "#/components/schemas/RoleType"
+					},
+					"platform": {
+						"$ref": "#/components/schemas/Platform"
+					},
+					"tabDisabled": {
+						"$ref": "#/components/schemas/SystemTabDisabled"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"type",
+					"platform"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Role": {
+				"anyOf": [
+					{
+						"$ref": "#/components/schemas/SimoneRole"
+					},
+					{
+						"$ref": "#/components/schemas/DataverseRole"
+					},
+					{
+						"$ref": "#/components/schemas/SystemRole"
+					}
+				]
+			},
+			"RoleListResponse": {
+				"properties": {
+					"roles": {
+						"items": {
+							"$ref": "#/components/schemas/Role"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"roles"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"RoleOneResponse": {
+				"properties": {
+					"role": {
+						"$ref": "#/components/schemas/Role"
+					}
+				},
+				"required": [
+					"role"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"RoleUsersResponse": {
+				"properties": {
+					"users": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"users"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"RoleCreateResponse": {
+				"properties": {
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"RoleCreateRequest": {
+				"properties": {
+					"data": {
+						"$ref": "#/components/schemas/Role"
+					}
+				},
+				"required": [
+					"data"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"RoleUpdateResponse": {
+				"properties": {
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Partial_Role_": {
+				"anyOf": [
+					{
+						"properties": {
+							"tabDisabled": {
+								"$ref": "#/components/schemas/SimoneTabDisabled"
+							},
+							"permission": {
+								"$ref": "#/components/schemas/Permission"
+							},
+							"id": {
+								"type": "string"
+							},
+							"name": {
+								"type": "string"
+							},
+							"type": {
+								"$ref": "#/components/schemas/RoleType"
+							},
+							"platform": {
+								"$ref": "#/components/schemas/Platform"
+							}
+						},
+						"type": "object"
+					},
+					{
+						"properties": {
+							"tabDisabled": {
+								"$ref": "#/components/schemas/DataverseTabDisabled"
+							},
+							"id": {
+								"type": "string"
+							},
+							"name": {
+								"type": "string"
+							},
+							"type": {
+								"$ref": "#/components/schemas/RoleType"
+							},
+							"platform": {
+								"$ref": "#/components/schemas/Platform"
+							}
+						},
+						"type": "object"
+					},
+					{
+						"properties": {
+							"tabDisabled": {
+								"$ref": "#/components/schemas/SystemTabDisabled"
+							},
+							"id": {
+								"type": "string"
+							},
+							"name": {
+								"type": "string"
+							},
+							"type": {
+								"$ref": "#/components/schemas/RoleType"
+							},
+							"platform": {
+								"$ref": "#/components/schemas/Platform"
+							}
+						},
+						"type": "object"
+					}
+				],
+				"description": "Make all properties in T optional"
+			},
+			"RoleUpdateRequest": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"data": {
+						"$ref": "#/components/schemas/Partial_Role_"
+					}
+				},
+				"required": [
+					"id",
+					"data"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"RoleDeleteResponse": {
+				"properties": {
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"RoleRepeatDto": {
+				"properties": {
+					"name": {
+						"type": "string"
+					},
+					"platform": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"name"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserSession": {
+				"properties": {
+					"userId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"class": {
+						"type": "number",
+						"format": "double"
+					},
+					"projectIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"delete": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"userId",
+					"name",
+					"class"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Partial_TaskPermission_": {
+				"properties": {
+					"thread": {
+						"type": "number",
+						"format": "double"
+					},
+					"perDay": {
+						"type": "number",
+						"format": "double"
+					},
+					"submit": {
+						"type": "number",
+						"format": "double"
+					},
+					"duration": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"type": "object",
+				"description": "Make all properties in T optional"
+			},
+			"Partial_SensorPermission_": {
+				"properties": {
+					"case": {
+						"type": "number",
+						"format": "double"
+					},
+					"vehicle": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"type": "object",
+				"description": "Make all properties in T optional"
+			},
+			"OverridePermission": {
+				"properties": {
+					"task": {
+						"$ref": "#/components/schemas/Partial_TaskPermission_"
+					},
+					"sensor": {
+						"$ref": "#/components/schemas/Partial_SensorPermission_"
+					}
+				},
+				"required": [
+					"task",
+					"sensor"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserListResponse": {
+				"properties": {
+					"list": {
+						"items": {
+							"allOf": [
+								{
+									"$ref": "#/components/schemas/User"
+								},
+								{
+									"properties": {
+										"createAt": {
+											"type": "string"
+										},
+										"updateAt": {
+											"type": "string"
+										},
+										"extraPermission": {
+											"$ref": "#/components/schemas/OverridePermission"
+										},
+										"department": {
+											"$ref": "#/components/schemas/Department"
+										},
+										"roles": {
+											"items": {
+												"$ref": "#/components/schemas/Role"
+											},
+											"type": "array"
+										},
+										"role": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"createAt",
+										"updateAt"
+									],
+									"type": "object"
+								}
+							]
+						},
+						"type": "array"
+					},
+					"page": {
+						"type": "number",
+						"format": "double"
+					},
+					"pageSize": {
+						"type": "number",
+						"format": "double"
+					},
+					"total": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"list",
+					"page",
+					"pageSize",
+					"total"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserMapResponse": {
+				"properties": {
+					"users": {
+						"properties": {},
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					}
+				},
+				"required": [
+					"users"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserCreateResponse": {
+				"properties": {
+					"username": {
+						"type": "string"
+					}
+				},
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserCreateRequest": {
+				"properties": {
+					"schema": {
+						"type": "string",
+						"enum": [
+							"user"
+						],
+						"nullable": false
+					},
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"email": {
+						"type": "string"
+					},
+					"preference": {
+						"$ref": "#/components/schemas/UserPreference"
+					},
+					"help": {
+						"$ref": "#/components/schemas/Help"
+					},
+					"class": {
+						"type": "number",
+						"format": "double"
+					},
+					"assist": {
+						"type": "string"
+					},
+					"configGuide": {
+						"type": "boolean"
+					},
+					"avatar": {
+						"type": "string"
+					},
+					"disabled": {
+						"type": "boolean"
+					},
+					"expirationdate": {
+						"type": "number",
+						"format": "double"
+					},
+					"organization": {
+						"type": "string"
+					},
+					"organizationId": {
+						"type": "string"
+					},
+					"address": {
+						"type": "string"
+					},
+					"position": {
+						"type": "string"
+					},
+					"wx": {
+						"type": "string"
+					},
+					"mobile": {
+						"type": "string"
+					},
+					"WDPAccountInfo": {
+						"$ref": "#/components/schemas/WDPAccountInfo"
+					},
+					"readReleaseNote": {
+						"type": "string"
+					},
+					"creator": {
+						"type": "string"
+					},
+					"projectIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"platforms": {
+						"items": {
+							"$ref": "#/components/schemas/Platform"
+						},
+						"type": "array"
+					},
+					"password": {
+						"type": "string"
+					},
+					"maxTaskThread": {
+						"type": "number",
+						"format": "double"
+					},
+					"department": {
+						"type": "string"
+					},
+					"systemRole": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"email",
+					"password"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"Partial_User_": {
+				"properties": {
+					"schema": {
+						"type": "string",
+						"enum": [
+							"user"
+						],
+						"nullable": false
+					},
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"email": {
+						"type": "string"
+					},
+					"preference": {
+						"$ref": "#/components/schemas/UserPreference"
+					},
+					"help": {
+						"$ref": "#/components/schemas/Help"
+					},
+					"class": {
+						"type": "number",
+						"format": "double"
+					},
+					"assist": {
+						"type": "string"
+					},
+					"configGuide": {
+						"type": "boolean"
+					},
+					"avatar": {
+						"type": "string"
+					},
+					"disabled": {
+						"type": "boolean"
+					},
+					"expirationdate": {
+						"type": "number",
+						"format": "double"
+					},
+					"organization": {
+						"type": "string"
+					},
+					"organizationId": {
+						"type": "string"
+					},
+					"address": {
+						"type": "string"
+					},
+					"position": {
+						"type": "string"
+					},
+					"wx": {
+						"type": "string"
+					},
+					"mobile": {
+						"type": "string"
+					},
+					"WDPAccountInfo": {
+						"$ref": "#/components/schemas/WDPAccountInfo"
+					},
+					"readReleaseNote": {
+						"type": "string"
+					},
+					"creator": {
+						"type": "string"
+					},
+					"projectIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"platforms": {
+						"items": {
+							"$ref": "#/components/schemas/Platform"
+						},
+						"type": "array"
+					}
+				},
+				"type": "object",
+				"description": "Make all properties in T optional"
+			},
+			"UserSaveResponse": {
+				"properties": {
+					"data": {
+						"$ref": "#/components/schemas/Partial_User_"
+					}
+				},
+				"required": [
+					"data"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserSaveRequest": {
+				"description": "Save user settings.",
+				"properties": {
+					"data": {
+						"$ref": "#/components/schemas/Partial_User_"
+					}
+				},
+				"required": [
+					"data"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserSaveHelpResponse": {
+				"properties": {
+					"user": {
+						"$ref": "#/components/schemas/User"
+					}
+				},
+				"required": [
+					"user"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserSaveHelpRequest": {
+				"properties": {
+					"index": {
+						"type": "string",
+						"enum": [
+							"case_base",
+							"case_newLib",
+							"case_suite",
+							"case_edit",
+							"case_run",
+							"case_newSuite",
+							"case_addToSuite",
+							"case_manageSuite",
+							"case_runSuite",
+							"case_usercenter",
+							"case_distance",
+							"case_resource",
+							"case_submitcase",
+							"task_base",
+							"task_video",
+							"task_schedule",
+							"asset_base",
+							"asset_uploadMap",
+							"asset_vehicleFolder",
+							"asset_addVehicle",
+							"asset_editVehicle",
+							"asset_addData",
+							"asset_addDataStep1",
+							"asset_addDataStep2",
+							"asset_addDataStep3",
+							"caseEdit_case_base",
+							"caseEdit_trafficflow_base",
+							"caseEdit_case",
+							"caseEdit_trafficflow",
+							"caseEdit_openscenario",
+							"caseEdit_semanticOpponent",
+							"caseEdit_passStandard",
+							"caseEdit_list",
+							"caseEdit_changeSource",
+							"caseEdit_rebuild",
+							"caseEdit_webobserver_video",
+							"vehicle_base",
+							"vehicle_sensorFolder",
+							"vehicle_cameraFolder",
+							"vehicle_sensor",
+							"dataViewer_list",
+							"dataViewer_pannel",
+							"dataViewer_video",
+							"dataViewer_map",
+							"dataViewer_transfer",
+							"assist_help",
+							"webobserver_video"
+						],
+						"nullable": false
+					},
+					"state": {
+						"$ref": "#/components/schemas/HelpState"
+					}
+				},
+				"required": [
+					"index",
+					"state"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserOpenHelpResponse": {
+				"properties": {
+					"user": {
+						"$ref": "#/components/schemas/User"
+					}
+				},
+				"required": [
+					"user"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserOpenHelpRequest": {
+				"properties": {
+					"index": {
+						"type": "string",
+						"enum": [
+							"case_base",
+							"case_newLib",
+							"case_suite",
+							"case_edit",
+							"case_run",
+							"case_newSuite",
+							"case_addToSuite",
+							"case_manageSuite",
+							"case_runSuite",
+							"case_usercenter",
+							"case_distance",
+							"case_resource",
+							"case_submitcase",
+							"task_base",
+							"task_video",
+							"task_schedule",
+							"asset_base",
+							"asset_uploadMap",
+							"asset_vehicleFolder",
+							"asset_addVehicle",
+							"asset_editVehicle",
+							"asset_addData",
+							"asset_addDataStep1",
+							"asset_addDataStep2",
+							"asset_addDataStep3",
+							"caseEdit_case_base",
+							"caseEdit_trafficflow_base",
+							"caseEdit_case",
+							"caseEdit_trafficflow",
+							"caseEdit_openscenario",
+							"caseEdit_semanticOpponent",
+							"caseEdit_passStandard",
+							"caseEdit_list",
+							"caseEdit_changeSource",
+							"caseEdit_rebuild",
+							"caseEdit_webobserver_video",
+							"vehicle_base",
+							"vehicle_sensorFolder",
+							"vehicle_cameraFolder",
+							"vehicle_sensor",
+							"dataViewer_list",
+							"dataViewer_pannel",
+							"dataViewer_video",
+							"dataViewer_map",
+							"dataViewer_transfer",
+							"assist_help",
+							"webobserver_video"
+						],
+						"nullable": false
+					}
+				},
+				"required": [
+					"index"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserCloseHelpRequest": {
+				"properties": {
+					"types": {
+						"anyOf": [
+							{
+								"items": {
+									"type": "string"
+								},
+								"type": "array"
+							},
+							{
+								"type": "string",
+								"enum": [
+									"case_base",
+									"case_newLib",
+									"case_suite",
+									"case_edit",
+									"case_run",
+									"case_newSuite",
+									"case_addToSuite",
+									"case_manageSuite",
+									"case_runSuite",
+									"case_usercenter",
+									"case_distance",
+									"case_resource",
+									"case_submitcase",
+									"task_base",
+									"task_video",
+									"task_schedule",
+									"asset_base",
+									"asset_uploadMap",
+									"asset_vehicleFolder",
+									"asset_addVehicle",
+									"asset_editVehicle",
+									"asset_addData",
+									"asset_addDataStep1",
+									"asset_addDataStep2",
+									"asset_addDataStep3",
+									"caseEdit_case_base",
+									"caseEdit_trafficflow_base",
+									"caseEdit_case",
+									"caseEdit_trafficflow",
+									"caseEdit_openscenario",
+									"caseEdit_semanticOpponent",
+									"caseEdit_passStandard",
+									"caseEdit_list",
+									"caseEdit_changeSource",
+									"caseEdit_rebuild",
+									"caseEdit_webobserver_video",
+									"vehicle_base",
+									"vehicle_sensorFolder",
+									"vehicle_cameraFolder",
+									"vehicle_sensor",
+									"dataViewer_list",
+									"dataViewer_pannel",
+									"dataViewer_video",
+									"dataViewer_map",
+									"dataViewer_transfer",
+									"assist_help",
+									"webobserver_video"
+								]
+							}
+						]
+					}
+				},
+				"required": [
+					"types"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserAssistRequest": {
+				"properties": {
+					"step": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"step"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserAssistResponse": {
+				"properties": {
+					"step": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"step"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserConfigGuideRequest": {
+				"properties": {
+					"configGuide": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"configGuide"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserLoginResponse": {
+				"properties": {
+					"token": {
+						"type": "string"
+					},
+					"error": {
+						"type": "number",
+						"format": "double"
+					},
+					"errorText": {
+						"type": "string"
+					}
+				},
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserLoginRequest": {
+				"properties": {
+					"username": {
+						"type": "string"
+					},
+					"password": {
+						"type": "string"
+					},
+					"platform": {
+						"$ref": "#/components/schemas/Platform"
+					}
+				},
+				"required": [
+					"username",
+					"password"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserControllerImportResponse": {
+				"properties": {
+					"createdIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"failedInfo": {
+						"items": {},
+						"type": "array"
+					}
+				},
+				"required": [
+					"createdIds",
+					"failedInfo"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserImportDto": {
+				"properties": {
+					"users": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"users"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserControllerCreateResponse": {
+				"properties": {
+					"username": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"username"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserUpdateResponse": {
+				"properties": {
+					"username": {
+						"type": "string"
+					}
+				},
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserUpdateRequest": {
+				"properties": {
+					"schema": {
+						"type": "string",
+						"enum": [
+							"user"
+						],
+						"nullable": false
+					},
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"email": {
+						"type": "string"
+					},
+					"preference": {
+						"$ref": "#/components/schemas/UserPreference"
+					},
+					"help": {
+						"$ref": "#/components/schemas/Help"
+					},
+					"class": {
+						"type": "number",
+						"format": "double"
+					},
+					"assist": {
+						"type": "string"
+					},
+					"configGuide": {
+						"type": "boolean"
+					},
+					"avatar": {
+						"type": "string"
+					},
+					"disabled": {
+						"type": "boolean"
+					},
+					"expirationdate": {
+						"type": "number",
+						"format": "double"
+					},
+					"organization": {
+						"type": "string"
+					},
+					"organizationId": {
+						"type": "string"
+					},
+					"address": {
+						"type": "string"
+					},
+					"position": {
+						"type": "string"
+					},
+					"wx": {
+						"type": "string"
+					},
+					"mobile": {
+						"type": "string"
+					},
+					"WDPAccountInfo": {
+						"$ref": "#/components/schemas/WDPAccountInfo"
+					},
+					"readReleaseNote": {
+						"type": "string"
+					},
+					"creator": {
+						"type": "string"
+					},
+					"projectIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"platforms": {
+						"items": {
+							"$ref": "#/components/schemas/Platform"
+						},
+						"type": "array"
+					},
+					"password": {
+						"type": "string"
+					},
+					"maxTaskThread": {
+						"type": "number",
+						"format": "double"
+					},
+					"department": {
+						"type": "string"
+					},
+					"systemRole": {
+						"type": "string"
+					},
+					"simoneRole": {
+						"type": "string"
+					},
+					"dataverseRole": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserIsRepeatResponse": {
+				"properties": {
+					"username": {
+						"type": "string"
+					},
+					"isRepeat": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"username",
+					"isRepeat"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserHasOrganizationResponse": {
+				"properties": {
+					"hasUser": {
+						"type": "boolean"
+					},
+					"hasOrganization": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"hasUser",
+					"hasOrganization"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserControllerEnvResponse": {
+				"properties": {},
+				"type": "object",
+				"additionalProperties": {
+					"type": "string"
+				}
+			},
+			"UserCurrentResponse": {
+				"properties": {
+					"user": {
+						"$ref": "#/components/schemas/User"
+					},
+					"roles": {
+						"items": {
+							"$ref": "#/components/schemas/Role"
+						},
+						"type": "array"
+					},
+					"extraPermission": {
+						"$ref": "#/components/schemas/OverridePermission"
+					}
+				},
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserInitInfoResponse": {
+				"properties": {
+					"envs": {
+						"properties": {},
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"user": {
+						"$ref": "#/components/schemas/UserCurrentResponse"
+					},
+					"agreement": {
+						"type": "boolean"
+					},
+					"assist": {
+						"$ref": "#/components/schemas/UserAssistResponse"
+					},
+					"configGuide": {
+						"type": "boolean"
+					},
+					"authority": {
+						"$ref": "#/components/schemas/AuthorityConfig"
+					}
+				},
+				"required": [
+					"envs",
+					"user",
+					"agreement",
+					"assist",
+					"configGuide",
+					"authority"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserUploadAvatarResponse": {
+				"properties": {
+					"address": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"address"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"GeneralRequest": {
+				"properties": {
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserIsCloudResponse": {
+				"properties": {
+					"isCloud": {
+						"type": "boolean"
+					},
+					"isPublic": {
+						"type": "boolean"
+					},
+					"isNoWDPLogin": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"isCloud",
+					"isPublic",
+					"isNoWDPLogin"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserCheckResponse": {
+				"properties": {
+					"checkToken": {
+						"type": "string"
+					}
+				},
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserCheckRequest": {
+				"properties": {
+					"username": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"username"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserChangePasswoedResponse": {
+				"properties": {
+					"code": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserChangePasswoedRequest": {
+				"properties": {
+					"oldPw": {
+						"type": "string"
+					},
+					"newPw": {
+						"type": "string"
+					},
+					"newPw2": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"oldPw",
+					"newPw",
+					"newPw2"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserUpgradeRequest": {
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"1",
+							"2"
+						]
+					}
+				},
+				"required": [
+					"type"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"RolesResponse": {
+				"properties": {
+					"roles": {
+						"items": {
+							"$ref": "#/components/schemas/Role"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"roles"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserFeedbackResponse": {
+				"properties": {
+					"code": {
+						"type": "string"
+					},
+					"statusCode": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"code",
+					"statusCode"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserFeedbackRequest": {
+				"properties": {
+					"content": {
+						"type": "string"
+					},
+					"attachment": {
+						"type": "string"
+					},
+					"md5": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"content"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserLockedChecksResponse": {
+				"properties": {
+					"usernames": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"usernames"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserUnlockedCheckResponse": {
+				"properties": {
+					"username": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"username"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserReleaseNoteResponse": {
+				"properties": {
+					"releaseNote": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"releaseNote"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserVerifyTokenResponse": {
+				"properties": {
+					"isVerify": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"isVerify"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserMoveDepartmentResponse": {
+				"properties": {
+					"isOK": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"isOK"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserMoveDepartmentRequest": {
+				"properties": {
+					"userIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"departmentId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"userIds",
+					"departmentId"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserRegisterResponse": {
+				"properties": {
+					"success": {
+						"type": "boolean"
+					},
+					"error": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"success"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"WDPResetPasswordData": {
+				"properties": {
+					"mobile": {
+						"type": "string"
+					},
+					"captcha": {
+						"type": "string"
+					},
+					"newPassWord": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"mobile",
+					"captcha",
+					"newPassWord"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"WDPRegisterData": {
+				"properties": {
+					"mobile": {
+						"type": "string"
+					},
+					"password": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"companyName": {
+						"type": "string"
+					},
+					"addressCode": {
+						"type": "string"
+					},
+					"address": {
+						"type": "string"
+					},
+					"invitationCode": {
+						"type": "string"
+					},
+					"verificationCode": {
+						"type": "string"
+					},
+					"mailbox": {
+						"type": "string"
+					},
+					"industry": {
+						"type": "string"
+					},
+					"source": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"mobile",
+					"password",
+					"name",
+					"companyName",
+					"addressCode",
+					"address",
+					"invitationCode",
+					"verificationCode",
+					"mailbox",
+					"industry",
+					"source"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"WDPMenuItem": {
+				"properties": {
+					"label": {
+						"type": "string"
+					},
+					"value": {
+						"type": "string"
+					},
+					"subMenu": {
+						"items": {
+							"$ref": "#/components/schemas/WDPMenuItem"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"label",
+					"value"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"UserWDPMenuResponse": {
+				"properties": {
+					"data": {
+						"items": {
+							"$ref": "#/components/schemas/WDPMenuItem"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"data"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"VersionResponse": {
+				"properties": {
+					"major": {
+						"type": "number",
+						"format": "double"
+					},
+					"minor": {
+						"type": "number",
+						"format": "double"
+					},
+					"build": {
+						"type": "number",
+						"format": "double"
+					},
+					"patch": {
+						"type": "number",
+						"format": "double"
+					},
+					"commit": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"commit"
+				],
+				"type": "object",
+				"additionalProperties": true
+			}
+		},
+		"securitySchemes": {}
+	},
+	"info": {
+		"title": "user-server",
+		"version": "0.0.1",
+		"description": "SimOne User Server",
+		"license": {
+			"name": "UNLICENSED"
+		},
+		"contact": {}
+	},
+	"paths": {
+		"/authorities/{category}/{operation}": {
+			"post": {
+				"operationId": "HasAuthority",
+				"responses": {
+					"200": {
+						"description": "权限结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/HasAuthorityResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取操作权限占位结果",
+				"summary": "返回固定的操作权限检查结果",
+				"tags": [
+					"权限管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "category",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "operation",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/authorities/permission/stat": {
+			"get": {
+				"operationId": "HasStatPermission",
+				"responses": {
+					"200": {
+						"description": "统计权限检查结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				},
+				"description": "检查统计权限",
+				"summary": "检查当前用户是否具备统计功能访问权限",
+				"tags": [
+					"权限管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/authorities/permission/{category}": {
+			"get": {
+				"operationId": "HasAssetPermission",
+				"responses": {
+					"200": {
+						"description": "资源权限结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AssetPermissionResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取资源权限占位结果",
+				"summary": "返回固定的资源权限配置结果",
+				"tags": [
+					"权限管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "category",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/authorities/task/{category}": {
+			"get": {
+				"operationId": "HasTaskPermission",
+				"responses": {
+					"200": {
+						"description": "任务权限信息",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/MaxPermissionResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "查询任务权限",
+				"summary": "查询当前用户指定任务分类的权限上限",
+				"tags": [
+					"权限管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "category",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/authorities/sensor/{category}": {
+			"get": {
+				"operationId": "HasSensorPermission",
+				"responses": {
+					"200": {
+						"description": "传感器权限信息",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/MaxPermissionResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "查询传感器权限",
+				"summary": "查询当前用户指定传感器分类的权限上限",
+				"tags": [
+					"权限管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "category",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/authorities/scale/{category}": {
+			"get": {
+				"operationId": "HasScalePermission",
+				"responses": {
+					"200": {
+						"description": "扩容权限结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/MaxPermissionResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取扩容权限占位结果",
+				"summary": "返回固定的扩容权限上限",
+				"tags": [
+					"权限管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "category",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/builds": {
+			"get": {
+				"operationId": "GetList",
+				"responses": {
+					"200": {
+						"description": "构建列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/BuildListResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取构建列表",
+				"summary": "分页查询构建记录列表",
+				"tags": [
+					"构建管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "page",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "pageSize",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			},
+			"post": {
+				"operationId": "Create",
+				"responses": {
+					"200": {
+						"description": "新建构建标识",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/BuildCreateResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "创建构建",
+				"summary": "创建新的构建记录",
+				"tags": [
+					"构建管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/BuildUpsertBody"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/builds/latest": {
+			"get": {
+				"operationId": "GetLatestBuild",
+				"responses": {
+					"200": {
+						"description": "最新构建信息",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/BuildLatestResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取最新构建",
+				"summary": "查询最新发布的构建信息",
+				"tags": [
+					"构建管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/builds/{id}": {
+			"get": {
+				"operationId": "GetOne",
+				"responses": {
+					"200": {
+						"description": "构建详情",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/BuildOneResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取构建详情",
+				"summary": "根据构建ID查询构建详情",
+				"tags": [
+					"构建管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"put": {
+				"operationId": "Update",
+				"responses": {
+					"200": {
+						"description": "更新后的构建标识",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/BuildUpdateResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "更新构建",
+				"summary": "根据构建ID更新构建信息",
+				"tags": [
+					"构建管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/Partial_BuildUpsertBody_"
+							}
+						}
+					}
+				}
+			},
+			"delete": {
+				"operationId": "Delete",
+				"responses": {
+					"200": {
+						"description": "已删除的构建版本",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/BuildDeleteResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "删除构建",
+				"summary": "根据构建ID删除构建记录",
+				"tags": [
+					"构建管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/cli-auth/device": {
+			"post": {
+				"operationId": "Start",
+				"responses": {
+					"200": {
+						"description": "授权请求信息",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CliAuthStartResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "发起 CLI 授权",
+				"summary": "CLI 申请设备授权，返回 device_code 与 user_code（公开接口）",
+				"tags": [
+					"CLI 授权"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": false,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CliAuthStartRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/cli-auth/token": {
+			"post": {
+				"operationId": "Poll",
+				"responses": {
+					"200": {
+						"description": "授权状态",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CliAuthTokenResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "轮询 CLI 授权结果",
+				"summary": "CLI 用 device_code 轮询；批准后返回一次性 token（公开接口）",
+				"tags": [
+					"CLI 授权"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CliAuthTokenRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/cli-auth/preview": {
+			"post": {
+				"operationId": "Preview",
+				"responses": {
+					"200": {
+						"description": "授权请求信息；不存在或已过期时 found 为 false",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CliAuthPreviewResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "查看待批准的 CLI 授权请求",
+				"summary": "确认页取 CLI 名称与剩余时间",
+				"tags": [
+					"CLI 授权"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CliAuthPreviewRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/cli-auth/approve": {
+			"post": {
+				"operationId": "Approve",
+				"responses": {
+					"200": {
+						"description": "是否处理成功；请求不存在、已过期或已处理时 success 为 false",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CliAuthResultResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "批准或拒绝 CLI 授权",
+				"summary": "当前登录用户批准或拒绝 user_code 对应的 CLI 授权请求",
+				"tags": [
+					"CLI 授权"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CliAuthApproveRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/cli-auth/session": {
+			"delete": {
+				"operationId": "RevokeCurrent",
+				"responses": {
+					"200": {
+						"description": "登出成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/BaseResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "CLI 登出",
+				"summary": "硬删除当前 token，供 CLI logout 使用",
+				"tags": [
+					"CLI 授权"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/configs/limit": {
+			"get": {
+				"operationId": "GetLimitConfig",
+				"responses": {
+					"200": {
+						"description": "限制配置信息",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/LimitConfig"
+										}
+									],
+									"nullable": true
+								}
+							}
+						}
+					}
+				},
+				"description": "获取限制配置",
+				"summary": "查询系统限制配置",
+				"tags": [
+					"配置管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/configs/authority": {
+			"get": {
+				"operationId": "GetAuthorityConfig",
+				"responses": {
+					"200": {
+						"description": "权限配置信息",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AuthorityConfig"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取权限配置",
+				"summary": "查询系统权限配置",
+				"tags": [
+					"配置管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/departments": {
+			"get": {
+				"operationId": "List",
+				"responses": {
+					"200": {
+						"description": "部门列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/DepartmentList"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取部门列表",
+				"summary": "查询当前上下文可见的部门列表",
+				"tags": [
+					"部门管理"
+				],
+				"security": [],
+				"parameters": []
+			},
+			"post": {
+				"operationId": "Create",
+				"responses": {
+					"200": {
+						"description": "新建部门标识",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GeneralResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "创建部门",
+				"summary": "创建新的部门记录",
+				"tags": [
+					"部门管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/DepartmentCreateRequest"
+							}
+						}
+					}
+				}
+			},
+			"delete": {
+				"operationId": "Delete",
+				"responses": {
+					"200": {
+						"description": "已删除的部门标识",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/DepartmentDeleteResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "删除部门",
+				"summary": "批量删除部门记录",
+				"tags": [
+					"部门管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/DepartmentDeleteRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/departments/{id}": {
+			"get": {
+				"operationId": "Get",
+				"responses": {
+					"200": {
+						"description": "部门详情",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Department"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取部门详情",
+				"summary": "根据部门ID查询部门详情",
+				"tags": [
+					"部门管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"put": {
+				"operationId": "Update",
+				"responses": {
+					"200": {
+						"description": "更新后的部门信息",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/DepartmentSaveResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "更新部门",
+				"summary": "根据部门ID更新部门信息",
+				"tags": [
+					"部门管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/DepartmentSaveRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/departments/isRepeat": {
+			"post": {
+				"operationId": "IsRepeat",
+				"responses": {
+					"200": {
+						"description": "部门重名检查结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/IsRepeatResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "检查部门重名",
+				"summary": "检查部门名称是否重复",
+				"tags": [
+					"部门管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/IsRepeatRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/departments/move": {
+			"post": {
+				"operationId": "Move",
+				"responses": {
+					"200": {
+						"description": "部门移动结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CategoryMoveResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "移动部门",
+				"summary": "调整部门的层级关系或排序位置",
+				"tags": [
+					"部门管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CategoryMoveRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/health": {
+			"get": {
+				"operationId": "Get",
+				"responses": {
+					"200": {
+						"description": "服务健康信息",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/HealthResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "健康检查",
+				"summary": "检查服务健康状态",
+				"tags": [
+					"系统"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/health/ready": {
+			"get": {
+				"operationId": "GetReadiness",
+				"responses": {
+					"200": {
+						"description": "各依赖的检查结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ReadinessResponse"
+								}
+							}
+						}
+					},
+					"503": {
+						"description": "服务未就绪",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ReadinessResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "就绪检查",
+				"summary": "启动完成且数据库、Redis 可用时返回 200，否则返回 503",
+				"tags": [
+					"系统"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/integration": {
+			"get": {
+				"operationId": "Get",
+				"responses": {
+					"200": {
+						"description": "集成配置列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/IntegrationControllerListResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取集成列表",
+				"summary": "按分类分页查询集成配置列表",
+				"tags": [
+					"集成管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "category",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "page",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "pageSize",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			},
+			"post": {
+				"operationId": "Create",
+				"responses": {
+					"200": {
+						"description": "新建集成配置标识",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/IntegrationControllerIdResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "创建集成配置",
+				"summary": "创建新的集成配置",
+				"tags": [
+					"集成管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/Partial_Integration_"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/integration/{id}": {
+			"get": {
+				"operationId": "GetOne",
+				"responses": {
+					"200": {
+						"description": "集成配置详情",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/IntegrationControllerOneResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取集成详情",
+				"summary": "根据集成ID查询集成配置详情",
+				"tags": [
+					"集成管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"put": {
+				"operationId": "Update",
+				"responses": {
+					"200": {
+						"description": "更新后的集成配置标识",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/IntegrationControllerIdResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "更新集成配置",
+				"summary": "根据集成ID更新集成配置",
+				"tags": [
+					"集成管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/Partial_Integration_"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/integration/delete": {
+			"post": {
+				"operationId": "Delete",
+				"responses": {
+					"200": {
+						"description": "已删除的集成配置标识",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/IntegrationControllerDeletedResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "删除集成配置",
+				"summary": "批量删除集成配置记录",
+				"tags": [
+					"集成管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/IntegrationDeleteBody"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/integration/isRepeat": {
+			"post": {
+				"operationId": "IsRepeat",
+				"responses": {
+					"200": {
+						"description": "集成配置重名检查结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/IntegrationControllerIsRepeatResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "检查集成配置重名",
+				"summary": "检查集成配置名称是否重复",
+				"tags": [
+					"集成管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/IntegrationRepeatBody"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/logs/trace": {
+			"post": {
+				"operationId": "Trace",
+				"responses": {
+					"202": {
+						"description": "Accepted",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SuccessResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "上报 Trace 日志",
+				"summary": "接收并记录 Trace 级别日志",
+				"tags": [
+					"日志管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/LogRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/logs/debug": {
+			"post": {
+				"operationId": "Debug",
+				"responses": {
+					"202": {
+						"description": "Accepted",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SuccessResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "上报 Debug 日志",
+				"summary": "接收并记录 Debug 级别日志",
+				"tags": [
+					"日志管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/LogRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/logs/info": {
+			"post": {
+				"operationId": "Info",
+				"responses": {
+					"202": {
+						"description": "Accepted",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SuccessResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "上报 Info 日志",
+				"summary": "接收并记录 Info 级别日志",
+				"tags": [
+					"日志管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/LogRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/logs/warn": {
+			"post": {
+				"operationId": "Warn",
+				"responses": {
+					"202": {
+						"description": "Accepted",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SuccessResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "上报 Warn 日志",
+				"summary": "接收并记录 Warn 级别日志",
+				"tags": [
+					"日志管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/LogRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/logs/error": {
+			"post": {
+				"operationId": "Error",
+				"responses": {
+					"202": {
+						"description": "Accepted",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SuccessResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "上报 Error 日志",
+				"summary": "接收并记录 Error 级别日志",
+				"tags": [
+					"日志管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/LogRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/logs/fatal": {
+			"post": {
+				"operationId": "Fatal",
+				"responses": {
+					"202": {
+						"description": "Accepted",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SuccessResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "上报 Fatal 日志",
+				"summary": "接收并记录 Fatal 级别日志",
+				"tags": [
+					"日志管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/LogRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/logs": {
+			"get": {
+				"operationId": "Logs",
+				"responses": {
+					"200": {
+						"description": "日志查询结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/LogResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取任务日志",
+				"summary": "根据任务ID查询任务日志内容",
+				"tags": [
+					"日志管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "taskId",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "next",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/notices": {
+			"get": {
+				"operationId": "List",
+				"responses": {
+					"200": {
+						"description": "通知列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/NotificationListResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取通知列表",
+				"summary": "分页查询当前用户的通知列表",
+				"tags": [
+					"通知管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "page",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "pageSize",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			},
+			"post": {
+				"operationId": "Create",
+				"responses": {
+					"200": {
+						"description": "新建通知标识",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/NotificationCreateResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "创建通知",
+				"summary": "创建新的通知记录",
+				"tags": [
+					"通知管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {}
+						}
+					}
+				}
+			}
+		},
+		"/notices/sendAll": {
+			"post": {
+				"operationId": "SendAll",
+				"responses": {
+					"200": {
+						"description": "通知发送结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SuccessResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "全量发送通知",
+				"summary": "向所有目标发送通知消息",
+				"tags": [
+					"通知管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {}
+						}
+					}
+				}
+			}
+		},
+		"/notices/haveRead": {
+			"post": {
+				"operationId": "HaveReadNotice",
+				"responses": {
+					"200": {
+						"description": "已读标记结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SuccessResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "标记通知已读",
+				"summary": "将指定通知标记为已读",
+				"tags": [
+					"通知管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {}
+						}
+					}
+				}
+			}
+		},
+		"/notices/unread": {
+			"get": {
+				"operationId": "GetUnreadNotice",
+				"responses": {
+					"200": {
+						"description": "未读通知列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/NoticeUnreadResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取未读通知",
+				"summary": "查询当前用户的未读通知列表",
+				"tags": [
+					"通知管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/notices/refresh": {
+			"post": {
+				"operationId": "Refresh",
+				"responses": {
+					"200": {
+						"description": "刷新推送结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SuccessResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "刷新通知",
+				"summary": "推送资源或库刷新通知",
+				"tags": [
+					"通知管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {}
+						}
+					}
+				}
+			}
+		},
+		"/notices/sendJSON": {
+			"post": {
+				"operationId": "SendJSON",
+				"responses": {
+					"200": {
+						"description": "消息发送结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SuccessResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "发送 JSON 通知",
+				"summary": "通过 WebSocket 发送 JSON 格式通知消息",
+				"tags": [
+					"通知管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {}
+						}
+					}
+				}
+			}
+		},
+		"/organizations/{id}/organizationUsers": {
+			"get": {
+				"operationId": "OrganizationUserList",
+				"responses": {
+					"200": {
+						"description": "组织成员列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OrganizationUsersResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取组织成员列表",
+				"summary": "根据组织ID查询组织成员列表",
+				"tags": [
+					"组织管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/organizations/{id}/userIds": {
+			"get": {
+				"operationId": "OrganizationUserIdList",
+				"responses": {
+					"200": {
+						"description": "组织成员ID列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OrganizationUserIdsResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取组织成员ID列表",
+				"summary": "根据组织ID查询组织成员ID列表",
+				"tags": [
+					"组织管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/organizations": {
+			"post": {
+				"operationId": "Create",
+				"responses": {
+					"200": {
+						"description": "新建组织信息",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OrganizationCreateResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "创建组织",
+				"summary": "创建新的组织记录（超级管理员不可用）",
+				"tags": [
+					"组织管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/OrganizationCreateRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/organizations/{id}": {
+			"get": {
+				"operationId": "Get",
+				"responses": {
+					"200": {
+						"description": "组织详情",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OrganizationGetResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取组织详情",
+				"summary": "根据组织ID查询组织详情及成员信息",
+				"tags": [
+					"组织管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"delete": {
+				"operationId": "Delete",
+				"responses": {
+					"200": {
+						"description": "已删除的组织标识",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OrganizationDeleteResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "删除组织",
+				"summary": "根据组织ID删除组织记录",
+				"tags": [
+					"组织管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/organizations/organizationUserState": {
+			"put": {
+				"operationId": "UpdateOrganizationUserState",
+				"responses": {
+					"200": {
+						"description": "更新后的组织成员信息",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OrganizationUpdateUserStateResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "更新组织成员状态",
+				"summary": "更新组织成员的加入状态（超级管理员不可用）",
+				"tags": [
+					"组织管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/OrganizationUpdateUserStateRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/organizations/organizationUser": {
+			"post": {
+				"operationId": "Invite",
+				"responses": {
+					"200": {
+						"description": "邀请结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OrganizationInviteResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "邀请组织成员",
+				"summary": "邀请用户加入指定组织",
+				"tags": [
+					"组织管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/OrganizationInviteRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/organizations/organizationUser/{id}": {
+			"delete": {
+				"operationId": "DeleteOrganizationUser",
+				"responses": {
+					"200": {
+						"description": "已移除的组织成员信息",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OrganizationUserDeleteResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "移除组织成员",
+				"summary": "根据组织成员ID移除组织成员",
+				"tags": [
+					"组织管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/organizations/isrepeat": {
+			"post": {
+				"operationId": "IsRepeat",
+				"responses": {
+					"200": {
+						"description": "组织重名检查结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/IsRepeatResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "检查组织重名",
+				"summary": "检查组织名称是否重复",
+				"tags": [
+					"组织管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/IsRepeatRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/organizations/default": {
+			"post": {
+				"operationId": "AddDefaultOrganization",
+				"responses": {
+					"200": {
+						"description": "默认组织添加结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SuccessResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "添加默认组织",
+				"summary": "为一个或多个用户添加默认组织",
+				"tags": [
+					"组织管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/OrganizationAddDefaultRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/projects/{id}": {
+			"get": {
+				"operationId": "GetProject",
+				"responses": {
+					"200": {
+						"description": "项目详情",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ProjectGetResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取项目详情",
+				"summary": "根据项目ID获取项目的详细信息",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"put": {
+				"operationId": "UpdateProject",
+				"responses": {
+					"200": {
+						"description": "更新成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ProjectUpdateResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "更新项目信息",
+				"summary": "更新项目的名称和描述",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ProjectUpdateRequest"
+							}
+						}
+					}
+				}
+			},
+			"delete": {
+				"operationId": "DeleteProject",
+				"responses": {
+					"200": {
+						"description": "删除成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ProjectDeleteResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "删除项目",
+				"summary": "删除指定的项目（需要相应权限）",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/projects/{id}/projectUser": {
+			"get": {
+				"operationId": "GetProjectUser",
+				"responses": {
+					"200": {
+						"description": "当前用户的项目成员信息",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ProjectGetUserResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取当前用户在项目中的信息",
+				"summary": "查询当前登录用户在指定项目中的成员关系信息",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/projects/{id}/projectUsers": {
+			"get": {
+				"operationId": "GetProjectUserList",
+				"responses": {
+					"200": {
+						"description": "项目成员列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ProjectUsersResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取项目成员列表",
+				"summary": "分页获取项目的所有成员",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "page",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "pageSize",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "search",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"post": {
+				"operationId": "CreateProjectUser",
+				"responses": {
+					"200": {
+						"description": "添加成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ProjectUserCreateResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "添加项目成员",
+				"summary": "为项目添加新成员并分配角色",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ProjectUserCreateRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/projects/{id}/projectRoles": {
+			"get": {
+				"operationId": "GetProjectRoleList",
+				"responses": {
+					"200": {
+						"description": "项目角色列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ProjectRolesResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取项目角色列表",
+				"summary": "查询项目的所有角色及其权限配置",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"post": {
+				"operationId": "CreateProjectRole",
+				"responses": {
+					"200": {
+						"description": "创建成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ProjectRoleCreateResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "创建项目角色",
+				"summary": "为项目创建新的角色并配置权限",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ProjectRoleCreateRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/projects/{id}/projectRoles/user": {
+			"get": {
+				"operationId": "GetProjectRoleByUserId",
+				"responses": {
+					"200": {
+						"description": "当前用户的项目角色",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ProjectRoleResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取当前用户的项目角色",
+				"summary": "查询当前登录用户在指定项目中的角色信息",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/projects/{id}/users/{search}": {
+			"get": {
+				"operationId": "GetUserSearchList",
+				"responses": {
+					"200": {
+						"description": "搜索结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ProjectUserSearchResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "搜索可添加的用户",
+				"summary": "根据关键词搜索可添加到项目的用户列表",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "search",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/projects": {
+			"post": {
+				"operationId": "CreateProject",
+				"responses": {
+					"200": {
+						"description": "创建成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ProjectCreateResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "创建新项目",
+				"summary": "创建一个新的仿真项目（仅超级管理员）",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ProjectCreateRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/projects/{id}/projectUsers/{projectUserId}": {
+			"put": {
+				"operationId": "UpdateProjectUser",
+				"responses": {
+					"200": {
+						"description": "更新成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ProjectUserUpdateResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "更新项目成员角色",
+				"summary": "修改项目成员的角色分配",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "projectUserId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ProjectUserUpdateRequest"
+							}
+						}
+					}
+				}
+			},
+			"delete": {
+				"operationId": "DeleteProjectUser",
+				"responses": {
+					"200": {
+						"description": "移除成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ProjectUserDeleteResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "移除项目成员",
+				"summary": "从项目中移除指定成员",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "projectUserId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/projects/{id}/projectRoles/{projectRoleId}": {
+			"put": {
+				"operationId": "UpdateProjectRole",
+				"responses": {
+					"200": {
+						"description": "更新成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ProjectRoleUpdateResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "更新项目角色",
+				"summary": "更新项目角色的名称和权限配置",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "projectRoleId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ProjectRoleUpdateRequest"
+							}
+						}
+					}
+				}
+			},
+			"delete": {
+				"operationId": "DeleteProjectRole",
+				"responses": {
+					"200": {
+						"description": "删除成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ProjectRoleDeleteResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "删除项目角色",
+				"summary": "删除项目中的指定角色（需确保无成员使用该角色）",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "projectRoleId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/projects/isRepeat": {
+			"post": {
+				"operationId": "IsRepeat",
+				"responses": {
+					"200": {
+						"description": "检查结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/IsRepeatResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "检查项目名称是否重复",
+				"summary": "验证项目名称是否已被使用（仅超级管理员）",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/IsRepeatRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/projects/{id}/projectRoles/isRepeat": {
+			"post": {
+				"operationId": "IsProjectRolesRepeat",
+				"responses": {
+					"200": {
+						"description": "检查结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/IsRepeatResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "检查项目角色名称是否重复",
+				"summary": "验证项目角色名称是否已在该项目中使用",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/IsRepeatRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/projects/{projectId}/authorities/projectAsset/{category}/{operation}": {
+			"get": {
+				"operationId": "GetProjectAssetPermission",
+				"responses": {
+					"200": {
+						"description": "权限检查结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/HasAuthorityResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "检查项目资产权限",
+				"summary": "检查当前用户是否拥有指定项目资产类别的操作权限",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "projectId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "category",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "operation",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/projects/authorities/asset": {
+			"post": {
+				"operationId": "SetUserAssetPermission",
+				"responses": {
+					"200": {
+						"description": "设置成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SuccessResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "设置项目资产权限",
+				"summary": "为项目角色设置指定资产类别的操作权限",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ProjectUpdateAuthorityRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/projects/authorities/asset/binary": {
+			"post": {
+				"operationId": "SetUserAssetPermissionBinary",
+				"responses": {
+					"200": {
+						"description": "设置成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SuccessResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "批量设置项目资产权限",
+				"summary": "使用二进制格式批量设置项目角色的资产类别权限",
+				"tags": [
+					"项目管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ProjectUpdateAuthorityBinaryRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/roles": {
+			"get": {
+				"operationId": "GetList",
+				"responses": {
+					"200": {
+						"description": "角色列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/RoleListResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取角色列表",
+				"summary": "按平台查询角色列表",
+				"tags": [
+					"角色管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "platform",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"post": {
+				"operationId": "Create",
+				"responses": {
+					"200": {
+						"description": "新建角色标识",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/RoleCreateResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "创建角色",
+				"summary": "创建新的角色记录",
+				"tags": [
+					"角色管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/RoleCreateRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/roles/{id}": {
+			"get": {
+				"operationId": "GetOne",
+				"responses": {
+					"200": {
+						"description": "角色详情",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/RoleOneResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取角色详情",
+				"summary": "根据角色ID查询角色详情",
+				"tags": [
+					"角色管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"put": {
+				"operationId": "Update",
+				"responses": {
+					"200": {
+						"description": "更新后的角色标识",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/RoleUpdateResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "更新角色",
+				"summary": "根据角色ID更新角色信息",
+				"tags": [
+					"角色管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/RoleUpdateRequest"
+							}
+						}
+					}
+				}
+			},
+			"delete": {
+				"operationId": "Delete",
+				"responses": {
+					"200": {
+						"description": "已删除的角色标识",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/RoleDeleteResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "删除角色",
+				"summary": "根据角色ID删除角色记录",
+				"tags": [
+					"角色管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/roles/{id}/users": {
+			"get": {
+				"operationId": "GetUsers",
+				"responses": {
+					"200": {
+						"description": "角色用户列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/RoleUsersResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取角色用户列表",
+				"summary": "根据角色ID查询绑定的用户列表",
+				"tags": [
+					"角色管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/roles/isRepeat": {
+			"post": {
+				"operationId": "IsRepeat",
+				"responses": {
+					"200": {
+						"description": "角色重名检查结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/IsRepeatResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "检查角色重名",
+				"summary": "检查角色名称是否重复",
+				"tags": [
+					"角色管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/RoleRepeatDto"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/session": {
+			"get": {
+				"operationId": "GetSession",
+				"responses": {
+					"200": {
+						"description": "会话信息",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/UserSession"
+										}
+									],
+									"nullable": true
+								}
+							}
+						}
+					}
+				},
+				"description": "获取当前会话信息",
+				"summary": "获取当前登录用户的会话详情",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "isWebRequest",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/users/roles": {
+			"get": {
+				"operationId": "GetRoles",
+				"responses": {
+					"200": {
+						"description": "角色列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/Role"
+									},
+									"type": "array",
+									"nullable": true
+								}
+							}
+						}
+					}
+				},
+				"description": "获取用户角色列表",
+				"summary": "获取当前登录用户的角色权限列表",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/users": {
+			"get": {
+				"operationId": "Get",
+				"responses": {
+					"200": {
+						"description": "用户信息",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/User"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取当前用户信息",
+				"summary": "获取当前登录用户的详细信息",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": []
+			},
+			"post": {
+				"operationId": "Create",
+				"responses": {
+					"200": {
+						"description": "创建成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"username": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"username"
+									],
+									"type": "object"
+								}
+							}
+						}
+					}
+				},
+				"description": "创建新用户",
+				"summary": "创建一个新的用户账号",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserCreateRequest"
+							}
+						}
+					}
+				}
+			},
+			"put": {
+				"operationId": "Save",
+				"responses": {
+					"200": {
+						"description": "更新成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserSaveResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "更新当前用户信息",
+				"summary": "更新当前登录用户的个人信息",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserSaveRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/getList": {
+			"get": {
+				"operationId": "GetList",
+				"responses": {
+					"200": {
+						"description": "用户列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserListResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取用户列表",
+				"summary": "分页查询用户列表，支持搜索和筛选",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "page",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "pageSize",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "search",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "departments",
+						"required": false,
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						}
+					},
+					{
+						"in": "query",
+						"name": "platform",
+						"required": false,
+						"schema": {
+							"$ref": "#/components/schemas/Platform"
+						}
+					}
+				]
+			}
+		},
+		"/users/getUsers": {
+			"get": {
+				"operationId": "GetUsers",
+				"responses": {
+					"200": {
+						"description": "用户列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserMapResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取所有用户",
+				"summary": "获取系统中所有用户的基本信息（不分页）",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/users/ids": {
+			"get": {
+				"operationId": "GetListOnlyId",
+				"responses": {
+					"200": {
+						"description": "用户ID列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserListResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取用户ID列表",
+				"summary": "分页查询用户ID列表（仅返回ID，用于性能优化）",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "page",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "pageSize",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "search",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/users/help/update": {
+			"post": {
+				"operationId": "UpdateHelp",
+				"responses": {
+					"200": {
+						"description": "更新成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserSaveHelpResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "更新帮助提示状态",
+				"summary": "更新用户的帮助提示显示状态",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserSaveHelpRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/help/open": {
+			"post": {
+				"operationId": "OpenHelp",
+				"responses": {
+					"200": {
+						"description": "操作成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserOpenHelpResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "打开帮助提示",
+				"summary": "标记某个帮助提示为已打开状态",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserOpenHelpRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/help/reset": {
+			"post": {
+				"operationId": "ResetHelp",
+				"responses": {
+					"200": {
+						"description": "重置成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserSaveHelpResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "重置帮助提示",
+				"summary": "重置用户的所有帮助提示状态为初始状态",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/users/help/close": {
+			"post": {
+				"operationId": "CloseHelp",
+				"responses": {
+					"200": {
+						"description": "关闭成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserSaveHelpResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "关闭帮助提示",
+				"summary": "标记某个帮助提示为已关闭状态",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserCloseHelpRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/agreement": {
+			"put": {
+				"operationId": "UpdateAgreement",
+				"responses": {
+					"200": {
+						"description": "操作成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				},
+				"description": "同意用户协议",
+				"summary": "标记当前用户已同意用户协议",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": []
+			},
+			"get": {
+				"operationId": "GetAgreement",
+				"responses": {
+					"200": {
+						"description": "协议状态",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取用户协议状态",
+				"summary": "获取当前用户是否已同意用户协议",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/users/assist": {
+			"put": {
+				"operationId": "UpdateAssist",
+				"responses": {
+					"200": {
+						"description": "更新成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "string"
+								}
+							}
+						}
+					}
+				},
+				"description": "更新辅助引导步骤",
+				"summary": "更新用户的辅助引导当前步骤",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserAssistRequest"
+							}
+						}
+					}
+				}
+			},
+			"get": {
+				"operationId": "GetAssist",
+				"responses": {
+					"200": {
+						"description": "辅助引导步骤",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserAssistResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取辅助引导步骤",
+				"summary": "获取用户当前的辅助引导步骤",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/users/configguide": {
+			"get": {
+				"operationId": "GetConfigGuide",
+				"responses": {
+					"200": {
+						"description": "配置引导状态",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取配置引导状态",
+				"summary": "获取用户是否已完成配置引导",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": []
+			},
+			"put": {
+				"operationId": "UpdateConfigGuide",
+				"responses": {
+					"200": {
+						"description": "更新成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				},
+				"description": "更新配置引导状态",
+				"summary": "更新用户的配置引导完成状态",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserConfigGuideRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/login": {
+			"post": {
+				"operationId": "Login",
+				"responses": {
+					"200": {
+						"description": "登录成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserLoginResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "用户登录",
+				"summary": "通过用户名和密码进行登录认证",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserLoginRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/adminLogin": {
+			"post": {
+				"operationId": "AdminLogin",
+				"responses": {
+					"200": {
+						"description": "登录结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserLoginResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "管理员登录",
+				"summary": "管理员专用登录接口，仅限超级管理员和管理员角色",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserLoginRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/liberalLogin": {
+			"post": {
+				"operationId": "LiberalLogin",
+				"responses": {
+					"200": {
+						"description": "登录结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserLoginResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "自由登录",
+				"summary": "无需密码的快速登录方式（仅用于特定场景）",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserLoginRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/logout": {
+			"post": {
+				"operationId": "Logout",
+				"responses": {
+					"200": {
+						"description": "登出成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/BaseResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "用户登出",
+				"summary": "退出登录，清除会话信息",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/users/import": {
+			"post": {
+				"operationId": "Import",
+				"responses": {
+					"200": {
+						"description": "导入结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserControllerImportResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "批量导入用户",
+				"summary": "批量导入用户账号，自动创建并关联到默认项目",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserImportDto"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/{id}": {
+			"delete": {
+				"operationId": "Delete",
+				"responses": {
+					"201": {
+						"description": "Created",
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"username": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"username"
+									],
+									"type": "object"
+								}
+							}
+						}
+					}
+				},
+				"description": "删除用户",
+				"summary": "删除指定ID的用户账号",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/users/update": {
+			"put": {
+				"operationId": "Update2",
+				"responses": {
+					"200": {
+						"description": "更新成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserUpdateResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "更新用户信息",
+				"summary": "更新指定用户的详细信息（管理员操作）",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserUpdateRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/{id}/isRepeat": {
+			"get": {
+				"operationId": "IsRepeat",
+				"responses": {
+					"200": {
+						"description": "检查结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserIsRepeatResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "检查用户名是否重复",
+				"summary": "验证用户名是否已被使用",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/users/{id}/hasOrganization": {
+			"get": {
+				"operationId": "GetHasOrganization",
+				"responses": {
+					"200": {
+						"description": "检查结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserHasOrganizationResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "检查用户组织归属",
+				"summary": "检查用户是否存在以及是否属于某个组织",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/users/envs": {
+			"get": {
+				"operationId": "Envs",
+				"responses": {
+					"200": {
+						"description": "环境配置",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserControllerEnvResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取环境配置",
+				"summary": "获取前端可访问的环境变量配置",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/users/info": {
+			"get": {
+				"operationId": "Info",
+				"responses": {
+					"200": {
+						"description": "初始化信息",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserInitInfoResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取用户初始化信息",
+				"summary": "获取用户登录后所需的完整初始化信息，包括环境配置、用户信息、协议状态等",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/users/user": {
+			"get": {
+				"operationId": "User",
+				"responses": {
+					"200": {
+						"description": "用户完整信息",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserCurrentResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取当前用户完整信息",
+				"summary": "获取当前登录用户的完整详细信息（包括会话刷新）",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/users/avatar": {
+			"post": {
+				"operationId": "Avatar",
+				"responses": {
+					"200": {
+						"description": "头像设置结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserUploadAvatarResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "设置用户头像",
+				"summary": "根据头像资源 ID 设置当前用户头像",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/GeneralRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/standalone": {
+			"get": {
+				"operationId": "Standalone",
+				"responses": {
+					"200": {
+						"description": "独立模式令牌",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserLoginResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "独立模式登录",
+				"summary": "获取独立模式下的认证令牌（用于单机版或离线模式）",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/users/isCloud": {
+			"get": {
+				"operationId": "IsCloud",
+				"responses": {
+					"200": {
+						"description": "云平台状态",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserIsCloudResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取云平台状态",
+				"summary": "获取当前系统是否为云平台模式及相关配置",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/users/check": {
+			"post": {
+				"operationId": "Check",
+				"responses": {
+					"200": {
+						"description": "检查结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserCheckResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "检查用户登录状态",
+				"summary": "检查用户是否被锁定或限流，返回检查令牌（用于登录前验证）",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserCheckRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/changePassword": {
+			"post": {
+				"operationId": "ChangePassword",
+				"responses": {
+					"200": {
+						"description": "修改结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserChangePasswoedResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "修改密码",
+				"summary": "用户修改自己的登录密码",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserChangePasswoedRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/upgradeOrRenew": {
+			"post": {
+				"operationId": "UpgradeOrRenew",
+				"responses": {
+					"200": {
+						"description": "操作结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserChangePasswoedResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "升级或续期账号",
+				"summary": "用户账号升级或许可证续期",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserUpgradeRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/allRoles": {
+			"get": {
+				"operationId": "GetAllRoleIds",
+				"responses": {
+					"200": {
+						"description": "角色列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/RolesResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取所有角色列表",
+				"summary": "获取系统中定义的所有角色列表",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/users/feedback": {
+			"post": {
+				"operationId": "SendMail",
+				"responses": {
+					"200": {
+						"description": "提交成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserFeedbackResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "提交用户反馈",
+				"summary": "用户提交问题反馈或建议",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserFeedbackRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/lockedChecks": {
+			"get": {
+				"operationId": "GetLockedChecks",
+				"responses": {
+					"200": {
+						"description": "被锁定的用户列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserLockedChecksResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取被锁定的用户列表",
+				"summary": "获取所有因登录失败被锁定的用户名列表",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/users/unlockCheck": {
+			"put": {
+				"operationId": "UnlockCheck",
+				"responses": {
+					"200": {
+						"description": "解锁结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserUnlockedCheckResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "解锁被锁定的用户",
+				"summary": "解除指定用户的登录锁定状态",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserCheckRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/releaseNote/{version}": {
+			"get": {
+				"operationId": "GetReleaseNote",
+				"responses": {
+					"200": {
+						"description": "版本发布说明",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserReleaseNoteResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取版本发布说明",
+				"summary": "获取指定版本的更新说明和新功能介绍",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "version",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/users/verify/{token}": {
+			"get": {
+				"operationId": "VerifyToken",
+				"responses": {
+					"200": {
+						"description": "验证结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserVerifyTokenResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "验证令牌有效性",
+				"summary": "检查指定令牌是否存在于当前会话存储中",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "token",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/users/moveDepartment": {
+			"post": {
+				"operationId": "MoveDepartment",
+				"responses": {
+					"200": {
+						"description": "移动成功",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserMoveDepartmentResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "移动用户到部门",
+				"summary": "批量将用户移动到指定部门",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserMoveDepartmentRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/wdp/resetPassword": {
+			"post": {
+				"operationId": "ResetPassword",
+				"responses": {
+					"200": {
+						"description": "重置结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserRegisterResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "WDP重置密码",
+				"summary": "通过WDP平台重置用户密码",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/WDPResetPasswordData"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/wdp/register": {
+			"post": {
+				"operationId": "Register",
+				"responses": {
+					"200": {
+						"description": "注册结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserRegisterResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "WDP用户注册",
+				"summary": "通过WDP平台注册新用户",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/WDPRegisterData"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/users/wdp/industryMenu": {
+			"get": {
+				"operationId": "GetIndustryMenu",
+				"responses": {
+					"200": {
+						"description": "行业菜单",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserWDPMenuResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取WDP行业菜单",
+				"summary": "获取WDP注册时可选的行业分类列表",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/users/wdp/cityMenu": {
+			"get": {
+				"operationId": "GetCityMenu",
+				"responses": {
+					"200": {
+						"description": "城市菜单",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserWDPMenuResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取WDP城市菜单",
+				"summary": "获取WDP注册时可选的城市列表",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/users/wdp/SmsCode/{mobile}": {
+			"get": {
+				"operationId": "SendSmsCode",
+				"responses": {
+					"200": {
+						"description": "发送结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SuccessResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "发送短信验证码",
+				"summary": "向指定手机号发送WDP注册或重置密码的短信验证码",
+				"tags": [
+					"用户管理"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "mobile",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/version": {
+			"get": {
+				"operationId": "Get",
+				"responses": {
+					"200": {
+						"description": "版本信息",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/VersionResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "获取版本信息",
+				"summary": "查询当前服务版本与提交信息",
+				"tags": [
+					"系统"
+				],
+				"security": [],
+				"parameters": []
+			}
+		}
+	},
+	"servers": [
+		{
+			"url": "/api"
+		}
+	]
+}

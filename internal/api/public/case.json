@@ -1,0 +1,111 @@
+{
+  "controller": "case",
+  "description": "用例和用例分类",
+  "methods": [
+    {
+      "command": "list",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "GET", "path": "/cases" }
+    },
+    {
+      "command": "count",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "GET", "path": "/cases/count" }
+    },
+    {
+      "command": "exists",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "GET", "path": "/cases/exists" }
+    },
+    {
+      "command": "ids",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "GET", "path": "/cases/ids" }
+    },
+    {
+      "command": "tags",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "GET", "path": "/cases/tags" }
+    },
+    {
+      "command": "get",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "GET", "path": "/cases/{id}" }
+    },
+    {
+      "command": "update",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "PATCH", "path": "/cases/{id}" }
+    },
+    {
+      "command": "data",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "GET", "path": "/cases/{id}/data" }
+    },
+    {
+      "command": "revisions",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "GET", "path": "/cases/{id}/revisions" }
+    },
+    {
+      "command": "revision",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "GET", "path": "/cases/{id}/revisions/{revision}" }
+    },
+    {
+      "command": "batch-get",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "POST", "path": "/cases/batch" }
+    },
+    {
+      "command": "data-batch-get",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "POST", "path": "/cases/datas/batch" }
+    },
+    {
+      "command": "referenced",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "POST", "path": "/cases/referenced" }
+    },
+    {
+      "command": "trash",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "POST", "path": "/cases/trash" }
+    },
+    {
+      "command": "category-list",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "GET", "path": "/categories" }
+    },
+    {
+      "command": "category-create",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "POST", "path": "/categories" }
+    },
+    {
+      "command": "category-exists",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "GET", "path": "/categories/exists" }
+    },
+    {
+      "command": "category-move",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "POST", "path": "/categories/move" }
+    },
+    {
+      "command": "category-get",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "GET", "path": "/categories/{id}" }
+    },
+    {
+      "command": "category-update",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "PATCH", "path": "/categories/{id}" }
+    },
+    {
+      "command": "category-delete",
+      "requiresAuth": true,
+      "openapi": { "file": "api-case.json", "method": "DELETE", "path": "/categories/{id}" }
+    }
+  ]
+}

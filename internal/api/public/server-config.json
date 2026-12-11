@@ -1,0 +1,8 @@
+{
+  "controller": "server-config",
+  "description": "查看服务端配置",
+  "methods": [
+    { "command": "get", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/configs" } },
+    { "command": "deploy-config", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/configs/deploy-config" } }
+  ]
+}

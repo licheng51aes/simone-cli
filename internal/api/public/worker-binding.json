@@ -1,0 +1,9 @@
+{
+  "controller": "worker-binding",
+  "omitFromOverview": true,
+  "description": "管理 Worker 绑定",
+  "methods": [
+    { "command": "list", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/workerBindings" } },
+    { "command": "create", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/workerBindings" } }
+  ]
+}

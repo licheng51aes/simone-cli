@@ -1,0 +1,32 @@
+{
+  "controller": "test",
+  "description": "测试管理",
+  "groups": [
+    {
+      "name": "plan",
+      "description": "管理测试计划",
+      "methods": [
+        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/testPlan" } },
+        { "command": "get", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/testPlan/{id}" } },
+        { "command": "create", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/testPlan" } },
+        { "command": "execute", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/testPlan/execute" } }
+      ]
+    },
+    {
+      "name": "task",
+      "description": "管理仿真任务和任务会话",
+      "methods": [
+        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/tasks" } },
+        { "command": "get", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/tasks/task" } },
+        { "command": "create", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/tasks" } },
+        { "command": "stop", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/tasks/stop" } },
+        { "command": "context", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/tasks/{taskId}/context" } },
+        { "command": "session-get", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/sessions/{id}" } },
+        { "command": "session-queue", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/sessions/queue" } },
+        { "command": "session-pause", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/sessions/{id}/pause" } },
+        { "command": "session-resume", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/sessions/{id}/resume" } },
+        { "command": "session-stop", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/sessions/stop" } }
+      ]
+    }
+  ]
+}

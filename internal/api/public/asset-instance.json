@@ -1,0 +1,9 @@
+{
+  "controller": "asset-instance",
+  "omitFromOverview": true,
+  "description": "管理资产实例",
+  "methods": [
+    { "command": "list", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/assetInstance/list" } },
+    { "command": "create", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/assetInstance" } }
+  ]
+}
