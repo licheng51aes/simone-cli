@@ -96,7 +96,7 @@ func (s *Service) Login(ctx context.Context) error {
 	}
 
 	started := time.Now()
-	data, err := s.call(ctx, "auth.device", map[string]string{"clientName": "simone-cli"}, "")
+	data, err := s.call(ctx, "auth.device", map[string]string{"clientName": "simone"}, "")
 	if err != nil {
 		return fmt.Errorf("start device authorization: %w", err)
 	}
