@@ -13,20 +13,31 @@ import (
 
 func NewCommand(catalog *api.Catalog) *cobra.Command {
 	return &cobra.Command{
-		Use:   "schema [group [subgroup] [command]]",
-		Short: "List API categories or show API input and output schemas",
-		Args:  cobra.MaximumNArgs(3),
+		Use:     "schema [group [subgroup] [command]]",
+		Short:   "List API categories or show API input and output schemas",
+		Example: "  simone schema ui\n  simone schema ui pageTestPlan",
+		Args:    cobra.MaximumNArgs(3),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			encoder := json.NewEncoder(cmd.OutOrStdout())
 			encoder.SetIndent("", "  ")
 			if len(args) == 0 {
 				return encoder.Encode(schemaOverviewOf(catalog.PublicGroups()))
 			}
+			if len(args) <= 2 && args[0] == "ui" {
+				action, err := uiActionSchema(catalog, args[1:])
+				if err != nil {
+					return err
+				}
+				return encoder.Encode(action)
+			}
 			name := strings.Join(args, ".")
+			definition, ok := catalog.Get(name)
+			if ok && definition.Standalone {
+				return encoder.Encode(schemaOf(definition))
+			}
 			if group := findGroup(catalog.PublicGroups(), strings.Split(name, ".")); group != nil {
 				return encoder.Encode(schemaCategoryOf(name, *group))
 			}
-			definition, ok := catalog.Get(name)
 			if !ok || definition.Internal {
 				return fmt.Errorf("unknown API %q", name)
 			}

@@ -11,10 +11,12 @@ import (
 )
 
 type OpenAPIRef struct {
-	File       string            `json:"file"`
-	Method     string            `json:"method"`
-	Path       string            `json:"path"`
-	FixedQuery map[string]string `json:"fixedQuery,omitempty"`
+	File               string            `json:"file"`
+	Method             string            `json:"method"`
+	Path               string            `json:"path"`
+	FixedQuery         map[string]string `json:"fixedQuery,omitempty"`
+	DefaultQuery       map[string]string `json:"defaultQuery,omitempty"`
+	RequiredBodyFields []string          `json:"requiredBodyFields,omitempty"`
 }
 
 type openAPIDocument struct {
@@ -49,7 +51,7 @@ func resolveOpenAPI(definition *Definition, documents map[string]*openAPIDocumen
 		gatewayPath = "/" + strings.TrimSuffix(ref.File, ".json") + ref.Path
 		switch ref.File {
 		case "api-case.json":
-			kind = responseSuccess
+			kind = responseCodeOrSuccess
 		case "api-scene.json", "api-evaluation.json":
 			kind = responseObject
 		}
@@ -101,7 +103,11 @@ func resolveOpenAPI(definition *Definition, documents map[string]*openAPIDocumen
 	if err != nil {
 		return err
 	}
-	bodyRequired, err := doc.addRequestBody(&input, operation, !definition.Internal)
+	defaultQuery, err := bindDefaultQuery(&input, ref.DefaultQuery)
+	if err != nil {
+		return err
+	}
+	bodyRequired, err := doc.addRequestBody(&input, operation, !definition.Internal && !definition.Standalone, ref.RequiredBodyFields)
 	if err != nil {
 		return err
 	}
@@ -117,7 +123,36 @@ func resolveOpenAPI(definition *Definition, documents map[string]*openAPIDocumen
 	definition.BodyRequired = bodyRequired
 	definition.responseKind = kind
 	definition.fixedQuery = fixedQuery
+	definition.defaultQuery = defaultQuery
 	return nil
+}
+
+func bindDefaultQuery(input *InputSchema, values map[string]string) (map[string]string, error) {
+	if len(values) == 0 {
+		return nil, nil
+	}
+	defaults := make(map[string]string, len(values))
+	for name, raw := range values {
+		property, ok := input.Properties[name]
+		if !ok || property.Location != "query" || property.Type == "array" {
+			return nil, fmt.Errorf("default query value %q must reference a scalar OpenAPI query parameter", name)
+		}
+		if slices.Contains(input.Required, name) {
+			return nil, fmt.Errorf("default query value %q must reference an optional parameter", name)
+		}
+		value, err := property.ParseValue(raw)
+		if err != nil {
+			return nil, fmt.Errorf("invalid default query value %q: %w", name, err)
+		}
+		encoded, err := json.Marshal(value)
+		if err != nil {
+			return nil, fmt.Errorf("encode default query value %q: %w", name, err)
+		}
+		property.Default = encoded
+		input.Properties[name] = property
+		defaults[property.Name] = raw
+	}
+	return defaults, nil
 }
 
 func bindFixedQuery(input *InputSchema, values map[string]string) (map[string]string, error) {
@@ -408,9 +443,12 @@ func (d *openAPIDocument) addParameters(input *InputSchema, requiresAuth bool, p
 	return nil
 }
 
-func (d *openAPIDocument) addRequestBody(input *InputSchema, operation map[string]any, wholeBody bool) (bool, error) {
+func (d *openAPIDocument) addRequestBody(input *InputSchema, operation map[string]any, wholeBody bool, requiredFields []string) (bool, error) {
 	raw, exists := operation["requestBody"]
 	if !exists {
+		if len(requiredFields) != 0 {
+			return false, fmt.Errorf("required body fields need an OpenAPI request body")
+		}
 		return false, nil
 	}
 	requestBody, err := d.resolveObject(raw, "OpenAPI requestBody")
@@ -435,6 +473,14 @@ func (d *openAPIDocument) addRequestBody(input *InputSchema, operation map[strin
 	}
 	if typeName, ok := body["type"].(string); !ok || typeName != "object" {
 		return false, fmt.Errorf("only object OpenAPI request bodies are supported")
+	}
+	if len(requiredFields) != 0 {
+		if !wholeBody || !required {
+			return false, fmt.Errorf("required body fields need a required JSON object body")
+		}
+		if err := requireBodyFields(body, requiredFields); err != nil {
+			return false, err
+		}
 	}
 	if wholeBody {
 		if _, exists := input.Properties["data"]; exists {
@@ -498,6 +544,33 @@ func (d *openAPIDocument) addRequestBody(input *InputSchema, operation map[strin
 	return required, nil
 }
 
+func requireBodyFields(body map[string]any, fields []string) error {
+	properties, err := asObject(body["properties"], "OpenAPI requestBody properties")
+	if err != nil {
+		return err
+	}
+	required, err := stringSet(body["required"])
+	if err != nil {
+		return err
+	}
+	list, _ := body["required"].([]any)
+	seen := make(map[string]bool)
+	for _, field := range fields {
+		if field == "" || seen[field] {
+			return fmt.Errorf("invalid or duplicate required body field %q", field)
+		}
+		seen[field] = true
+		if _, ok := properties[field]; !ok {
+			return fmt.Errorf("required body field %q is not an OpenAPI property", field)
+		}
+		if !required[field] {
+			list = append(list, field)
+		}
+	}
+	body["required"] = list
+	return nil
+}
+
 func (d *openAPIDocument) addInput(input *InputSchema, name, location string, value any, required bool, description any) error {
 	if _, exists := input.Properties[name]; exists {
 		return fmt.Errorf("OpenAPI input name %q is used in multiple locations", name)
@@ -511,10 +584,15 @@ func (d *openAPIDocument) addInput(input *InputSchema, name, location string, va
 		return fmt.Errorf("encode OpenAPI input %q: %w", name, err)
 	}
 	var property Property
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	if err := decoder.Decode(&property); err != nil {
-		return fmt.Errorf("decode OpenAPI input %q: %w", name, err)
+	if schema["type"] == "object" && location == "body" {
+		property.Type, property.BodySchema = "object", data
+		property.Description, _ = schema["description"].(string)
+	} else {
+		decoder := json.NewDecoder(bytes.NewReader(data))
+		decoder.DisallowUnknownFields()
+		if err := decoder.Decode(&property); err != nil {
+			return fmt.Errorf("decode OpenAPI input %q: %w", name, err)
+		}
 	}
 	if text, _ := description.(string); text != "" {
 		property.Description = text
@@ -566,13 +644,24 @@ func (d *openAPIDocument) responseSchema(operation map[string]any, kind response
 			},
 		})
 	}
+	if kind == responseCodeOrSuccess {
+		return json.Marshal(map[string]any{
+			"type": "object",
+			"properties": map[string]any{
+				"code":    map[string]any{"type": "integer", "enum": []int{0}},
+				"success": map[string]any{"type": "boolean", "enum": []bool{true}},
+				"msg":     map[string]any{"type": "string"},
+				"data":    output,
+			},
+			"anyOf": []any{
+				map[string]any{"required": []string{"code", "data"}, "properties": map[string]any{"code": map[string]any{}, "data": map[string]any{}}},
+				map[string]any{"required": []string{"success"}, "properties": map[string]any{"success": map[string]any{}}},
+			},
+		})
+	}
 	// The server wraps controller results, and public commands print that full response.
 	marker := "code"
 	markerSchema := map[string]any{"type": "integer", "enum": []int{0}}
-	if kind == responseSuccess {
-		marker = "success"
-		markerSchema = map[string]any{"type": "boolean", "enum": []bool{true}}
-	}
 	data, err := json.Marshal(map[string]any{
 		"type":     "object",
 		"required": []string{marker, "data"},

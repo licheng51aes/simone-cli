@@ -15,7 +15,7 @@ import (
 )
 
 func (p InputProperty) ValidateConstraints() error {
-	if p.Location == "body-json" {
+	if p.Location == "body-json" || (p.Location == "body" && p.Type == "object") {
 		if p.Type != "object" || len(p.BodySchema) == 0 {
 			return fmt.Errorf("JSON request body requires an object schema")
 		}
@@ -122,6 +122,15 @@ func (p InputProperty) ParseValue(raw string) (any, error) {
 	var value any
 	var number *big.Rat
 	switch p.Type {
+	case "object":
+		data := bytes.TrimSpace([]byte(raw))
+		if p.Location != "body" || !utf8.ValidString(raw) || len(data) == 0 || data[0] != '{' || !json.Valid(data) {
+			return nil, fmt.Errorf("must be a JSON object")
+		}
+		if err := ValidateBody(data, p.BodySchema); err != nil {
+			return nil, err
+		}
+		return json.RawMessage(data), nil
 	case "array":
 		if p.Location != "query" || p.Items == nil {
 			return nil, fmt.Errorf("invalid query array schema")

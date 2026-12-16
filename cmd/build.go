@@ -8,11 +8,18 @@ import (
 	"simone-cli/internal/api"
 )
 
-func buildCommands() error {
+func buildCommands(npmPackageJSON []byte) error {
 	catalog, err := api.LoadCatalog()
 	if err != nil {
 		return err
 	}
-	rootCmd.AddCommand(initCmd, auth.NewCommand(catalog), config.NewCommand(catalog), schema.NewCommand(catalog))
+	rootCmd.AddCommand(
+		initCmd,
+		auth.NewCommand(catalog),
+		config.NewCommand(catalog),
+		schema.NewCommand(catalog),
+		newSkillsCommand(),
+		newVersionCommand(npmPackageJSON),
+	)
 	return apicommands.Register(rootCmd, catalog)
 }

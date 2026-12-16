@@ -1,0 +1,24 @@
+{
+  "name": "simone-cli",
+  "version": "0.1.2",
+  "description": "SimOne command-line interface and agent skills",
+  "bin": {
+    "simone": "bin/simone.js",
+    "simone-linux-x64": "build/linux-x64/simone"
+  },
+  "files": [
+    "bin",
+    "build/win32-x64",
+    "build/linux-x64",
+    "skills"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "pack": "node -e \"require('node:fs').mkdirSync('build', { recursive: true })\" && npm pack --ignore-scripts --pack-destination build",
+    "prepack": "npm run build",
+    "publish": "node -e \"if (process.env.npm_command === 'run-script') require('./scripts/publish.js'); else if (process.env.npm_command !== 'publish') { console.error('Use npm run publish'); process.exitCode = 1; }\""
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

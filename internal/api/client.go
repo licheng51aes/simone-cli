@@ -32,15 +32,16 @@ type BusinessError struct {
 }
 
 type Response struct {
-	Raw  json.RawMessage
-	Data json.RawMessage
+	Raw             json.RawMessage
+	Data            json.RawMessage
+	AppliedDefaults map[string]string
 }
 
 type responseKind uint8
 
 const (
 	responseCode responseKind = iota
-	responseSuccess
+	responseCodeOrSuccess
 	responseObject
 )
 
@@ -154,6 +155,13 @@ func (c *Client) Execute(ctx context.Context, definition Definition, inputs map[
 			body[property.Name] = value
 		}
 	}
+	appliedDefaults := make(map[string]string)
+	for name, value := range definition.defaultQuery {
+		if !query.Has(name) {
+			query.Set(name, value)
+			appliedDefaults[name] = value
+		}
+	}
 
 	var requestBody io.Reader
 	if len(jsonBody) != 0 {
@@ -175,6 +183,7 @@ func (c *Client) Execute(ctx context.Context, definition Definition, inputs map[
 	if err != nil {
 		return nil, fmt.Errorf("request %s: %w", definition.Name, err)
 	}
+	response.AppliedDefaults = appliedDefaults
 	return response, nil
 }
 
@@ -198,15 +207,18 @@ func decodeResponse(raw json.RawMessage, kind responseKind) (*Response, error) {
 		if *envelope.Code != 0 {
 			return nil, &BusinessError{Code: *envelope.Code}
 		}
-	case responseSuccess:
+	case responseCodeOrSuccess:
 		if envelope.Code != nil && *envelope.Code != 0 {
 			return nil, &BusinessError{Code: *envelope.Code}
 		}
-		if envelope.Success == nil {
-			return nil, fmt.Errorf("API response is missing success")
-		}
-		if !*envelope.Success {
+		if envelope.Success != nil && !*envelope.Success {
 			return nil, ErrUnsuccessful
+		}
+		if envelope.Code == nil && envelope.Success == nil {
+			return nil, fmt.Errorf("API response is missing code and success")
+		}
+		if envelope.Success == nil && len(envelope.Data) == 0 {
+			return nil, fmt.Errorf("API response is missing data")
 		}
 	default:
 		return nil, fmt.Errorf("unsupported API response format")

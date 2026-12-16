@@ -61,7 +61,13 @@ type Property struct {
 	Items       *Node           `json:"items,omitempty"`
 	Flag        string          `json:"flag"`
 	BodySchema  json.RawMessage `json:"-"`
+	OneOf       []EnumOption    `json:"oneOf,omitempty"`
 	ScalarConstraints
+}
+
+type EnumOption struct {
+	Const       json.RawMessage `json:"const"`
+	Description string          `json:"description"`
 }
 
 func (p Property) MarshalJSON() ([]byte, error) {

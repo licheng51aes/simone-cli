@@ -28,6 +28,7 @@ type Definition struct {
 	Controller   string          `json:"-"`
 	Subgroup     string          `json:"-"`
 	Command      string          `json:"command"`
+	Standalone   bool            `json:"standalone,omitempty"`
 	Internal     bool            `json:"-"`
 	Description  string          `json:"description"`
 	Method       string          `json:"method"`
@@ -39,6 +40,7 @@ type Definition struct {
 	BodyRequired bool            `json:"-"`
 	responseKind responseKind
 	fixedQuery   map[string]string
+	defaultQuery map[string]string
 }
 
 type Catalog struct {
@@ -121,6 +123,9 @@ func (c *Catalog) addGroup(raw groupFile, internal bool, documents map[string]*o
 	group := Group{Name: raw.Controller, Description: strings.TrimSpace(raw.Description), OmitFromOverview: raw.OmitFromOverview}
 	children := make(map[string]bool)
 	for _, method := range raw.Methods {
+		if method.Standalone && (internal || method.Command != raw.Controller || len(raw.Methods) != 1 || len(raw.Groups) != 0) {
+			return fmt.Errorf("standalone command must be the only public command and match its controller")
+		}
 		children[method.Command] = true
 	}
 	for _, child := range raw.Groups {
@@ -177,6 +182,9 @@ func validGroupName(name string) bool {
 }
 
 func (d Definition) commandName() string {
+	if d.Standalone {
+		return d.Command
+	}
 	if d.Subgroup != "" {
 		return d.Controller + "." + d.Subgroup + "." + d.Command
 	}
@@ -210,6 +218,9 @@ func validateDefinition(d Definition) error {
 	if !validGroupName(d.Controller) || (d.Subgroup != "" && !validGroupName(d.Subgroup)) ||
 		!commandName.MatchString(d.Command) || d.Command == "help" || d.Name != d.commandName() {
 		return fmt.Errorf("name must match controller[.subgroup].command and use lowercase command names")
+	}
+	if d.Standalone && (d.Internal || d.Subgroup != "" || d.Controller != d.Command) {
+		return fmt.Errorf("standalone command must be a top-level public command")
 	}
 	switch d.Method {
 	case http.MethodGet, http.MethodPost, http.MethodPut, http.MethodPatch, http.MethodDelete:

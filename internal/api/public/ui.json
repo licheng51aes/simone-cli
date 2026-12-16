@@ -1,0 +1,12 @@
+{
+  "controller": "ui",
+  "description": "在当前环境的 SimOne 网页中执行界面操作",
+  "methods": [
+    {
+      "command": "ui",
+      "standalone": true,
+      "requiresAuth": true,
+      "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/ui/actions" }
+    }
+  ]
+}

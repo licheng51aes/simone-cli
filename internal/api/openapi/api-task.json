@@ -15,6 +15,75 @@
     }
   ],
   "paths": {
+    "/api/ui/actions": {
+      "post": {
+        "operationId": "Dispatch",
+        "responses": {
+          "200": {
+            "description": "Ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UiActionResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ],
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ],
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "description": "Dispatch a UI action to the current user's online pages.",
+        "tags": [
+          "Web 界面操作"
+        ],
+        "security": [],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UiActionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/health": {
       "get": {
         "tags": [
@@ -27233,6 +27302,70 @@
     "requestBodies": {},
     "responses": {},
     "schemas": {
+      "UiActionRequest": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "UI action name in camelCase.",
+            "pattern": "^[a-z][a-zA-Z0-9]*$",
+            "maxLength": 128
+          },
+          "params": {
+            "$ref": "#/components/schemas/UiActionParams"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object",
+        "additionalProperties": true
+      },
+      "UiActionResult": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "no-online-page"
+            ]
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "delivered": {
+            "type": "number",
+            "format": "double"
+          },
+          "succeeded": {
+            "type": "number",
+            "format": "double"
+          },
+          "failed": {
+            "type": "number",
+            "format": "double"
+          },
+          "unconfirmed": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "required": [
+          "status",
+          "requestId",
+          "delivered",
+          "succeeded",
+          "failed",
+          "unconfirmed"
+        ],
+        "type": "object",
+        "additionalProperties": true
+      },
+      "UiActionParams": {
+        "description": "Optional action parameters; defaults to an empty object.",
+        "properties": {},
+        "type": "object",
+        "additionalProperties": {}
+      },
       "HealthStatusResponse": {
         "properties": {
           "message": {

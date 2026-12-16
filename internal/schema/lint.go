@@ -40,7 +40,7 @@ func Lint(input InputDefinition, output json.RawMessage) error {
 	sort.Strings(names)
 	for _, name := range names {
 		property := input.Properties[name]
-		if property.Location == "body-json" || property.Type == "array" {
+		if property.Location == "body-json" || property.Type == "array" || property.Type == "object" {
 			if err := property.ValidateConstraints(); err != nil {
 				problems = append(problems, fmt.Errorf("inputSchema property %q: %w", name, err))
 			}

@@ -21,6 +21,9 @@ func Register(root *cobra.Command, catalog *api.Catalog) error {
 }
 
 func registerGroup(parent *cobra.Command, group api.Group) error {
+	if len(group.Methods) == 1 && group.Methods[0].Standalone {
+		return registerMethod(parent, group.Methods[0])
+	}
 	var command *cobra.Command
 	for _, existing := range parent.Commands() {
 		if existing.HasAlias(group.Name) || (existing.Name() == group.Name && existing.Runnable()) {
@@ -82,8 +85,23 @@ func registerMethod(group *cobra.Command, definition api.Definition) error {
 			if err != nil {
 				return err
 			}
-			_, err = fmt.Fprintln(cmd.OutOrStdout(), strings.TrimSpace(string(result.Raw)))
-			return err
+			if _, err := fmt.Fprintln(cmd.OutOrStdout(), strings.TrimSpace(string(result.Raw))); err != nil {
+				return err
+			}
+			if len(result.AppliedDefaults) == 0 {
+				return nil
+			}
+			names := make([]string, 0, len(result.AppliedDefaults))
+			for name := range result.AppliedDefaults {
+				names = append(names, name)
+			}
+			sort.Strings(names)
+			values := make([]string, 0, len(names))
+			for _, name := range names {
+				values = append(values, fmt.Sprintf("--%s %s", name, result.AppliedDefaults[name]))
+			}
+			logger := utils.NewLogger("api", cmd.OutOrStdout(), cmd.ErrOrStderr())
+			return logger.Warnf("Using default pagination: %s", strings.Join(values, " "))
 		},
 	}
 	names := make([]string, 0, len(definition.InputSchema.Properties))

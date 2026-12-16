@@ -1,0 +1,26 @@
+{
+  "pageAlgorithm": {
+    "description": "Open algorithm management."
+  },
+  "pageAsset": {
+    "description": "Open the scene asset library."
+  },
+  "pageCase": {
+    "description": "Open project case management."
+  },
+  "pageMyCase": {
+    "description": "Open personal case management where available."
+  },
+  "pageTask": {
+    "description": "Open task management."
+  },
+  "pageTestPlan": {
+    "description": "Open test plan management."
+  },
+  "pageVehicle": {
+    "description": "Open vehicle management."
+  },
+  "pageVehicleAsset": {
+    "description": "Open the vehicle asset library."
+  }
+}

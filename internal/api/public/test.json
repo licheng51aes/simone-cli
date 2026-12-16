@@ -6,7 +6,7 @@
       "name": "plan",
       "description": "管理测试计划",
       "methods": [
-        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/testPlan" } },
+        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/testPlan", "defaultQuery": { "page": "1", "pageSize": "20" } } },
         { "command": "get", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/testPlan/{id}" } },
         { "command": "create", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/testPlan" } },
         { "command": "execute", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/testPlan/execute" } }
@@ -18,7 +18,7 @@
       "methods": [
         { "command": "list", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/tasks" } },
         { "command": "get", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/tasks/task" } },
-        { "command": "create", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/tasks" } },
+        { "command": "create", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/tasks", "requiredBodyFields": ["type"] } },
         { "command": "stop", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/tasks/stop" } },
         { "command": "context", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/tasks/{taskId}/context" } },
         { "command": "session-get", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/sessions/{id}" } },

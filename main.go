@@ -1,11 +1,17 @@
 /*
 Copyright © 2026 NAME HERE <EMAIL ADDRESS>
-
 */
 package main
 
-import "simone-cli/cmd"
+import (
+	_ "embed"
+
+	"simone-cli/cmd"
+)
+
+//go:embed package.json
+var npmPackageJSON []byte
 
 func main() {
-	cmd.Execute()
+	cmd.Execute(npmPackageJSON)
 }
