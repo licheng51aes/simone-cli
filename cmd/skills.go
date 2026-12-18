@@ -21,25 +21,32 @@ func skillsHome() (string, error) {
 }
 
 func newSkillsCommand() *cobra.Command {
+	return newSkillsCommandWithSource(skills.PackageSource)
+}
+
+func newSkillsCommandWithSource(packageSource func() (string, error)) *cobra.Command {
 	command := &cobra.Command{
 		Use:   "skills",
 		Short: "Manage SimOne agent skills",
 	}
 	var agents []string
-	var local bool
+	var all, local bool
 	install := &cobra.Command{
 		Use:   "install",
 		Short: "Install or update SimOne skills for selected agents",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			selected := agents
+			if all {
+				selected = skills.SupportedAgents()
+			}
 			if len(selected) == 0 {
 				in, inOK := cmd.InOrStdin().(*os.File)
 				out, outOK := cmd.OutOrStdout().(*os.File)
 				if !inOK || !outOK || !term.IsTerminal(in.Fd()) || !term.IsTerminal(out.Fd()) {
-					return fmt.Errorf("select agents with --agent in a non-interactive terminal")
+					return fmt.Errorf("select agents with --all or --agent in a non-interactive terminal")
 				}
-				selected = []string{skills.Copilot, skills.Claude, skills.Codex, skills.ZCode}
+				selected = skills.SupportedAgents()
 				form := huh.NewForm(huh.NewGroup(
 					huh.NewMultiSelect[string]().
 						Title("选择安装 Skills 的 Agent").
@@ -62,7 +69,7 @@ func newSkillsCommand() *cobra.Command {
 					return err
 				}
 			}
-			source, err := skills.PackageSource()
+			source, err := packageSource()
 			if err != nil {
 				return err
 			}
@@ -85,9 +92,11 @@ func newSkillsCommand() *cobra.Command {
 			return err
 		},
 	}
+	install.Flags().BoolVar(&all, "all", false, "Install for all supported agents without prompting")
 	install.Flags().StringArrayVar(&agents, "agent", nil, "Agent to install for: copilot, claude-code, codex, or zcode (repeatable)")
 	install.Flags().BoolP("global", "g", false, "Install in the user home directory (default)")
 	install.Flags().BoolVar(&local, "local", false, "Install in the current project directory")
+	install.MarkFlagsMutuallyExclusive("all", "agent")
 	install.MarkFlagsMutuallyExclusive("global", "local")
 	show := &cobra.Command{
 		Use:   "show",

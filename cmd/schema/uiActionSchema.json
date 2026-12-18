@@ -22,5 +22,279 @@
   },
   "pageVehicleAsset": {
     "description": "Open the vehicle asset library."
+  },
+  "vehicleEditCaptureViewport": {
+    "description": "Capture one PNG frame of the vehicle editor's current main 3D viewport.",
+    "params": {
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "vehicleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+          }
+        },
+        "required": [
+          "vehicleId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "vehicleEditExit": {
+    "description": "Exit the unique open vehicle editor. Unsaved changes require an explicit decision.",
+    "params": {
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "vehicleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+          },
+          "discardChanges": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "vehicleId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "vehicleEditGetCamera": {
+    "description": "Read the live camera state from the vehicle editor.",
+    "params": {
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "vehicleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+          }
+        },
+        "required": [
+          "vehicleId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "vehicleEditGetState": {
+    "description": "Read the current vehicle draft and loaded resource summaries from an open editor.",
+    "params": {
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "vehicleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "default": 0
+          }
+        },
+        "required": [
+          "vehicleId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "vehicleEditOpen": {
+    "description": "Open an existing vehicle from the vehicle management page.",
+    "params": {
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "vehicleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+          }
+        },
+        "required": [
+          "vehicleId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "vehicleEditRename": {
+    "description": "Rename the vehicle in its unique open editor without saving other draft changes.",
+    "params": {
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "vehicleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "vehicleId",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "vehicleEditReplaceDynamics": {
+    "description": "Apply a compatible dynamics preset that does not require external setup to the current draft.",
+    "params": {
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "vehicleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+          },
+          "presetId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+          }
+        },
+        "required": [
+          "vehicleId",
+          "presetId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "vehicleEditReplaceSensor": {
+    "description": "Apply a same-class sensor preset to an existing sensor in the current draft.",
+    "params": {
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "vehicleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+          },
+          "sensorId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+          },
+          "presetId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+          }
+        },
+        "required": [
+          "vehicleId",
+          "sensorId",
+          "presetId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "vehicleEditSave": {
+    "description": "Save the draft in the unique open vehicle editor.",
+    "params": {
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "vehicleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+          }
+        },
+        "required": [
+          "vehicleId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "vehicleEditSetCamera": {
+    "description": "Set a view, perspective orbit (degrees), or orthographic zoom in the vehicle editor.",
+    "params": {
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "vehicleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "perspective",
+              "top",
+              "left",
+              "right",
+              "front",
+              "back"
+            ]
+          },
+          "alphaDeg": {
+            "type": "number"
+          },
+          "betaDeg": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 180
+          },
+          "radius": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "orthoHeight": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "vehicleId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "vehicleEditSetSensor": {
+    "description": "Set a sensor preset in the current draft: add if absent, or replace a matching instance.",
+    "params": {
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "vehicleId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+          },
+          "sensorId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+          },
+          "presetId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+          }
+        },
+        "required": [
+          "vehicleId",
+          "presetId"
+        ],
+        "additionalProperties": false
+      }
+    }
   }
 }

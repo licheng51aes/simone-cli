@@ -15,7 +15,7 @@ func NewCommand(catalog *api.Catalog) *cobra.Command {
 	return &cobra.Command{
 		Use:     "schema [group [subgroup] [command]]",
 		Short:   "List API categories or show API input and output schemas",
-		Example: "  simone schema ui\n  simone schema ui pageTestPlan",
+		Example: "  simone schema ui\n  simone schema ui page\n  simone schema ui page pageTestPlan",
 		Args:    cobra.MaximumNArgs(3),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			encoder := json.NewEncoder(cmd.OutOrStdout())
@@ -23,7 +23,7 @@ func NewCommand(catalog *api.Catalog) *cobra.Command {
 			if len(args) == 0 {
 				return encoder.Encode(schemaOverviewOf(catalog.PublicGroups()))
 			}
-			if len(args) <= 2 && args[0] == "ui" {
+			if args[0] == "ui" && (len(args) <= 2 || args[1] == "page") {
 				action, err := uiActionSchema(catalog, args[1:])
 				if err != nil {
 					return err

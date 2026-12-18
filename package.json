@@ -1,6 +1,6 @@
 {
   "name": "simone-cli",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "SimOne command-line interface and agent skills",
   "bin": {
     "simone": "bin/simone.js",

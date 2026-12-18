@@ -8,13 +8,12 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"os/exec"
 	"regexp"
-	"runtime"
 	"strings"
 	"time"
 
 	"simone-cli/internal/api"
+	"simone-cli/internal/errs"
 	"simone-cli/internal/utils"
 )
 
@@ -131,7 +130,7 @@ func (s *Service) Login(ctx context.Context) error {
 	if err := s.log.Infof("Open the authorization page: %s", page.String()); err != nil {
 		return err
 	}
-	if err := openBrowser(ctx, page.String()); err != nil {
+	if err := utils.OpenBrowser(ctx, page.String()); err != nil {
 		if ctx.Err() != nil {
 			return ctx.Err()
 		}
@@ -201,9 +200,9 @@ func (s *Service) poll(ctx context.Context, deviceCode string, deadline time.Tim
 			}
 			return s.log.Successf("Login successful")
 		case "denied":
-			return fmt.Errorf("authorization was denied")
+			return errs.New(errs.DeviceAuthorizationDenied, "authorization was denied")
 		case "expired":
-			return fmt.Errorf("authorization expired; retry login")
+			return errs.New(errs.DeviceAuthorizationExpired, "authorization expired; retry login")
 		default:
 			return fmt.Errorf("authorization returned an unknown status")
 		}
@@ -224,7 +223,7 @@ func isExpiredSession(err error) bool {
 		return true
 	}
 	var httpErr *api.HTTPError
-	return errors.As(err, &httpErr) && (httpErr.StatusCode == http.StatusUnauthorized || httpErr.StatusCode == 461)
+	return errors.As(err, &httpErr) && (httpErr.StatusCode == http.StatusUnauthorized || httpErr.StatusCode == api.StatusSessionExpired)
 }
 
 func seconds(value int64) (time.Duration, error) {
@@ -238,26 +237,5 @@ func pollDeadlineError(ctx context.Context) error {
 	if err := ctx.Err(); err != nil {
 		return fmt.Errorf("authorization cancelled: %w", err)
 	}
-	return fmt.Errorf("authorization timed out; retry login")
-}
-
-func openBrowser(ctx context.Context, page string) error {
-	var name string
-	var args []string
-	switch runtime.GOOS {
-	case "windows":
-		name, args = "rundll32.exe", []string{"url.dll,FileProtocolHandler", page}
-	case "darwin":
-		name, args = "open", []string{page}
-	case "linux":
-		name, args = "xdg-open", []string{page}
-	default:
-		return fmt.Errorf("automatic browser opening is not supported on %s", runtime.GOOS)
-	}
-	openCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
-	defer cancel()
-	if err := exec.CommandContext(openCtx, name, args...).Run(); err != nil {
-		return fmt.Errorf("open browser: %w", err)
-	}
-	return nil
+	return errs.New(errs.DeviceAuthorizationTimeout, "authorization timed out; retry login")
 }

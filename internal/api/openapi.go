@@ -16,7 +16,10 @@ type OpenAPIRef struct {
 	Path               string            `json:"path"`
 	FixedQuery         map[string]string `json:"fixedQuery,omitempty"`
 	DefaultQuery       map[string]string `json:"defaultQuery,omitempty"`
+	LocalInputs        map[string]string `json:"localInputs,omitempty"`
+	JSONBody           bool              `json:"jsonBody,omitempty"`
 	RequiredBodyFields []string          `json:"requiredBodyFields,omitempty"`
+	OutputSchemaRef    string            `json:"outputSchemaRef,omitempty"`
 }
 
 type openAPIDocument struct {
@@ -107,11 +110,17 @@ func resolveOpenAPI(definition *Definition, documents map[string]*openAPIDocumen
 	if err != nil {
 		return err
 	}
-	bodyRequired, err := doc.addRequestBody(&input, operation, !definition.Internal && !definition.Standalone, ref.RequiredBodyFields)
+	for name, schemaRef := range ref.LocalInputs {
+		if err := doc.addInput(&input, name, "local", map[string]any{"$ref": schemaRef}, false, nil); err != nil {
+			return err
+		}
+	}
+	wholeBody := ref.JSONBody || (!definition.Internal && !definition.Standalone)
+	bodyRequired, err := doc.addRequestBody(&input, operation, wholeBody, ref.RequiredBodyFields)
 	if err != nil {
 		return err
 	}
-	output, err := doc.responseSchema(operation, kind)
+	output, err := doc.responseSchema(operation, kind, ref.OutputSchemaRef)
 	if err != nil {
 		return err
 	}
@@ -605,7 +614,14 @@ func (d *openAPIDocument) addInput(input *InputSchema, name, location string, va
 	return nil
 }
 
-func (d *openAPIDocument) responseSchema(operation map[string]any, kind responseKind) (json.RawMessage, error) {
+func (d *openAPIDocument) responseSchema(operation map[string]any, kind responseKind, outputSchemaRef string) (json.RawMessage, error) {
+	if outputSchemaRef != "" {
+		output, err := d.normalizeSchema(map[string]any{"$ref": outputSchemaRef}, make(map[string]bool))
+		if err != nil {
+			return nil, fmt.Errorf("CLI output schema: %w", err)
+		}
+		return json.Marshal(output)
+	}
 	responses, err := asObject(operation["responses"], "OpenAPI responses")
 	if err != nil {
 		return nil, err

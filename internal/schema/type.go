@@ -128,14 +128,17 @@ func (t Types) MarshalJSON() ([]byte, error) {
 
 type Node struct {
 	Type                 Types             `json:"type,omitempty"`
+	Title                string            `json:"title,omitempty"`
 	Description          string            `json:"description,omitempty"`
 	Format               string            `json:"format,omitempty"`
 	Default              json.RawMessage   `json:"default,omitempty"`
 	Example              json.RawMessage   `json:"example,omitempty"`
 	Minimum              *json.Number      `json:"minimum,omitempty"`
 	Maximum              *json.Number      `json:"maximum,omitempty"`
+	ExclusiveMinimum     *json.Number      `json:"exclusiveMinimum,omitempty"`
 	MinLength            *int              `json:"minLength,omitempty"`
 	MaxLength            *int              `json:"maxLength,omitempty"`
+	Pattern              *string           `json:"pattern,omitempty"`
 	MinItems             *int              `json:"minItems,omitempty"`
 	MaxItems             *int              `json:"maxItems,omitempty"`
 	Properties           map[string]Node   `json:"properties,omitempty"`

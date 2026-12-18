@@ -7,12 +7,14 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"net/url"
 	"sort"
 	"strings"
 	"time"
 
+	"simone-cli/internal/errs"
 	"simone-cli/internal/schema"
 	"simone-cli/internal/utils"
 )
@@ -45,6 +47,9 @@ const (
 	responseObject
 )
 
+const StatusSessionExpired = 461
+
+var ErrTokenMissing = errs.New(errs.TokenMissing, "authorization token is required in configuration")
 var ErrNoContent = errors.New("server returned no content")
 var ErrUnsuccessful = errors.New("server reported an unsuccessful request")
 
@@ -58,6 +63,15 @@ func (e *HTTPError) Error() string {
 func (e *BusinessError) Error() string {
 	return fmt.Sprintf("server returned business error %d", e.Code)
 }
+
+func (e *HTTPError) UpstreamCode() int {
+	if e.BusinessCode != nil {
+		return *e.BusinessCode
+	}
+	return 0
+}
+
+func (e *BusinessError) UpstreamCode() int { return e.Code }
 
 func NewClient(serverURL string, httpClient *http.Client) (*Client, error) {
 	baseURL, err := utils.ParseServerURL(serverURL)
@@ -82,7 +96,7 @@ func (c *Client) Execute(ctx context.Context, definition Definition, inputs map[
 	requiresAuth := *definition.RequiresAuth
 	if requiresAuth {
 		if strings.TrimSpace(token) == "" {
-			return nil, fmt.Errorf("authorization token is required in configuration")
+			return nil, ErrTokenMissing
 		}
 		if strings.TrimSpace(projectID) == "" {
 			return nil, fmt.Errorf("projectId is required in configuration")
@@ -132,6 +146,8 @@ func (c *Client) Execute(ctx context.Context, definition Definition, inputs map[
 			return nil, fmt.Errorf("invalid input %q: %w", name, err)
 		}
 		switch property.Location {
+		case "local":
+			return nil, fmt.Errorf("input %q must be handled locally by the command", name)
 		case "header":
 			headers.Set(property.Name, raw)
 		case "query":
@@ -273,24 +289,11 @@ func (c *Client) doJSON(ctx context.Context, method, path string, query url.Valu
 
 	resp, err := c.httpClient.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("send request: %w", err)
+		return nil, transportError(fmt.Errorf("send request: %w", err))
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode < http.StatusOK || resp.StatusCode >= http.StatusMultipleChoices {
-		httpErr := &HTTPError{StatusCode: resp.StatusCode}
-		body, readErr := io.ReadAll(io.LimitReader(resp.Body, 64*1024+1))
-		if readErr != nil {
-			return nil, errors.Join(httpErr, fmt.Errorf("read error response: %w", readErr))
-		}
-		if len(body) <= 64*1024 {
-			var envelope struct {
-				Code *int `json:"code"`
-			}
-			if json.Unmarshal(body, &envelope) == nil {
-				httpErr.BusinessCode = envelope.Code
-			}
-		}
-		return nil, httpErr
+		return nil, responseError(resp)
 	}
 	if resp.StatusCode == http.StatusNoContent {
 		return nil, ErrNoContent
@@ -298,10 +301,42 @@ func (c *Client) doJSON(ctx context.Context, method, path string, query url.Valu
 
 	data, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return nil, fmt.Errorf("read response: %w", err)
+		return nil, transportError(fmt.Errorf("read response: %w", err))
 	}
 	if !json.Valid(data) {
 		return nil, fmt.Errorf("invalid JSON response")
 	}
 	return json.RawMessage(data), nil
+}
+
+func responseError(resp *http.Response) error {
+	httpErr := &HTTPError{StatusCode: resp.StatusCode}
+	var err error = httpErr
+	body, readErr := io.ReadAll(io.LimitReader(resp.Body, 64*1024+1))
+	if readErr != nil {
+		err = errors.Join(httpErr, fmt.Errorf("read error response: %w", readErr))
+	} else if len(body) <= 64*1024 {
+		var envelope struct {
+			Code *int `json:"code"`
+		}
+		if json.Unmarshal(body, &envelope) == nil {
+			httpErr.BusinessCode = envelope.Code
+		}
+	}
+	switch resp.StatusCode {
+	case http.StatusBadGateway, http.StatusServiceUnavailable, http.StatusGatewayTimeout:
+		return errs.Wrap(err, errs.ServiceUnavailable)
+	}
+	return err
+}
+
+func transportError(err error) error {
+	if errors.Is(err, context.Canceled) {
+		return err
+	}
+	var timeout net.Error
+	if errors.Is(err, context.DeadlineExceeded) || errors.As(err, &timeout) && timeout.Timeout() {
+		return errs.Wrap(err, errs.NetworkTimeout)
+	}
+	return errs.Wrap(err, errs.NetworkRequestFailed)
 }

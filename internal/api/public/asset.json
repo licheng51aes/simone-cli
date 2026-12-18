@@ -6,15 +6,31 @@
       "name": "static-scene",
       "description": "静态场景资源",
       "methods": [
-        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-scene.json", "method": "GET", "path": "/scene-assets" } },
+        {
+          "command": "list",
+          "requiresAuth": true,
+          "openapi": {
+            "file": "api-scene.json", "method": "GET", "path": "/scene-assets",
+            "defaultQuery": { "page": "1", "pageSize": "20" },
+            "outputSchemaRef": "#/components/schemas/CLIStaticSceneList"
+          }
+        },
         { "command": "get", "requiresAuth": true, "openapi": { "file": "api-scene.json", "method": "GET", "path": "/scene-assets/{id}" } }
       ]
     },
     {
       "name": "replay",
-      "description": "Replay 场景资源",
+      "description": "回放资源",
       "methods": [
-        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-scene.json", "method": "GET", "path": "/replay-assets" } },
+        {
+          "command": "list",
+          "requiresAuth": true,
+          "openapi": {
+            "file": "api-scene.json", "method": "GET", "path": "/replay-assets",
+            "defaultQuery": { "page": "1", "pageSize": "20" },
+            "outputSchemaRef": "#/components/schemas/CLIReplayAssetList"
+          }
+        },
         { "command": "get", "requiresAuth": true, "openapi": { "file": "api-scene.json", "method": "GET", "path": "/replay-assets/{id}" } }
       ]
     },
@@ -23,7 +39,15 @@
       "description": "地图和地图分类",
       "methods": [
         { "command": "list", "requiresAuth": true, "openapi": { "file": "api-case.json", "method": "GET", "path": "/maps" } },
-        { "command": "search", "requiresAuth": true, "openapi": { "file": "api-case.json", "method": "GET", "path": "/maps/search" } },
+        {
+          "command": "search",
+          "requiresAuth": true,
+          "openapi": {
+            "file": "api-case.json", "method": "GET", "path": "/maps/search",
+            "defaultQuery": { "page": "1", "pageSize": "20" },
+            "outputSchemaRef": "#/components/schemas/CLIMapAssetList"
+          }
+        },
         { "command": "count", "requiresAuth": true, "openapi": { "file": "api-case.json", "method": "GET", "path": "/maps/count" } },
         { "command": "exists", "requiresAuth": true, "openapi": { "file": "api-case.json", "method": "GET", "path": "/maps/exists" } },
         { "command": "get", "requiresAuth": true, "openapi": { "file": "api-case.json", "method": "GET", "path": "/maps/{id}" } },
@@ -41,29 +65,98 @@
       "name": "model",
       "description": "场景模型资源",
       "methods": [
-        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-scene.json", "method": "GET", "path": "/model-assets" } },
+        {
+          "command": "list",
+          "requiresAuth": true,
+          "openapi": {
+            "file": "api-scene.json", "method": "GET", "path": "/model-assets",
+            "defaultQuery": { "page": "1", "pageSize": "20" },
+            "outputSchemaRef": "#/components/schemas/CLIModelAssetList"
+          }
+        },
         { "command": "get", "requiresAuth": true, "openapi": { "file": "api-scene.json", "method": "GET", "path": "/model-assets/{id}" } }
+      ]
+    },
+    {
+      "name": "vehicle",
+      "description": "主车管理",
+      "methods": [
+        {
+          "command": "list",
+          "requiresAuth": true,
+          "openapi": {
+            "file": "api-asset.json",
+            "method": "GET",
+            "path": "/vehicles",
+            "fixedQuery": { "view": "summary" },
+            "defaultQuery": { "page": "1", "pageSize": "50" },
+            "outputSchemaRef": "#/components/schemas/CLIVehicleListResult"
+          }
+        },
+        { "command": "create", "requiresAuth": true, "openapi": { "file": "api-asset.json", "method": "POST", "path": "/vehicles" } }
       ]
     },
     {
       "name": "vehicle-model",
       "description": "主车模型资源",
       "methods": [
-        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-asset.json", "method": "GET", "path": "/assets", "fixedQuery": { "schema": "vehicleModel" } } }
+        {
+          "command": "list",
+          "requiresAuth": true,
+          "openapi": {
+            "file": "api-asset.json", "method": "GET", "path": "/assets",
+            "fixedQuery": { "schema": "vehicleModel" },
+            "localInputs": {
+              "page": "#/components/schemas/CLIVehicleAssetPageInput",
+              "pageSize": "#/components/schemas/CLIVehicleAssetPageSizeInput",
+              "keyword": "#/components/schemas/CLIVehicleAssetKeyword",
+              "keywordField": "#/components/schemas/CLIVehicleAssetKeywordField"
+            },
+            "outputSchemaRef": "#/components/schemas/CLIVehicleModelAssetList"
+          }
+        }
       ]
     },
     {
       "name": "sensor",
       "description": "主车传感器资源",
       "methods": [
-        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-asset.json", "method": "GET", "path": "/assets", "fixedQuery": { "schema": "sensor", "vehicleOnly": "true" } } }
+        {
+          "command": "list",
+          "requiresAuth": true,
+          "openapi": {
+            "file": "api-asset.json", "method": "GET", "path": "/assets",
+            "fixedQuery": { "schema": "sensor", "vehicleOnly": "true" },
+            "localInputs": {
+              "page": "#/components/schemas/CLIVehicleAssetPageInput",
+              "pageSize": "#/components/schemas/CLIVehicleAssetPageSizeInput",
+              "keyword": "#/components/schemas/CLIVehicleAssetKeyword",
+              "keywordField": "#/components/schemas/CLIVehicleAssetKeywordField"
+            },
+            "outputSchemaRef": "#/components/schemas/CLISensorAssetList"
+          }
+        }
       ]
     },
     {
       "name": "dynamics",
       "description": "主车动力学资源",
       "methods": [
-        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-asset.json", "method": "GET", "path": "/assets", "fixedQuery": { "schema": "dynamics", "vehicleOnly": "true" } } }
+        {
+          "command": "list",
+          "requiresAuth": true,
+          "openapi": {
+            "file": "api-asset.json", "method": "GET", "path": "/assets",
+            "fixedQuery": { "schema": "dynamics", "vehicleOnly": "true" },
+            "localInputs": {
+              "page": "#/components/schemas/CLIVehicleAssetPageInput",
+              "pageSize": "#/components/schemas/CLIVehicleAssetPageSizeInput",
+              "keyword": "#/components/schemas/CLIVehicleAssetKeyword",
+              "keywordField": "#/components/schemas/CLIVehicleAssetKeywordField"
+            },
+            "outputSchemaRef": "#/components/schemas/CLIDynamicsAssetList"
+          }
+        }
       ]
     },
     {

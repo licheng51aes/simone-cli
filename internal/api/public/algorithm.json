@@ -1,8 +1,19 @@
 {
   "controller": "algorithm",
-  "description": "查询算法",
+  "description": "算法管理",
   "methods": [
-    { "command": "list", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/algorithms" } },
+    {
+      "command": "list",
+      "requiresAuth": true,
+      "openapi": {
+        "file": "api-asset.json",
+        "method": "GET",
+        "path": "/algorithms",
+        "defaultQuery": { "page": "1", "pageSize": "20" },
+        "outputSchemaRef": "#/components/schemas/CLIAlgorithmListResult"
+      }
+    },
+    { "command": "image-list", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/algorithms" } },
     { "command": "exists", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/algorithms/exist" } }
   ]
 }

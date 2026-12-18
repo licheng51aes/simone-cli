@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 )
 
@@ -15,6 +16,12 @@ const (
 	Codex   = "codex"
 	ZCode   = "zcode"
 )
+
+var supportedAgents = []string{Copilot, Claude, Codex, ZCode}
+
+func SupportedAgents() []string {
+	return slices.Clone(supportedAgents)
+}
 
 func PackageSource() (string, error) {
 	executable, err := os.Executable()
@@ -107,12 +114,10 @@ func existsAt(root, path string) (bool, error) {
 func validateAgents(agents []string) (map[string]bool, error) {
 	selected := make(map[string]bool)
 	for _, agent := range agents {
-		switch agent {
-		case Copilot, Claude, Codex, ZCode:
-			selected[agent] = true
-		default:
+		if !slices.Contains(supportedAgents, agent) {
 			return nil, fmt.Errorf("unknown agent %q; choose copilot, claude-code, codex, or zcode", agent)
 		}
+		selected[agent] = true
 	}
 	if len(selected) == 0 {
 		return nil, fmt.Errorf("select at least one agent")

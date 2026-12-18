@@ -1,0 +1,9 @@
+{
+  "controller": "test-list",
+  "methods": [
+    { "command": "user-names", "requiresAuth": true, "openapi": { "file": "api-user.json", "method": "GET", "path": "/users/getUsers" } },
+    { "command": "vehicles-by-ids", "requiresAuth": true, "openapi": { "file": "api-asset.json", "method": "POST", "path": "/vehicles/vehicles", "jsonBody": true } },
+    { "command": "algorithms-by-ids", "requiresAuth": true, "openapi": { "file": "api-asset.json", "method": "GET", "path": "/algorithms/list" } },
+    { "command": "project-case-suites", "requiresAuth": true, "openapi": { "file": "api-asset.json", "method": "GET", "path": "/suites", "fixedQuery": { "isProjectItem": "true" } } }
+  ]
+}

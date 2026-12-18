@@ -261,7 +261,7 @@ func validateDefinition(d Definition) error {
 				strings.EqualFold(property.Name, "Content-Type") {
 				return fmt.Errorf("reserved header for input %q", name)
 			}
-		case "query", "body", "body-json":
+		case "local", "query", "body", "body-json":
 			if (property.Location == "body" || property.Location == "body-json") && d.Method == http.MethodGet {
 				return fmt.Errorf("GET cannot declare body input %q", name)
 			}

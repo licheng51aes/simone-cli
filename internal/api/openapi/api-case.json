@@ -50,11 +50,11 @@
           {
             "name": "filter",
             "in": "query",
-            "description": "FilterParameter 的 JSON 字符串，需要 encodeURIComponent。",
+            "description": "FilterParameter JSON 对象字符串，CLI 会自动进行 query 编码。支持字段：id/keyword/mapName/sceneAssetId/sceneAssetName/sourceId/sourceName/keywordField/mapKeyword/mapKeywordField/sceneKeyword/sceneKeywordField/opponent/businessId（string）；categories/maps/types/caseTypes/tags/dataFormat/users/vehicles/vehicle_nums/controllers/sourceMethods/birthModes（string[]）；agentEnabled（boolean）；createBefore/createAfter/updateBefore/updateAfter/startTimeBefore/startTimeAfter/endTimeBefore/endTimeAfter（Unix 毫秒时间戳）。通过 case person-list/team-list 调用时，owner 和 terminal 由命令注入：person-list 使用当前 userId，team-list 使用 project；terminal 使用 TaskServer config.clientId，无 clientId 时回退 cloud。不要在 filter 中设置 owner 或 terminal。",
             "schema": {
               "type": "string"
             },
-            "example": "{\"categories\":[\"cat-1\"],\"keyword\":\"demo\",\"owner\":\"project\"}"
+            "example": "{\"categories\":[\"cat-1\"],\"keyword\":\"demo\",\"caseTypes\":[\"openscenario\"]}"
           },
           {
             "name": "recursive",
@@ -1035,7 +1035,7 @@
         "tags": [
           "地图"
         ],
-        "summary": "搜索地图资产",
+        "summary": "查询场景资源库的地图资产",
         "description": "地图资产搜索接口。",
         "operationId": "SearchMapAssets",
         "parameters": [
@@ -1048,7 +1048,7 @@
           {
             "name": "keyword",
             "in": "query",
-            "description": "按名称搜索；keywordField 为 id 时改用 mapId，为 sceneAssetId 时改用 sceneAssetId。",
+            "description": "按地图名称搜索；按地图 ID 或关联静态场景 ID 分别使用 mapId 或 sceneAssetId。",
             "schema": {
               "type": "string"
             }
@@ -2032,6 +2032,187 @@
         },
         "additionalProperties": true
       },
+      "CLICaseListResult": {
+        "type": "object",
+        "title": "CLI 用例列表",
+        "description": "个人和团队用例命令共用的输出，保留 Web 列表所需的字段。",
+        "required": ["code", "data"],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "integer",
+            "enum": [0],
+            "title": "结果码",
+            "description": "0 表示查询成功。"
+          },
+          "data": {
+            "type": "object",
+            "title": "分页数据",
+            "description": "当前页和服务端返回的匹配用例总数。",
+            "required": ["page", "total", "caseDefs"],
+            "additionalProperties": false,
+            "properties": {
+              "page": {
+                "type": "integer",
+                "title": "页码",
+                "description": "当前结果所在的页码，从 1 开始。"
+              },
+              "total": {
+                "type": "integer",
+                "title": "总数",
+                "description": "服务端返回的全部匹配项总数，不是本页条数。与 Web 一样，隐藏本页内置用例不改变总数。"
+              },
+              "caseDefs": {
+                "type": "array",
+                "title": "用例列表",
+                "description": "当前页的非内置用例。每项直接提供列表字段，不包含服务端的行级 data 包装。",
+                "items": {
+                  "$ref": "#/components/schemas/CLICaseListItem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "CLICaseListItem": {
+        "type": "object",
+        "title": "用例列表项",
+        "description": "一条用例的列表字段。接口没有提供的可选字段会省略。",
+        "required": ["id", "name", "vehicles", "tags"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "用例 ID",
+            "description": "用例的唯一标识，供查询详情或创建仿真任务等后续操作。"
+          },
+          "name": {
+            "type": "string",
+            "title": "名称",
+            "description": "用例的显示名称，不保证唯一。"
+          },
+          "caseType": {
+            "type": "string",
+            "title": "用例类型",
+            "description": "用例所属的仿真类型，常见值为 worldsim（WorldSim）、logsim（LogSim）、logreplay（日志回放）。"
+          },
+          "agentEnabled": {
+            "type": "boolean",
+            "title": "智能体模式",
+            "description": "仅 LogSim 用例提供：true 表示开启，false 表示关闭。其他用例省略，表示不适用。"
+          },
+          "mapId": {
+            "type": "string",
+            "title": "地图 ID",
+            "description": "用例引用的地图资产 ID。"
+          },
+          "mapName": {
+            "type": "string",
+            "title": "地图名称",
+            "description": "用例记录的地图显示名称。未知时省略，不用地图 ID 充当名称。"
+          },
+          "vehicles": {
+            "type": "array",
+            "title": "主车",
+            "description": "用例记录的主车 ID 和名称；Web 根据数组长度区分无主车、单主车或多主车。",
+            "items": {
+              "type": "object",
+              "title": "主车条目",
+              "description": "一辆主车的列表摘要，不包含动力学或传感器配置。",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "title": "主车 ID",
+                  "description": "用例引用的主车资产 ID，不是主车模型 ID。"
+                },
+                "name": {
+                  "type": "string",
+                  "title": "主车名称",
+                  "description": "用例记录的主车名称，未提供时省略。"
+                }
+              }
+            }
+          },
+          "sceneAssetId": {
+            "type": "string",
+            "title": "场景资产 ID",
+            "description": "用例关联的场景资产 ID，日志回放用例也可关联回放资产。"
+          },
+          "sceneAssetName": {
+            "type": "string",
+            "title": "场景资产名称",
+            "description": "用例记录的关联场景或回放资产名称。"
+          },
+          "sceneAssetType": {
+            "type": "string",
+            "title": "场景资产类型",
+            "description": "关联场景资产的类别，Web 用它做场景名称的类型前缀。"
+          },
+          "sceneAssetFormat": {
+            "type": "string",
+            "title": "场景资产格式",
+            "description": "关联资产的格式；日志回放列表用它做回放资产名称的前缀。"
+          },
+          "tags": {
+            "type": "array",
+            "title": "标签",
+            "description": "用例关联的标签。没有标签时返回空数组。",
+            "items": {
+              "type": "string",
+              "title": "标签名称",
+              "description": "用于展示或按标签筛选用例的字符串。"
+            }
+          },
+          "notes": {
+            "type": "string",
+            "title": "备注",
+            "description": "用例的备注文本。"
+          },
+          "thumbnail": {
+            "type": "string",
+            "title": "示意图",
+            "description": "用例缩略图的地址，可能是相对用例服务的路径，不是图片内容。"
+          },
+          "userId": {
+            "type": "string",
+            "title": "创建人 ID",
+            "description": "Web 用它查找创建人显示名的用户 ID，不是姓名。"
+          },
+          "createUsername": {
+            "type": "string",
+            "title": "创建人",
+            "description": "用例服务随列表提供的创建人名称。未提供时省略，不拿用户 ID 代替名称。"
+          },
+          "created": {
+            "type": "integer",
+            "format": "int64",
+            "title": "创建时间",
+            "description": "用例的创建时间，Unix 毫秒时间戳。"
+          },
+          "lastModified": {
+            "type": "integer",
+            "format": "int64",
+            "title": "修改时间",
+            "description": "用例的最后修改时间，Unix 毫秒时间戳。"
+          },
+          "sourceMethod": {
+            "type": "string",
+            "title": "数据来源方式",
+            "description": "用例的产生方式，例如 REF_SCENE（引用场景）、COPY_SCENE（拷贝场景）、MANUAL（手动创建）、DUPLICATE（副本创建）、GENERALIZED（泛化）或 IMPORT（导入创建）。"
+          },
+          "sourceId": {
+            "type": "string",
+            "title": "数据来源 ID",
+            "description": "生成用例所用的来源数据 ID。它不一定是该用例 ID 或场景资产 ID。"
+          },
+          "sourceName": {
+            "type": "string",
+            "title": "数据来源名称",
+            "description": "生成用例所用的来源数据名称。"
+          }
+        }
+      },
       "CaseIdsResponse": {
         "type": "object",
         "properties": {
@@ -2602,6 +2783,68 @@
           }
         },
         "additionalProperties": true
+      },
+      "CLIMapAssetList": {
+        "type": "object",
+        "title": "地图资源列表",
+        "description": "Web 场景资源库的地图查询结果，不是通用地图列表。",
+        "required": ["code", "data"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "integer", "enum": [0], "title": "结果码", "description": "0 表示查询成功。" },
+          "data": {
+            "type": "object", "title": "分页数据", "description": "服务端分页结果，保留原列表顺序。",
+            "required": ["page", "total", "maps"], "additionalProperties": false,
+            "properties": {
+              "page": { "type": "integer", "minimum": 1, "title": "页码", "description": "服务端返回的当前页码，从 1 开始。" },
+              "total": { "type": "integer", "minimum": 0, "title": "总数", "description": "服务端匹配的地图总条数，不是本页条数。" },
+              "maps": {
+                "type": "array", "title": "地图列表", "description": "当前页地图；没有结果时为空数组。",
+                "items": { "$ref": "#/components/schemas/CLIMapAssetRow" }
+              }
+            }
+          }
+        }
+      },
+      "CLIMapAssetRow": {
+        "type": "object", "title": "地图资源", "description": "地图资产、关联的静态场景和同步状态摘要。",
+        "required": ["id", "name", "builtIn", "thumbnailUrl"], "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "title": "地图 ID", "description": "地图资产的唯一标识，不是关联的静态场景 ID。" },
+          "name": { "type": "string", "title": "地图名称", "description": "服务端记录的地图名称。" },
+          "mapType": { "type": "string", "title": "地图格式", "description": "地图的格式代码，例如 OpenDRIVE 对应的 xodr 格式。" },
+          "category": { "type": "string", "title": "分类", "description": "地图分类标识；场景资源库默认查询 customized。" },
+          "builtIn": { "type": "boolean", "title": "是否内置", "description": "true 表示系统内置地图。" },
+          "tags": {
+            "type": "array", "title": "标签", "description": "地图关联的标签标识列表。",
+            "items": { "type": "string", "title": "标签标识", "description": "服务端保存的标签 ID。" }
+          },
+          "fileSize": { "type": "number", "title": "文件大小", "description": "服务端记录的地图文件大小，单位字节。" },
+          "remark": { "type": "string", "title": "备注", "description": "地图记录中的备注文本。" },
+          "coordinateTransform": { "type": "string", "title": "坐标转换", "description": "地图的 localEnuExt 投影转换配置，不是完整地图投影对象。" },
+          "creatorId": { "type": "string", "title": "创建者 ID", "description": "创建地图的用户 ID，不是 Web 另行解析的显示名称。" },
+          "created": { "type": "integer", "format": "int64", "title": "创建时间", "description": "地图创建时间，Unix 毫秒时间戳。" },
+          "lastModified": { "type": "integer", "format": "int64", "title": "更新时间", "description": "地图最后更新时间，Unix 毫秒时间戳。" },
+          "thumbnailUrl": { "type": "string", "title": "缩略图", "description": "Web 使用的地图缩略图接口相对路径。" },
+          "sceneAssetId": { "type": "string", "title": "关联静态场景 ID", "description": "地图绑定的静态场景资产 ID，未绑定时省略。" },
+          "sceneAssetName": { "type": "string", "title": "关联静态场景名称", "description": "通过批量查询取得的静态场景名称；查不到该资产时不以 ID 代替名称。" },
+          "sceneAssetType": { "type": "string", "title": "关联静态场景类型", "description": "所关联静态场景的资源类型，例如 3dgs。" },
+          "sceneAssetStatus": { "type": "string", "title": "关联静态场景发布状态", "description": "所关联静态场景的可用状态，不是同步状态。" },
+          "sync": {
+            "type": "object", "title": "同步状态", "description": "当前 TaskServer 批量查询的地图文件同步快照；缺少有效同步路径时不返回。",
+            "required": ["path", "status", "percentage"], "additionalProperties": false,
+            "properties": {
+              "path": { "type": "string", "title": "同步路径", "description": "TaskServer 使用的资源相对路径，可用于单路径状态查询。" },
+              "status": {
+                "type": "string", "title": "同步结果",
+                "enum": ["not_synced", "waiting", "syncing", "verifying", "synced", "failed"],
+                "description": "依次表示未同步、等待同步、同步中、校验中、已同步、同步失败。"
+              },
+              "percentage": { "type": "number", "minimum": 0, "maximum": 100, "title": "同步进度", "description": "0 到 100 的进度百分数；100 不代表已通过校验。" },
+              "failureReason": { "type": "string", "title": "失败原因", "description": "TaskServer 返回的错误或校验失败原因，未提供时省略。" }
+            }
+          }
+        }
       },
       "MapUpdateRequest": {
         "type": "object",

@@ -6,7 +6,7 @@
       "name": "plan",
       "description": "管理测试计划",
       "methods": [
-        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/testPlan", "defaultQuery": { "page": "1", "pageSize": "20" } } },
+        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/testPlan", "defaultQuery": { "page": "1", "pageSize": "20" }, "outputSchemaRef": "#/components/schemas/CliTestPlanList" } },
         { "command": "get", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/testPlan/{id}" } },
         { "command": "create", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/testPlan" } },
         { "command": "execute", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/testPlan/execute" } }
@@ -16,7 +16,7 @@
       "name": "task",
       "description": "管理仿真任务和任务会话",
       "methods": [
-        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/tasks" } },
+        { "command": "list", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/tasks", "defaultQuery": { "page": "0", "pageSize": "12", "finished": "false", "own": "true", "type": "worldsim,logsim,logreplay" }, "outputSchemaRef": "#/components/schemas/CliTaskManagementList" } },
         { "command": "get", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "GET", "path": "/api/tasks/task" } },
         { "command": "create", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/tasks", "requiredBodyFields": ["type"] } },
         { "command": "stop", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/tasks/stop" } },

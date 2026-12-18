@@ -1,0 +1,6 @@
+{
+  "controller": "asset-sync",
+  "methods": [
+    { "command": "status-batch", "requiresAuth": true, "openapi": { "file": "api-task.json", "method": "POST", "path": "/api/rclone/status/batch", "jsonBody": true } }
+  ]
+}

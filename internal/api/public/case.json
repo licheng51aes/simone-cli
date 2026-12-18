@@ -3,9 +3,24 @@
   "description": "用例和用例分类",
   "methods": [
     {
-      "command": "list",
+      "command": "person-list",
       "requiresAuth": true,
-      "openapi": { "file": "api-case.json", "method": "GET", "path": "/cases" }
+      "openapi": {
+        "file": "api-case.json",
+        "method": "GET",
+        "path": "/cases",
+        "outputSchemaRef": "#/components/schemas/CLICaseListResult"
+      }
+    },
+    {
+      "command": "team-list",
+      "requiresAuth": true,
+      "openapi": {
+        "file": "api-case.json",
+        "method": "GET",
+        "path": "/cases",
+        "outputSchemaRef": "#/components/schemas/CLICaseListResult"
+      }
     },
     {
       "command": "count",

@@ -7,6 +7,8 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+
+	"simone-cli/internal/errs"
 )
 
 const (
@@ -41,6 +43,9 @@ func GetRootConfig() (*RootConfig, error) {
 		return nil, err
 	}
 	config, _, err := readConfig(path)
+	if errors.Is(err, os.ErrNotExist) {
+		err = errs.Wrap(err, errs.NotConfigured)
+	}
 	return config, err
 }
 

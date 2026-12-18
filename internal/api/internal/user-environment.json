@@ -1,0 +1,6 @@
+{
+  "controller": "user-environment",
+  "methods": [
+    { "command": "is-cloud", "requiresAuth": false, "openapi": { "file": "api-user.json", "method": "GET", "path": "/users/isCloud" } }
+  ]
+}

@@ -17,6 +17,7 @@ func TestUISchemaByAction(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+
 	run := func(args ...string) ([]byte, error) {
 		cmd := NewCommand(catalog)
 		var out bytes.Buffer
@@ -106,5 +107,79 @@ func TestUISchemaByAction(t *testing.T) {
 	}
 	if _, err := run("ui", "pageUnknown"); err == nil || !strings.Contains(err.Error(), `unknown UI action "pageUnknown"`) {
 		t.Fatalf("unexpected error for an unknown action: %v", err)
+	}
+}
+
+func TestVehicleEditActionSchema(t *testing.T) {
+	catalog, err := api.LoadCatalog()
+	if err != nil {
+		t.Fatal(err)
+	}
+	envelope, err := uiActionSchema(catalog, []string{"vehicleEditReplaceSensor"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(envelope.InputSchema.Required, []string{"action", "params"}) {
+		t.Fatalf("unexpected required fields: %v", envelope.InputSchema.Required)
+	}
+	params := envelope.InputSchema.Properties["params"].BodySchema
+	if err := schematypes.ValidateBody([]byte(`{"vehicleId":"v1","sensorId":"sensor-1","presetId":"preset-1"}`), params); err != nil {
+		t.Fatal(err)
+	}
+	if err := schematypes.ValidateBody([]byte(`{"vehicleId":"v1","presetId":"preset-1"}`), params); err == nil {
+		t.Fatal("sensorId must be required")
+	}
+	if !strings.Contains(string(envelope.OutputSchema), `"results"`) {
+		t.Fatal("UI response schema should expose the optional page results")
+	}
+}
+
+func TestUIPageSchema(t *testing.T) {
+	catalog, err := api.LoadCatalog()
+	if err != nil {
+		t.Fatal(err)
+	}
+	run := func(args ...string) (schematypes.Envelope, error) {
+		cmd := NewCommand(catalog)
+		var out bytes.Buffer
+		cmd.SetOut(&out)
+		cmd.SetErr(&out)
+		cmd.SetArgs(append([]string{"ui", "page"}, args...))
+		if err := cmd.Execute(); err != nil {
+			return schematypes.Envelope{}, err
+		}
+		var envelope schematypes.Envelope
+		err := json.Unmarshal(out.Bytes(), &envelope)
+		return envelope, err
+	}
+
+	group, err := run()
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []string{"pageAlgorithm", "pageAsset", "pageCase", "pageMyCase", "pageTask", "pageTestPlan", "pageVehicle", "pageVehicleAsset"}
+	action := group.InputSchema.Properties["action"]
+	var got []string
+	for _, raw := range action.Enum {
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			t.Fatal(err)
+		}
+		got = append(got, value)
+	}
+	if group.Name != "ui page" || action.Flag != "--action" || !reflect.DeepEqual(got, want) ||
+		!reflect.DeepEqual(group.InputSchema.Required, []string{"action"}) {
+		t.Fatalf("unexpected page schema: %+v", group)
+	}
+
+	specific, err := run("pageTestPlan")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if values := specific.InputSchema.Properties["action"].Enum; len(values) != 1 || string(values[0]) != `"pageTestPlan"` {
+		t.Fatalf("unexpected specific page schema: %+v", specific)
+	}
+	if _, err := run("vehicleEditGetCamera"); err == nil || !strings.Contains(err.Error(), "unknown UI action") {
+		t.Fatalf("expected the page schema to reject vehicle editor actions, got %v", err)
 	}
 }

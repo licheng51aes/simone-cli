@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"sort"
+	"strings"
 
 	"simone-cli/internal/api"
 	schematypes "simone-cli/internal/schema"
@@ -15,22 +16,56 @@ var uiActionMetadata []byte
 
 var emptyUIParams = json.RawMessage(`{"type":"object","properties":{},"additionalProperties":false}`)
 
-func uiActionSchema(catalog *api.Catalog, args []string) (schematypes.Envelope, error) {
-	var actions map[string]struct {
-		Description string `json:"description"`
-		Params      *struct {
-			Schema   json.RawMessage `json:"schema"`
-			Required bool            `json:"required"`
-		} `json:"params"`
-	}
+type UIAction struct {
+	Description string `json:"description"`
+	Params      *struct {
+		Schema   json.RawMessage `json:"schema"`
+		Required bool            `json:"required"`
+	} `json:"params"`
+}
+
+func LoadUIActions() (map[string]UIAction, error) {
+	var actions map[string]UIAction
 	if err := json.Unmarshal(uiActionMetadata, &actions); err != nil {
-		return schematypes.Envelope{}, fmt.Errorf("decode UI action metadata: %w", err)
+		return nil, fmt.Errorf("decode UI action metadata: %w", err)
+	}
+	return actions, nil
+}
+
+func LoadUIPageActions() (map[string]UIAction, error) {
+	actions, err := LoadUIActions()
+	if err != nil {
+		return nil, err
+	}
+	for name := range actions {
+		// The Web registry names its navigation actions page*.
+		if !strings.HasPrefix(name, "page") {
+			delete(actions, name)
+		}
+	}
+	return actions, nil
+}
+
+func uiActionSchema(catalog *api.Catalog, args []string) (schematypes.Envelope, error) {
+	loadActions := LoadUIActions
+	page := len(args) > 0 && args[0] == "page"
+	if page {
+		loadActions = LoadUIPageActions
+		args = args[1:]
+	}
+	actions, err := loadActions()
+	if err != nil {
+		return schematypes.Envelope{}, err
 	}
 	definition, ok := catalog.Get("ui")
 	if !ok {
 		return schematypes.Envelope{}, fmt.Errorf("UI command is missing from the API catalog")
 	}
 	result := schemaOf(definition)
+	if page {
+		result.Name = "ui page"
+		result.Description = "Navigate to a page in the online SimOne web app."
+	}
 	actionProperty := result.InputSchema.Properties["action"]
 	if len(args) == 0 {
 		names := make([]string, 0, len(actions))

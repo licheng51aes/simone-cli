@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"regexp"
 	"sort"
 )
 
@@ -118,6 +119,18 @@ func lintNode(location string, node Node, problems *[]error) {
 	}
 	if node.MinLength != nil && node.MaxLength != nil && *node.MinLength > *node.MaxLength {
 		*problems = append(*problems, fmt.Errorf("%s.minLength exceeds maxLength", location))
+	}
+	if node.Pattern != nil {
+		if len(types) > 0 && !types["string"] {
+			*problems = append(*problems, fmt.Errorf("%s.pattern requires a string type", location))
+		}
+		if _, err := regexp.Compile(*node.Pattern); err != nil {
+			*problems = append(*problems, fmt.Errorf("%s.pattern is unsupported: %w", location, err))
+		}
+	}
+	if node.ExclusiveMinimum != nil && (numericValue(*node.ExclusiveMinimum) == nil ||
+		len(types) > 0 && !types["number"] && !types["integer"]) {
+		*problems = append(*problems, fmt.Errorf("%s.exclusiveMinimum requires a numeric type and a finite bound", location))
 	}
 	if node.Items != nil {
 		if len(types) > 0 && !types["array"] {

@@ -440,7 +440,7 @@
           "算法"
         ],
         "operationId": "ListAlgorithms",
-        "summary": "查询算法列表",
+        "summary": "查询算法管理的算法资产列表",
         "parameters": [
           {
             "$ref": "#/components/parameters/Page"
@@ -452,7 +452,7 @@
             "name": "type",
             "in": "query",
             "required": false,
-            "description": "构建目标范围：client、cloud 或空。",
+            "description": "构建目标范围：client、cloud 或空（不按目标限制）。CLI 默认与 Web 一致，根据 TaskServer 和 UserServer 配置确定范围。",
             "schema": {
               "type": "string"
             }
@@ -470,7 +470,7 @@
             "name": "clientId",
             "in": "query",
             "required": false,
-            "description": "客户端 ID。",
+            "description": "限定客户端 ID；CLI 未显式指定时从当前 TaskServer 配置取得。",
             "schema": {
               "type": "string"
             }
@@ -479,19 +479,13 @@
             "name": "isWindows",
             "in": "query",
             "required": false,
-            "description": "是否 Windows 客户端。",
+            "description": "是否 Windows 客户端，用于筛选仅支持 Windows 的算法；CLI 默认以 TaskServer 配置为准。",
             "schema": {
               "type": "boolean"
             }
           },
           {
-            "name": "projectId",
-            "in": "query",
-            "required": false,
-            "description": "项目 ID。",
-            "schema": {
-              "type": "string"
-            }
+            "$ref": "#/components/parameters/ProjectId"
           },
           {
             "name": "algorithmTypes",
@@ -506,7 +500,7 @@
             "name": "contentTypes",
             "in": "query",
             "required": false,
-            "description": "集成方式，逗号分隔。",
+            "description": "当前启用版本的接入方式，逗号分隔，如 Manual、SM、SimOneDriver、LocalCall、Remote。",
             "schema": {
               "type": "string"
             }
@@ -643,6 +637,26 @@
                 "schema": {
                   "$ref": "#/components/schemas/ExistsResponse"
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/algorithms/list": {
+      "get": {
+        "tags": ["算法"],
+        "operationId": "GetAlgorithmsByIds",
+        "summary": "批量查询算法",
+        "parameters": [
+          { "name": "ids", "in": "query", "required": true, "description": "逗号分隔的算法资产 ID。", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "匹配的算法资产",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Algorithm" } }
               }
             }
           }
@@ -1252,37 +1266,10 @@
             "$ref": "#/components/parameters/PageSize"
           },
           {
-            "name": "keyword",
-            "in": "query",
-            "required": false,
-            "description": "名称关键字。",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "search",
             "in": "query",
             "required": false,
-            "description": "名称关键字（兼容字段）。",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "category",
-            "in": "query",
-            "required": false,
-            "description": "分类 ID。",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "schema",
-            "in": "query",
-            "required": false,
-            "description": "资产 schema。",
+            "description": "名称关键字。",
             "schema": {
               "type": "string"
             }
@@ -1351,7 +1338,7 @@
           "主车"
         ],
         "operationId": "CreateVehicle",
-        "summary": "新建主车",
+        "summary": "使用主车模型的默认配置新建主车",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
@@ -1365,18 +1352,27 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/VehicleCreateRequest"
+                "$ref": "#/components/schemas/VehicleCreateFromModelRequest"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "新建结果",
+            "description": "新建的主车 ID",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GeneralResponse"
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
                 }
               }
             }
@@ -4335,6 +4331,172 @@
           }
         }
       },
+      "CLIVehicleAssetPageInput": { "type": "integer", "minimum": 1, "default": 1, "description": "本地分页页码，从 1 开始，默认 1。" },
+      "CLIVehicleAssetPageSizeInput": { "type": "integer", "minimum": 1, "default": 10, "description": "本地分页大小，默认与 Web 一致，每页 10 条。" },
+      "CLIVehicleAssetKeyword": { "type": "string", "description": "在本地按 ID 或名称做不区分大小写的子串匹配，字段由 keywordField 选择。" },
+      "CLIVehicleAssetKeywordField": { "type": "string", "enum": ["id", "name"], "default": "id", "description": "关键词匹配字段：默认 id，也可指定 name。" },
+      "CLIVehicleModelAssetList": {
+        "type": "object",
+        "title": "主车模型资源列表",
+        "description": "主车资源库的模型资产，不是按模型创建的主车配置列表。",
+        "required": ["code", "data"], "additionalProperties": false,
+        "properties": {
+          "code": { "$ref": "#/components/schemas/CLIVehicleAssetCode" },
+          "data": {
+            "type": "object", "title": "分页数据", "description": "从当前项目可见资源中筛选后本地分页。",
+            "required": ["page", "pageSize", "total", "vehicleModel"], "additionalProperties": false,
+            "properties": {
+              "page": { "$ref": "#/components/schemas/CLIVehicleAssetPage" },
+              "pageSize": { "$ref": "#/components/schemas/CLIVehicleAssetPageSize" },
+              "total": { "$ref": "#/components/schemas/CLIVehicleAssetTotal" },
+              "vehicleModel": {
+                "type": "array", "title": "主车模型", "description": "当前页模型资源；未匹配时返回空数组。",
+                "items": { "$ref": "#/components/schemas/CLIVehicleModelAssetRow" }
+              }
+            }
+          }
+        }
+      },
+      "CLISensorAssetList": {
+        "type": "object",
+        "title": "主车传感器资源列表",
+        "description": "主车资源库的传感器预设，不是已安装到某辆主车上的实例。",
+        "required": ["code", "data"], "additionalProperties": false,
+        "properties": {
+          "code": { "$ref": "#/components/schemas/CLIVehicleAssetCode" },
+          "data": {
+            "type": "object", "title": "分页数据", "description": "从当前项目可见资源中筛选后本地分页。",
+            "required": ["page", "pageSize", "total", "sensor"], "additionalProperties": false,
+            "properties": {
+              "page": { "$ref": "#/components/schemas/CLIVehicleAssetPage" },
+              "pageSize": { "$ref": "#/components/schemas/CLIVehicleAssetPageSize" },
+              "total": { "$ref": "#/components/schemas/CLIVehicleAssetTotal" },
+              "sensor": {
+                "type": "array", "title": "主车传感器", "description": "当前页传感器预设；未匹配时返回空数组。",
+                "items": { "$ref": "#/components/schemas/CLISensorAssetRow" }
+              }
+            }
+          }
+        }
+      },
+      "CLIDynamicsAssetList": {
+        "type": "object",
+        "title": "主车动力学资源列表",
+        "description": "AssetServer 当前项目可见的动力学预设，不保证与某辆主车兼容。",
+        "required": ["code", "data"], "additionalProperties": false,
+        "properties": {
+          "code": { "$ref": "#/components/schemas/CLIVehicleAssetCode" },
+          "data": {
+            "type": "object", "title": "分页数据", "description": "从当前项目可见资源中筛选后本地分页。",
+            "required": ["page", "pageSize", "total", "dynamics"], "additionalProperties": false,
+            "properties": {
+              "page": { "$ref": "#/components/schemas/CLIVehicleAssetPage" },
+              "pageSize": { "$ref": "#/components/schemas/CLIVehicleAssetPageSize" },
+              "total": { "$ref": "#/components/schemas/CLIVehicleAssetTotal" },
+              "dynamics": {
+                "type": "array", "title": "主车动力学", "description": "当前页动力学预设；未匹配时返回空数组。",
+                "items": { "$ref": "#/components/schemas/CLIDynamicsAssetRow" }
+              }
+            }
+          }
+        }
+      },
+      "CLIVehicleModelAssetRow": {
+        "type": "object", "title": "主车模型资源", "description": "主车模型的车型、外形尺寸和默认动力学摘要。",
+        "required": ["id", "name", "builtIn"], "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "title": "模型资源 ID", "description": "主车模型的唯一 ID；新建主车时作为 classId 传入。" },
+          "name": { "$ref": "#/components/schemas/CLIVehicleAssetName" },
+          "builtIn": { "$ref": "#/components/schemas/CLIVehicleAssetBuiltIn" },
+          "category": { "type": "string", "title": "资源分类", "description": "AssetServer 记录的模型分类代码，不是车型字段 vehicleType。" },
+          "vehicleType": { "$ref": "#/components/schemas/CLIVehicleAssetType" },
+          "dynamicsId": { "type": "string", "title": "默认动力学 ID", "description": "模型预设的默认动力学资源 ID，不是主车或模型 ID。" },
+          "thumbnail": { "type": "string", "title": "缩略图", "description": "主车模型的缩略图路径或 URL。" },
+          "dimensions": {
+            "type": "object", "title": "车辆尺寸", "description": "车辆外形尺寸，单位为米；Web 表格将其转换为毫米显示。",
+            "additionalProperties": false,
+            "properties": {
+              "length": { "type": "number", "title": "长度", "description": "车辆长度，单位米。" },
+              "width": { "type": "number", "title": "宽度", "description": "车辆宽度，单位米。" },
+              "height": { "type": "number", "title": "高度", "description": "车辆高度，单位米。" }
+            }
+          },
+          "notes": { "$ref": "#/components/schemas/CLIVehicleAssetNotes" },
+          "creatorId": { "$ref": "#/components/schemas/CLIVehicleAssetCreatorID" },
+          "createUsername": { "$ref": "#/components/schemas/CLIVehicleAssetCreatorName" },
+          "createTime": { "$ref": "#/components/schemas/CLIVehicleAssetCreated" },
+          "updateTime": { "$ref": "#/components/schemas/CLIVehicleAssetUpdated" }
+        }
+      },
+      "CLISensorAssetRow": {
+        "type": "object", "title": "传感器预设", "description": "传感器预设和 Web 列表中的按类型参数，不含完整配置。",
+        "required": ["id", "name", "category", "builtIn"], "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "title": "传感器预设 ID", "description": "传感器预设的唯一 ID，不是传感器实例 ID 或类型 classId。" },
+          "name": { "$ref": "#/components/schemas/CLIVehicleAssetName" },
+          "builtIn": { "$ref": "#/components/schemas/CLIVehicleAssetBuiltIn" },
+          "category": { "type": "string", "title": "传感器类型", "description": "主车资源库的传感器分类代码，如 camera、lidar 或 perfectsensor。" },
+          "classId": { "type": "string", "title": "传感器类 ID", "description": "传感器类或实现的标识，不是预设唯一 ID。" },
+          "targetSensorType": { "type": "string", "title": "目标级传感器类型", "description": "perfectsensor 分类的具体种类，例如 objectBasedCamera。" },
+          "vendor": { "type": "string", "title": "厂商", "description": "预设记录或传感器参数中的厂商名称。" },
+          "frequency": { "type": "number", "title": "频率", "description": "传感器输出频率，单位 Hz。" },
+          "detectionRange": { "type": "number", "title": "探测距离", "description": "预设的探测距离，单位米。" },
+          "resolution": {
+            "type": "object", "title": "相机分辨率", "description": "相机的横向和纵向像素数。",
+            "required": ["width", "height"], "additionalProperties": false,
+            "properties": {
+              "width": { "type": "number", "title": "横向分辨率", "description": "图像宽度，单位像素。" },
+              "height": { "type": "number", "title": "纵向分辨率", "description": "图像高度，单位像素。" }
+            }
+          },
+          "horizontalFOV": { "type": "number", "title": "水平视场角", "description": "相机的水平视场角，单位度。" },
+          "channel": { "type": "number", "title": "通道数", "description": "激光雷达的通道数。" },
+          "transmitPower": { "type": "number", "title": "发射功率", "description": "OBU 的发射功率，单位 dBm。" },
+          "noiseFactor": { "type": "number", "title": "噪声系数", "description": "OBU 的噪声系数，单位 dB。" },
+          "angleResolution": {
+            "type": "object", "title": "角分辨率", "description": "物理超声波预设记录的横向与纵向角分辨参数，保留原始数值。",
+            "required": ["width", "height"], "additionalProperties": false,
+            "properties": {
+              "width": { "type": "number", "title": "横向角分辨参数", "description": "物理超声波预设的 resolutionWidth。" },
+              "height": { "type": "number", "title": "纵向角分辨参数", "description": "物理超声波预设的 resolutionHeight。" }
+            }
+          },
+          "notes": { "$ref": "#/components/schemas/CLIVehicleAssetNotes" },
+          "creatorId": { "$ref": "#/components/schemas/CLIVehicleAssetCreatorID" },
+          "createUsername": { "$ref": "#/components/schemas/CLIVehicleAssetCreatorName" },
+          "createTime": { "$ref": "#/components/schemas/CLIVehicleAssetCreated" },
+          "updateTime": { "$ref": "#/components/schemas/CLIVehicleAssetUpdated" }
+        }
+      },
+      "CLIDynamicsAssetRow": {
+        "type": "object", "title": "动力学预设", "description": "动力学预设的类型、适用车型与动力模式，不含运行参数。",
+        "required": ["id", "name", "builtIn"], "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "title": "动力学预设 ID", "description": "动力学资产的唯一 ID，不是动力学实现类型或主车 ID。" },
+          "name": { "$ref": "#/components/schemas/CLIVehicleAssetName" },
+          "builtIn": { "$ref": "#/components/schemas/CLIVehicleAssetBuiltIn" },
+          "type": { "type": "string", "title": "动力学实现类型", "description": "服务端动力学实现代码，例如 srvehicles；与适用车型不同。" },
+          "vehicleType": { "$ref": "#/components/schemas/CLIVehicleAssetType" },
+          "powertrain": { "type": "string", "title": "动力模式", "description": "变速传动配置的动力模式，如 ConventionalFuelCar、Electric 或 Hybrid。" },
+          "notes": { "$ref": "#/components/schemas/CLIVehicleAssetNotes" },
+          "creatorId": { "$ref": "#/components/schemas/CLIVehicleAssetCreatorID" },
+          "createUsername": { "$ref": "#/components/schemas/CLIVehicleAssetCreatorName" },
+          "createTime": { "$ref": "#/components/schemas/CLIVehicleAssetCreated" },
+          "updateTime": { "$ref": "#/components/schemas/CLIVehicleAssetUpdated" }
+        }
+      },
+      "CLIVehicleAssetCode": { "type": "integer", "enum": [0], "title": "结果码", "description": "0 表示查询成功。" },
+      "CLIVehicleAssetPage": { "type": "integer", "minimum": 1, "title": "页码", "description": "当前结果的页码，从 1 开始。" },
+      "CLIVehicleAssetPageSize": { "type": "integer", "minimum": 1, "title": "每页条数", "description": "请求的每页最大条数，不是本页实际条数。" },
+      "CLIVehicleAssetTotal": { "type": "integer", "minimum": 0, "title": "总数", "description": "本地筛选后的总资源数，不是本页条数。" },
+      "CLIVehicleAssetName": { "type": "string", "title": "资源名称", "description": "AssetServer 保存的资源名称，不用 ID 代替名称。" },
+      "CLIVehicleAssetBuiltIn": { "type": "boolean", "title": "是否内置", "description": "true 表示系统内置资源，列表中排序在自定义资源之前。" },
+      "CLIVehicleAssetType": { "type": "string", "title": "车型", "description": "模型或动力学预设的车型代码，例如 Car、Bus 或 Truck。" },
+      "CLIVehicleAssetNotes": { "type": "string", "title": "备注", "description": "资源备注，未设置时使用服务端参数中的说明文本。" },
+      "CLIVehicleAssetCreatorID": { "type": "string", "title": "创建者 ID", "description": "资源记录中的创建者用户 ID，不是显示名称。" },
+      "CLIVehicleAssetCreatorName": { "type": "string", "title": "创建者名称", "description": "后端保存的创建者名称，未提供时省略。" },
+      "CLIVehicleAssetCreated": { "type": "integer", "format": "int64", "title": "创建时间", "description": "资源创建时间，Unix 毫秒时间戳。" },
+      "CLIVehicleAssetUpdated": { "type": "integer", "format": "int64", "title": "更新时间", "description": "资源最后更新时间，Unix 毫秒时间戳。" },
       "AssetCreateRequest": {
         "type": "object",
         "properties": {
@@ -4631,6 +4793,109 @@
           "total"
         ],
         "additionalProperties": true
+      },
+      "CLIAlgorithmListResult": {
+        "type": "object",
+        "title": "CLI 算法资产列表",
+        "description": "与 Web 算法管理使用同一资产列表，不是算法容器镜像列表。",
+        "required": ["code", "data"],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "integer",
+            "enum": [0],
+            "title": "结果码",
+            "description": "0 表示查询成功。"
+          },
+          "data": {
+            "type": "object",
+            "title": "分页数据",
+            "description": "当前页算法和服务端返回的匹配总数。",
+            "required": ["page", "total", "algorithms"],
+            "additionalProperties": false,
+            "properties": {
+              "page": {
+                "type": "integer",
+                "title": "页码",
+                "description": "当前结果所在的页码，从 1 开始。"
+              },
+              "total": {
+                "type": "integer",
+                "title": "总数",
+                "description": "服务端返回的全部匹配算法资产数，不是本页条数。"
+              },
+              "algorithms": {
+                "type": "array",
+                "title": "算法列表",
+                "description": "按服务端顺序排列的当前页算法，包含内置算法；没有结果时返回空数组。",
+                "items": {
+                  "$ref": "#/components/schemas/CLIAlgorithmListItem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "CLIAlgorithmListItem": {
+        "type": "object",
+        "title": "算法列表项",
+        "description": "算法资产和当前启用版本的列表摘要，不包含算法运行参数。",
+        "required": ["id", "name", "builtIn"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "算法 ID",
+            "description": "算法资产的唯一标识，不是算法版本 ID 或镜像名称。"
+          },
+          "name": {
+            "type": "string",
+            "title": "名称",
+            "description": "算法资产在服务端记录的名称。"
+          },
+          "type": {
+            "type": "string",
+            "title": "类型",
+            "description": "算法资产类型：内置算法显示为 builtIn，本地算法为 client，云端算法为 cloud；其他类型保留服务端值。"
+          },
+          "contentType": {
+            "type": "string",
+            "title": "接入方式",
+            "description": "当前启用版本的接入方式，例如 Manual（手动）、SM（API）、LocalCall（脚本）或 Remote（Docker）。未配置时省略。"
+          },
+          "builtIn": {
+            "type": "boolean",
+            "title": "是否内置",
+            "description": "true 表示系统内置算法。"
+          },
+          "creatorId": {
+            "type": "string",
+            "title": "创建人 ID",
+            "description": "算法记录中的创建人用户 ID，不是 Web 另行查询的显示名称。"
+          },
+          "created": {
+            "type": "integer",
+            "format": "int64",
+            "title": "创建时间",
+            "description": "算法资产的创建时间，Unix 毫秒时间戳；服务端没有提供时省略。"
+          },
+          "lastModified": {
+            "type": "integer",
+            "format": "int64",
+            "title": "更新时间",
+            "description": "算法资产与当前启用版本更新时间中的较晚者，与 Web 列表一致。Unix 毫秒时间戳。"
+          },
+          "activatedId": {
+            "type": "string",
+            "title": "启用版本 ID",
+            "description": "算法当前启用的版本 ID，不是算法资产 ID。未配置时省略。"
+          },
+          "version": {
+            "type": "string",
+            "title": "最新版本",
+            "description": "Web 的最新版本列实际显示当前启用版本的版本号，并非按版本号计算最大值。未配置时省略。"
+          }
+        }
       },
       "AlgorithmCreateRequest": {
         "type": "object",
@@ -5014,30 +5279,157 @@
         ],
         "additionalProperties": true
       },
-      "VehicleCreateRequest": {
+      "CLIVehicleListResult": {
         "type": "object",
+        "title": "CLI 主车管理列表",
+        "description": "查询已配置的主车，只返回管理列表需要的摘要，不是主车模型资源列表。",
+        "required": ["code", "data"],
+        "additionalProperties": false,
         "properties": {
-          "name": {
-            "type": "string"
-          },
-          "classId": {
-            "type": "string"
-          },
-          "overwriteId": {
-            "type": "string"
-          },
-          "projectId": {
-            "type": "string"
+          "code": {
+            "type": "integer",
+            "enum": [0],
+            "title": "结果码",
+            "description": "0 表示查询成功。"
           },
           "data": {
-            "$ref": "#/components/schemas/Vehicle"
+            "type": "object",
+            "title": "分页数据",
+            "description": "当前页主车及服务端返回的匹配总数。",
+            "required": ["page", "total", "vehicles"],
+            "additionalProperties": false,
+            "properties": {
+              "page": {
+                "type": "integer",
+                "title": "页码",
+                "description": "当前结果所在的页码，从 1 开始。"
+              },
+              "total": {
+                "type": "integer",
+                "title": "总数",
+                "description": "服务端返回的全部匹配主车数，不是本页条数。"
+              },
+              "vehicles": {
+                "type": "array",
+                "title": "主车列表",
+                "description": "按服务端顺序排列的当前页主车，保留内置主车。没有结果时返回空数组。",
+                "items": {
+                  "$ref": "#/components/schemas/CLIVehicleListItem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "CLIVehicleListItem": {
+        "type": "object",
+        "title": "主车列表项",
+        "description": "一辆主车的列表摘要，不包含传感器、控制器、预设或动力学参数。",
+        "required": ["id", "name", "builtIn"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "主车 ID",
+            "description": "已配置主车的唯一标识，可传给主车编辑命令的 --vehicle-id，不是模型资源 ID。"
+          },
+          "name": {
+            "type": "string",
+            "title": "名称",
+            "description": "已配置主车的名称，不是车型名称；内置主车使用服务端记录的名称。"
+          },
+          "classId": {
+            "type": "string",
+            "title": "车型 ID",
+            "description": "主车引用的模型资源 ID，对应主车模型列表中的 id。"
+          },
+          "modelName": {
+            "type": "string",
+            "title": "车型名称",
+            "description": "按 classId 从模型资源查得的名称，未查到时省略，不以车型 ID 充当名称。"
+          },
+          "dynamics": {
+            "type": "object",
+            "title": "动力学",
+            "description": "主车当前配置的动力学摘要，没有配置时省略。",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "title": "动力学 ID",
+                "description": "主车当前配置引用的动力学资源 ID。"
+              },
+              "name": {
+                "type": "string",
+                "title": "动力学名称",
+                "description": "主车记录的动力学名称，不用 ID 充当名称。"
+              },
+              "type": {
+                "type": "string",
+                "title": "动力学类型",
+                "description": "动力学实现类型，例如 srvehicles、carsim 或 none，可对应 --dynamicsTypes 筛选。"
+              },
+              "available": {
+                "type": "string",
+                "title": "适用环境",
+                "description": "资源标注的适用环境，如 client（客户端）或 cloud（云端）。未标注时省略。"
+              }
+            }
+          },
+          "builtIn": {
+            "type": "boolean",
+            "title": "是否内置",
+            "description": "true 表示系统内置主车，Web 列表仍展示它，但不允许重命名或删除。"
+          },
+          "userId": {
+            "type": "string",
+            "title": "创建人 ID",
+            "description": "Web 用它查找创建人显示名的用户 ID，不是姓名。"
+          },
+          "createUsername": {
+            "type": "string",
+            "title": "创建人",
+            "description": "主车列表服务随记录提供的创建人名称；没有提供时省略。"
+          },
+          "createTime": {
+            "type": "integer",
+            "format": "int64",
+            "title": "创建时间",
+            "description": "主车的创建时间，Unix 毫秒时间戳。"
+          },
+          "updateTime": {
+            "type": "integer",
+            "format": "int64",
+            "title": "更新时间",
+            "description": "主车的最后更新时间，Unix 毫秒时间戳。"
+          },
+          "calibrationState": {
+            "type": "string",
+            "title": "动力学标定状态",
+            "description": "例如 loading（标定中）、success（成功）、failed（失败）、timeout（超时）或 refresh（需重新标定）。未记录时省略。"
+          }
+        }
+      },
+      "VehicleCreateFromModelRequest": {
+        "type": "object",
+        "description": "按模型新建主车，不接受覆盖 ID 或已有主车配置。",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "新主车名称；服务端会处理重名。",
+            "pattern": "\\S"
+          },
+          "classId": {
+            "type": "string",
+            "description": "主车模型资源 ID，不是已创建的主车 ID。",
+            "pattern": "\\S"
           }
         },
         "required": [
           "name",
           "classId"
         ],
-        "additionalProperties": true
+        "additionalProperties": false
       },
       "VehicleSaveRequest": {
         "type": "object",

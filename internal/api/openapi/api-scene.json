@@ -1632,6 +1632,194 @@
       }
     },
     "schemas": {
+      "CLIStaticSceneList": {
+        "type": "object",
+        "title": "静态场景资源列表",
+        "description": "Web 场景资源库的静态场景列表及当前页同步状态。",
+        "required": ["code", "data"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "$ref": "#/components/schemas/CLISceneListCode" },
+          "data": {
+            "type": "object", "title": "分页数据", "description": "服务端分页结果，保留原列表顺序。",
+            "required": ["page", "pageSize", "total", "list"], "additionalProperties": false,
+            "properties": {
+              "page": { "$ref": "#/components/schemas/CLIScenePage" },
+              "pageSize": { "$ref": "#/components/schemas/CLIScenePageSize" },
+              "total": { "$ref": "#/components/schemas/CLISceneTotal" },
+              "list": {
+                "type": "array", "title": "静态场景", "description": "当前页静态场景资产；没有结果时为空数组。",
+                "items": { "$ref": "#/components/schemas/CLIStaticSceneRow" }
+              }
+            }
+          }
+        }
+      },
+      "CLIModelAssetList": {
+        "type": "object",
+        "title": "场景模型资源列表",
+        "description": "Web 场景资源库的场景模型列表，不是主车模型列表。",
+        "required": ["code", "data"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "$ref": "#/components/schemas/CLISceneListCode" },
+          "data": {
+            "type": "object", "title": "分页数据", "description": "服务端分页结果，保留原列表顺序。",
+            "required": ["page", "pageSize", "total", "list"], "additionalProperties": false,
+            "properties": {
+              "page": { "$ref": "#/components/schemas/CLIScenePage" },
+              "pageSize": { "$ref": "#/components/schemas/CLIScenePageSize" },
+              "total": { "$ref": "#/components/schemas/CLISceneTotal" },
+              "list": {
+                "type": "array", "title": "场景模型", "description": "当前页场景模型资产；没有结果时为空数组。",
+                "items": { "$ref": "#/components/schemas/CLIModelAssetRow" }
+              }
+            }
+          }
+        }
+      },
+      "CLIReplayAssetList": {
+        "type": "object",
+        "title": "回放资源列表",
+        "description": "Web 场景资源库的 LogReplay 回放数据包列表。",
+        "required": ["code", "data"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "$ref": "#/components/schemas/CLISceneListCode" },
+          "data": {
+            "type": "object", "title": "分页数据", "description": "服务端分页结果，保留原列表顺序。",
+            "required": ["page", "pageSize", "total", "list"], "additionalProperties": false,
+            "properties": {
+              "page": { "$ref": "#/components/schemas/CLIScenePage" },
+              "pageSize": { "$ref": "#/components/schemas/CLIScenePageSize" },
+              "total": { "$ref": "#/components/schemas/CLISceneTotal" },
+              "list": {
+                "type": "array", "title": "回放资源", "description": "当前页回放数据包；没有结果时为空数组。",
+                "items": { "$ref": "#/components/schemas/CLIReplayAssetRow" }
+              }
+            }
+          }
+        }
+      },
+      "CLIStaticSceneRow": {
+        "type": "object", "title": "静态场景", "description": "静态场景资产及其列表摘要。",
+        "required": ["id", "name"], "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/components/schemas/CLISceneID" },
+          "name": { "$ref": "#/components/schemas/CLISceneName" },
+          "assetType": { "type": "string", "title": "资产类型", "description": "静态场景的资产类型，如 3dgs；也是同步路径的首段。" },
+          "format": { "$ref": "#/components/schemas/CLISceneFormat" },
+          "status": { "$ref": "#/components/schemas/CLISceneReleaseStatus" },
+          "sync": { "$ref": "#/components/schemas/CLISceneSyncSnapshot" },
+          "thumbnailUrl": { "$ref": "#/components/schemas/CLISceneThumbnail" },
+          "tags": { "$ref": "#/components/schemas/CLISceneTags" },
+          "fileSize": { "$ref": "#/components/schemas/CLISceneFileSize" },
+          "collectPlatform": { "$ref": "#/components/schemas/CLISceneCollectPlatform" },
+          "gaussianPoints": { "type": "number", "title": "高斯点数", "description": "3DGS 重建结果的高斯点数量，未提供时省略。" },
+          "psnr": { "$ref": "#/components/schemas/CLIScenePSNR" },
+          "ssim": { "$ref": "#/components/schemas/CLISceneSSIM" },
+          "lpips": { "$ref": "#/components/schemas/CLISceneLPIPS" },
+          "remark": { "$ref": "#/components/schemas/CLISceneRemark" },
+          "creator": { "$ref": "#/components/schemas/CLISceneCreator" },
+          "createTime": { "$ref": "#/components/schemas/CLISceneCreated" },
+          "updateTime": { "$ref": "#/components/schemas/CLISceneUpdated" }
+        }
+      },
+      "CLIModelAssetRow": {
+        "type": "object", "title": "场景模型", "description": "场景模型资产及其几何、分类和质量信息。",
+        "required": ["id", "name"], "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/components/schemas/CLISceneID" },
+          "name": { "$ref": "#/components/schemas/CLISceneName" },
+          "format": { "$ref": "#/components/schemas/CLISceneFormat" },
+          "status": { "$ref": "#/components/schemas/CLISceneReleaseStatus" },
+          "sync": { "$ref": "#/components/schemas/CLISceneSyncSnapshot" },
+          "thumbnailUrl": { "$ref": "#/components/schemas/CLISceneThumbnail" },
+          "tags": { "$ref": "#/components/schemas/CLISceneTags" },
+          "fileSize": { "$ref": "#/components/schemas/CLISceneFileSize" },
+          "modelType": { "type": "string", "title": "模型类型", "description": "服务端记录的模型技术类型，与物体类别 type 不同。" },
+          "type": { "type": "string", "title": "物体类别", "description": "Web 模型表格的类别，例如 Car 或 Truck。" },
+          "semanticType": { "type": "string", "title": "语义类别", "description": "模型的细分语义标识，和物体大类分开。" },
+          "color": { "type": "string", "title": "颜色", "description": "模型记录的颜色字段。" },
+          "sourceType": { "type": "string", "title": "来源方式", "description": "资产的生成方式，例如采集生成、手动创建或导入；保留服务端值。" },
+          "geometrySize": {
+            "type": "object", "title": "几何尺寸", "description": "列表中的长、宽、高及原单位；Web 在未指定单位时按米展示。",
+            "additionalProperties": false,
+            "properties": {
+              "unit": { "type": "string", "title": "单位", "description": "服务端记录的尺寸单位。" },
+              "length": { "type": "number", "title": "长度", "description": "模型长度，单位见 unit。" },
+              "width": { "type": "number", "title": "宽度", "description": "模型宽度，单位见 unit。" },
+              "height": { "type": "number", "title": "高度", "description": "模型高度，单位见 unit。" }
+            }
+          },
+          "psnr": { "$ref": "#/components/schemas/CLIScenePSNR" },
+          "ssim": { "$ref": "#/components/schemas/CLISceneSSIM" },
+          "lpips": { "$ref": "#/components/schemas/CLISceneLPIPS" },
+          "remark": { "$ref": "#/components/schemas/CLISceneRemark" },
+          "creator": { "$ref": "#/components/schemas/CLISceneCreator" },
+          "createTime": { "$ref": "#/components/schemas/CLISceneCreated" },
+          "updateTime": { "$ref": "#/components/schemas/CLISceneUpdated" }
+        }
+      },
+      "CLIReplayAssetRow": {
+        "type": "object", "title": "回放资源", "description": "回放数据包及其格式、大小和来源。",
+        "required": ["id", "name"], "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/components/schemas/CLISceneID" },
+          "name": { "$ref": "#/components/schemas/CLISceneName" },
+          "format": { "type": "string", "title": "回放格式", "description": "数据包格式代码，如 ros1、ros2 或 mcap；用于构建同步路径。" },
+          "status": { "$ref": "#/components/schemas/CLISceneReleaseStatus" },
+          "sync": { "$ref": "#/components/schemas/CLISceneSyncSnapshot" },
+          "thumbnailUrl": { "$ref": "#/components/schemas/CLISceneThumbnail" },
+          "tags": { "$ref": "#/components/schemas/CLISceneTags" },
+          "fileSize": { "$ref": "#/components/schemas/CLISceneFileSize" },
+          "folderSize": { "type": "integer", "format": "int64", "title": "目录大小", "description": "回放资产目录大小，单位字节，不是数据包文件大小。" },
+          "collectPlatform": { "$ref": "#/components/schemas/CLISceneCollectPlatform" },
+          "rawId": { "type": "string", "title": "来源 ID", "description": "回放资产关联的原始数据 ID，不是回放资产 ID。" },
+          "rawDataName": { "type": "string", "title": "来源名称", "description": "回放资产关联的原始数据名称。" },
+          "taskId": { "type": "string", "title": "来源任务 ID", "description": "生成该回放资产的来源任务 ID，非当前仿真任务。" },
+          "remark": { "$ref": "#/components/schemas/CLISceneRemark" },
+          "creator": { "$ref": "#/components/schemas/CLISceneCreator" },
+          "createTime": { "$ref": "#/components/schemas/CLISceneCreated" },
+          "updateTime": { "$ref": "#/components/schemas/CLISceneUpdated" }
+        }
+      },
+      "CLISceneListCode": { "type": "integer", "enum": [0], "title": "结果码", "description": "0 表示查询成功。" },
+      "CLIScenePage": { "type": "integer", "minimum": 1, "title": "页码", "description": "服务端返回的当前页码，从 1 开始。" },
+      "CLIScenePageSize": { "type": "integer", "minimum": 1, "title": "每页条数", "description": "服务端返回的分页大小，不是本页实际条数。" },
+      "CLISceneTotal": { "type": "integer", "minimum": 0, "title": "总数", "description": "服务端匹配的总条数，不是本页条数。" },
+      "CLISceneID": { "type": "string", "title": "资产 ID", "description": "资产的唯一标识；后端的整数 ID 也以字符串返回。" },
+      "CLISceneName": { "type": "string", "title": "资产名称", "description": "服务端记录的资产名称，不用 ID 代替名称。" },
+      "CLISceneFormat": { "type": "string", "title": "格式", "description": "资源的文件格式，保留服务端代码。" },
+      "CLISceneReleaseStatus": { "type": "string", "title": "发布状态", "description": "资源的可用状态，如 available；不是文件同步状态。" },
+      "CLISceneThumbnail": { "type": "string", "title": "缩略图", "description": "服务端记录的缩略图路径或 URL，未提供时省略。" },
+      "CLISceneTags": {
+        "type": "array", "title": "标签", "description": "资产关联的标签标识列表。",
+        "items": { "type": "string", "title": "标签标识", "description": "服务端保存的标签 ID。" }
+      },
+      "CLISceneFileSize": { "type": "integer", "format": "int64", "title": "文件大小", "description": "资产文件大小，单位字节。" },
+      "CLISceneCollectPlatform": { "type": "string", "title": "采集平台", "description": "记录该资产来源的采集平台代码。" },
+      "CLIScenePSNR": { "type": "number", "title": "PSNR", "description": "评估重建图像的峰值信噪比，单位 dB。" },
+      "CLISceneSSIM": { "type": "number", "title": "SSIM", "description": "评估重建图像与参考图像的结构相似性指标。" },
+      "CLISceneLPIPS": { "type": "number", "title": "LPIPS", "description": "评估重建图像与参考图像的感知距离指标。" },
+      "CLISceneRemark": { "type": "string", "title": "备注", "description": "资产记录中的备注文本。" },
+      "CLISceneCreator": { "type": "string", "title": "创建者 ID", "description": "资产记录保存的创建者标识，不是 Web 另行解析的显示名称。" },
+      "CLISceneCreated": { "type": "integer", "format": "int64", "title": "创建时间", "description": "资产创建时间，Unix 毫秒时间戳。" },
+      "CLISceneUpdated": { "type": "integer", "format": "int64", "title": "更新时间", "description": "资产最后更新时间，Unix 毫秒时间戳。" },
+      "CLISceneSyncSnapshot": {
+        "type": "object", "title": "同步状态", "description": "当前 TaskServer 批量查询的文件同步快照；缺少有效同步路径时不返回。",
+        "required": ["path", "status", "percentage"], "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string", "title": "同步路径", "description": "TaskServer 使用的资源相对路径，可用于单路径状态查询。" },
+          "status": {
+            "type": "string", "title": "同步结果",
+            "enum": ["not_synced", "waiting", "syncing", "verifying", "synced", "failed"],
+            "description": "依次表示未同步、等待同步、同步中、校验中、已同步、同步失败。"
+          },
+          "percentage": { "type": "number", "minimum": 0, "maximum": 100, "title": "同步进度", "description": "0 到 100 的进度百分数；100 不代表已通过校验。" },
+          "failureReason": { "type": "string", "title": "失败原因", "description": "TaskServer 返回的错误或校验失败原因，未提供时省略。" }
+        }
+      },
       "SceneAssetItem": {
         "type": "object",
         "description": "场景资产。",

@@ -1,0 +1,6 @@
+{
+  "controller": "scene-assets",
+  "methods": [
+    { "command": "batch-query", "requiresAuth": true, "openapi": { "file": "api-scene.json", "method": "POST", "path": "/scene-assets/batch-query", "jsonBody": true } }
+  ]
+}

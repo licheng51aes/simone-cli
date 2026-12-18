@@ -578,7 +578,7 @@
             "in": "query",
             "name": "finished",
             "required": false,
-            "description": "是否只查询已完成任务",
+            "description": "true 查询已完成的任务组；false 查询测试中的任务组。",
             "schema": {
               "type": "string"
             }
@@ -587,7 +587,7 @@
             "in": "query",
             "name": "page",
             "required": false,
-            "description": "页码",
+            "description": "任务组页码，从 0 开始。",
             "schema": {
               "type": "string"
             }
@@ -605,7 +605,7 @@
             "in": "query",
             "name": "own",
             "required": false,
-            "description": "是否仅查询当前用户任务",
+            "description": "true 只查询当前用户的任务；false 查询项目内有权限查看的任务。",
             "schema": {
               "type": "string"
             }
@@ -614,7 +614,7 @@
             "in": "query",
             "name": "expandedIds",
             "required": false,
-            "description": "需要展开的任务ID列表",
+            "description": "要展开的任务组 ID，使用逗号分隔。省略或传 all 不展开任务组。",
             "schema": {
               "type": "string"
             }
@@ -623,7 +623,7 @@
             "in": "query",
             "name": "type",
             "required": false,
-            "description": "类型",
+            "description": "仿真任务类型，使用逗号分隔：worldsim、logsim、logreplay。",
             "schema": {
               "type": "string"
             }
@@ -24609,7 +24609,7 @@
             "in": "query",
             "name": "page",
             "required": false,
-            "description": "页码",
+            "description": "测试计划页码，从 1 开始。",
             "schema": {
               "type": "string"
             }
@@ -24627,7 +24627,7 @@
             "in": "query",
             "name": "options",
             "required": false,
-            "description": "过滤选项",
+            "description": "筛选 JSON 对象，支持 search、categoryList、types、vehicleIds、algorithms、triggerTypes 和 notifications。CLI 也接受已进行 URI 编码的 JSON 对象。",
             "schema": {
               "type": "string"
             }
@@ -27302,6 +27302,233 @@
     "requestBodies": {},
     "responses": {},
     "schemas": {
+      "CliTaskManagementList": {
+        "type": "object",
+        "title": "任务管理列表结果",
+        "description": "任务管理表格的分页快照，包含任务组与指定展开的子任务。",
+        "required": ["code", "data"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "integer", "enum": [0], "title": "结果码", "description": "0 表示查询成功。" },
+          "data": {
+            "type": "object",
+            "title": "任务管理分页数据",
+            "description": "以任务组为单位分页，包含展开后的子任务行。",
+            "required": ["page", "pageSize", "total", "list"],
+            "additionalProperties": false,
+            "properties": {
+              "page": { "type": "integer", "title": "当前页", "description": "服务端返回的任务组页码，从 0 开始。" },
+              "pageSize": { "type": "integer", "title": "每页任务组数", "description": "每页任务组数量，不限制展开的子任务行数。" },
+              "total": { "type": "integer", "title": "任务组总数", "description": "服务端按当前筛选条件统计的任务组总数，不含子任务。" },
+              "list": {
+                "type": "array",
+                "title": "任务列表",
+                "description": "按服务端顺序返回任务组与展开的子任务，使用 parentId 区分。",
+                "items": { "$ref": "#/components/schemas/CliTaskManagementRow" }
+              }
+            }
+          }
+        }
+      },
+      "CliTaskManagementRow": {
+        "type": "object",
+        "title": "任务管理行",
+        "description": "一行任务组或子任务。缺少详情、字段不适用或数据未提供时省略相应字段。",
+        "required": ["id", "parentId"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "title": "ID", "description": "任务组 ID 或子任务 ID，由 parentId 区分。" },
+          "parentId": { "type": "string", "nullable": true, "title": "所属任务组 ID", "description": "任务组为 null；子任务为所属任务组的 ID。" },
+          "loading": { "type": "boolean", "title": "详情未取得", "description": "为 true 表示服务端返回子任务占位行，二次查询未返回该子任务；不是运行状态。" },
+          "name": { "type": "string", "title": "任务名称", "description": "任务组的名称，或子任务运行的用例名称。" },
+          "type": { "type": "string", "title": "仿真任务类型", "description": "仿真类型，例如 worldsim、logsim 或 logreplay。" },
+          "userId": { "type": "string", "title": "创建人 ID", "description": "创建任务组或子任务的用户 ID。" },
+          "userName": { "type": "string", "title": "创建人", "description": "可查到的创建人显示名称；查不到时只保留 userId。" },
+          "state": { "type": "string", "title": "运行状态", "description": "任务组状态或子任务生命周期状态，例如 pending、started、ended、asset_sync_failed。" },
+          "hasFinished": { "type": "boolean", "title": "任务组是否完成", "description": "服务端判定该任务组是否已结束。" },
+          "queuePosition": { "type": "integer", "title": "排队位置", "description": "运行队列接口返回的当前任务组排队位置，仅排队且有队列记录时返回。" },
+          "caseId": { "type": "string", "title": "用例 ID", "description": "子任务实际执行的用例 ID。" },
+          "taskIds": {
+            "type": "array",
+            "title": "子任务 ID 列表",
+            "description": "服务端为该任务组返回的子任务 ID，可用于查询子任务详情。",
+            "items": { "type": "string", "title": "子任务 ID", "description": "任务组中的一个子任务 ID。" }
+          },
+          "finishNumber": { "type": "integer", "title": "完成用例数", "description": "任务组已经完成的用例数量，可与 totalNumber 一起计算运行进度。" },
+          "passNumber": { "type": "integer", "title": "通过用例数", "description": "任务组中通过判定的用例数量。" },
+          "totalNumber": { "type": "integer", "title": "总用例数", "description": "任务组内用于计算运行进度和通过率的用例总数。" },
+          "passRate": { "type": "number", "title": "通过率", "description": "通过用例数除以总用例数乘 100，保留两位小数；总用例数为 0 时不返回。" },
+          "pass": { "type": "boolean", "title": "子任务是否通过", "description": "子任务的判定结果；未判定时不返回。" },
+          "abortState": { "type": "string", "title": "中止状态", "description": "子任务的中止原因代码。" },
+          "exceptionState": { "type": "string", "title": "异常状态", "description": "子任务的异常原因代码。" },
+          "evaluationReportStatus": { "type": "string", "title": "评估报告状态", "description": "任务组或子任务的评估报告生成状态；未提供时省略。" },
+          "startTime": { "type": "integer", "title": "开始时间", "description": "运行起始时间，Unix 毫秒时间戳。" },
+          "endTime": { "type": "integer", "title": "结束时间", "description": "Unix 毫秒时间戳。子任务结束后优先使用开始时间加仿真记录时长，否则使用任务更新时间。" },
+          "duration": { "type": "integer", "title": "时长", "description": "可确定开始和结束时间时的时长，单位为毫秒。" },
+          "created": { "type": "integer", "title": "创建时间", "description": "任务组或子任务的创建时间，Unix 毫秒时间戳。" },
+          "lastModified": { "type": "integer", "title": "更新时间", "description": "任务组或子任务最后更新的时间，Unix 毫秒时间戳。" },
+          "testPlanId": { "type": "string", "title": "测试计划 ID", "description": "产生此任务组的测试计划 ID。" },
+          "testPlanName": { "type": "string", "title": "测试计划名称", "description": "任务组关联的测试计划名称。" },
+          "testType": { "type": "string", "title": "测试类型 ID", "description": "关联计划使用的项目测试类型 ID，不是仿真任务类型。" },
+          "testTypeName": { "type": "string", "title": "测试类型", "description": "当前服务配置中该测试类型的显示名称。" },
+          "vehicles": {
+            "type": "array",
+            "title": "主车列表",
+            "description": "子任务中的主车，优先使用运行时指定的主车；回放任务没有主车。",
+            "items": { "$ref": "#/components/schemas/CliTestListVehicle" }
+          },
+          "algorithms": {
+            "type": "array",
+            "title": "算法列表",
+            "description": "子任务实际运行的算法和控制器信息；回放任务没有算法。",
+            "items": { "$ref": "#/components/schemas/CliTestListAlgorithm" }
+          },
+          "tags": {
+            "type": "array",
+            "title": "用例标签",
+            "description": "子任务所执行的用例的标签。",
+            "items": { "type": "string", "title": "标签", "description": "一个用例标签。" }
+          }
+        }
+      },
+      "CliTestPlanList": {
+        "type": "object",
+        "title": "测试计划列表结果",
+        "description": "测试计划表格的分页快照，能查询到的关联对象同时提供名称。",
+        "required": ["code", "data"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "integer", "enum": [0], "title": "结果码", "description": "0 表示查询成功。" },
+          "data": {
+            "type": "object",
+            "title": "测试计划分页数据",
+            "description": "当前页的计划行及其分页信息。",
+            "required": ["page", "pageSize", "total", "list"],
+            "additionalProperties": false,
+            "properties": {
+              "page": { "type": "integer", "title": "当前页", "description": "计划页码，从 1 开始；服务端未回传时使用请求页码。" },
+              "pageSize": { "type": "integer", "title": "每页计划数", "description": "请求的每页计划数量。" },
+              "total": { "type": "integer", "title": "计划总数", "description": "服务端返回的符合查询条件的测试计划总数。" },
+              "list": {
+                "type": "array",
+                "title": "测试计划列表",
+                "description": "按服务端顺序返回当前页的测试计划。",
+                "items": { "$ref": "#/components/schemas/CliTestPlanRow" }
+              }
+            }
+          }
+        }
+      },
+      "CliTestPlanRow": {
+        "type": "object",
+        "title": "测试计划行",
+        "description": "测试计划表格中的业务字段。计划 ID 可用于关联任务，不代表运行会话 ID。",
+        "required": ["id", "name", "categories", "caseSuites", "vehicles", "algorithms"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "title": "计划 ID", "description": "测试计划的唯一 ID，不是任务或任务组 ID。" },
+          "name": { "type": "string", "title": "计划名称", "description": "测试计划的显示名称。" },
+          "type": { "type": "string", "title": "测试类型 ID", "description": "测试类型的配置 ID，仅用于标识和筛选。" },
+          "typeName": { "type": "string", "title": "测试类型", "description": "当前服务配置中该类型的名称，例如回归测试。" },
+          "category": { "type": "string", "title": "仿真任务类型", "description": "计划执行的仿真类型，例如 worldsim、logsim 或 logreplay。" },
+          "categories": {
+            "type": "array",
+            "title": "用例目录",
+            "description": "计划选择的用例目录。变更或删除后无法查询名称时仍保留 ID。",
+            "items": { "$ref": "#/components/schemas/CliTestPlanCaseSource" }
+          },
+          "caseSuites": {
+            "type": "array",
+            "title": "用例集",
+            "description": "计划选择的用例集。变更或删除后无法查询名称时仍保留 ID。",
+            "items": { "$ref": "#/components/schemas/CliTestPlanCaseSource" }
+          },
+          "vehicles": {
+            "type": "array",
+            "title": "主车列表",
+            "description": "计划配置的主车实例。没有主车或为 logreplay 时返回空数组。",
+            "items": { "$ref": "#/components/schemas/CliTestListVehicle" }
+          },
+          "algorithms": {
+            "type": "array",
+            "title": "算法列表",
+            "description": "计划配置的算法及其版本。没有配置或为 logreplay 时返回空数组。",
+            "items": { "$ref": "#/components/schemas/CliTestListAlgorithm" }
+          },
+          "userId": { "type": "string", "title": "创建人 ID", "description": "创建测试计划的用户 ID。" },
+          "userName": { "type": "string", "title": "创建人", "description": "可查到的创建人显示名称；查不到时只保留 userId。" },
+          "created": { "type": "integer", "title": "创建时间", "description": "计划创建的 Unix 毫秒时间戳。" },
+          "lastModified": { "type": "integer", "title": "更新时间", "description": "计划最后更新的 Unix 毫秒时间戳。" },
+          "triggerType": { "type": "string", "title": "触发方式", "description": "manual 手动、timed 定时、conditional 关联计划或 algorithm 算法版本触发。" },
+          "trigger": {
+            "type": "object",
+            "title": "触发条件",
+            "description": "按触发方式返回定时配置或关联计划的条件。",
+            "additionalProperties": false,
+            "properties": {
+              "type": { "type": "string", "title": "定时周期", "description": "daily 每天、weekly 每周、monthly 每月。" },
+              "at": { "type": "string", "title": "执行时间", "description": "TaskServer 使用的 24 小时制定时执行时间。" },
+              "day": { "type": "integer", "title": "星期", "description": "每周的执行日，0 表示星期日，1 至 6 表示星期一至星期六。" },
+              "date": { "type": "integer", "title": "日期", "description": "每月的执行日期。" },
+              "testPlanId": { "type": "string", "title": "前置计划 ID", "description": "触发此计划的前置测试计划 ID。" },
+              "testPlanName": { "type": "string", "title": "前置计划名称", "description": "可查到的前置测试计划名称。" },
+              "condition": { "type": "string", "title": "前置计划条件", "description": "any 不限结果、passed 通过、failed 未通过。" }
+            }
+          },
+          "notification": {
+            "type": "object",
+            "title": "结果通知",
+            "description": "计划执行结果的通知方式和触发条件。",
+            "required": ["type"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "type": "string", "title": "通知类型", "description": "none 不通知，dingtalk 发送钉钉通知。" },
+              "condition": { "type": "string", "title": "通知触发条件", "description": "any 不限结果、passed 通过、failed 未通过。" },
+              "groupId": { "type": "string", "title": "通知群组 ID", "description": "配置中选定的通知群组 ID。" },
+              "groupName": { "type": "string", "title": "通知群组名称", "description": "计划配置中保存的通知群组名称。" }
+            }
+          }
+        }
+      },
+      "CliTestPlanCaseSource": {
+        "type": "object",
+        "title": "用例来源",
+        "description": "计划选择的用例目录或用例集。",
+        "required": ["id"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "title": "来源 ID", "description": "用例目录 ID 或用例集 ID。" },
+          "name": { "type": "string", "title": "来源名称", "description": "可查到的目录或用例集名称，非 ID。" },
+          "path": { "type": "string", "title": "来源路径", "description": "包括用例分组或用例集分组的层级路径；祖先目录缺失时不返回。" }
+        }
+      },
+      "CliTestListVehicle": {
+        "type": "object",
+        "title": "主车",
+        "description": "任务或计划所用的一个主车实例。",
+        "required": ["id"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "title": "主车 ID", "description": "实际使用的主车定义 ID，不是用例中的主车实例 ID。" },
+          "name": { "type": "string", "title": "主车名称", "description": "可查询到或输入配置中保存的真实主车名称。" },
+          "instanceId": { "type": "string", "title": "主车实例 ID", "description": "区分同一用例或计划中的主车实例，可关联算法。" }
+        }
+      },
+      "CliTestListAlgorithm": {
+        "type": "object",
+        "title": "算法",
+        "description": "任务使用的算法或测试计划配置的算法版本。",
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "title": "算法资产 ID", "description": "算法管理中的资产 ID，不是镜像或控制器 ID。" },
+          "name": { "type": "string", "title": "算法名称", "description": "可查询到的资产名称，或任务执行时记录的算法名称。" },
+          "versionId": { "type": "string", "title": "版本 ID", "description": "实际使用或配置指定的算法版本 ID；未指定时省略。" },
+          "version": { "type": "string", "title": "版本号", "description": "计划配置保存的版本号；没有指定版本时省略。" },
+          "vehicleInstanceId": { "type": "string", "title": "关联主车实例 ID", "description": "算法应用到的主车实例，对应 vehicles[].instanceId。" },
+          "controllerId": { "type": "string", "title": "控制器 ID", "description": "任务执行时关联的控制器 ID。" },
+          "controllerName": { "type": "string", "title": "控制器名称", "description": "任务执行时记录的控制器名称。" }
+        }
+      },
       "UiActionRequest": {
         "properties": {
           "action": {
@@ -27320,13 +27547,29 @@
         "type": "object",
         "additionalProperties": true
       },
+      "UiEditorTargetStatus": {
+        "type": "string",
+        "enum": [
+          "no-editor-target",
+          "multiple-editor-targets",
+          "editor-target-unconfirmed"
+        ]
+      },
       "UiActionResult": {
         "properties": {
           "status": {
-            "type": "string",
-            "enum": [
-              "completed",
-              "no-online-page"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UiEditorTargetStatus"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "completed",
+                  "no-online-page",
+                  "selection-required"
+                ]
+              }
             ]
           },
           "requestId": {
@@ -27347,6 +27590,17 @@
           "unconfirmed": {
             "type": "number",
             "format": "double"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/UiActionData"
+            },
+            "type": "array",
+            "description": "One entry per successful page that returned data. Boolean-only acknowledgements have no entry."
+          },
+          "selection": {
+            "$ref": "#/components/schemas/UiActionData",
+            "description": "One targeted page responded but has not executed the action."
           }
         },
         "required": [
@@ -27359,6 +27613,11 @@
         ],
         "type": "object",
         "additionalProperties": true
+      },
+      "UiActionData": {
+        "properties": {},
+        "type": "object",
+        "additionalProperties": {}
       },
       "UiActionParams": {
         "description": "Optional action parameters; defaults to an empty object.",

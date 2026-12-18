@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"reflect"
+	"regexp"
 	"sort"
 	"unicode/utf8"
 )
@@ -137,6 +138,15 @@ func validateNode(location string, node Node, value any) error {
 		if node.MaxLength != nil && length > *node.MaxLength {
 			return fmt.Errorf("%s is too long", location)
 		}
+		if node.Pattern != nil {
+			matches, err := regexp.MatchString(*node.Pattern, v)
+			if err != nil {
+				return fmt.Errorf("%s has an unsupported pattern: %w", location, err)
+			}
+			if !matches {
+				return fmt.Errorf("%s does not match the required pattern", location)
+			}
+		}
 	case json.Number:
 		number := numericValue(v)
 		if number == nil {
@@ -146,6 +156,12 @@ func validateNode(location string, node Node, value any) error {
 			minimum := numericValue(*node.Minimum)
 			if minimum == nil || number.Cmp(minimum) < 0 {
 				return fmt.Errorf("%s is below its minimum", location)
+			}
+		}
+		if node.ExclusiveMinimum != nil {
+			minimum := numericValue(*node.ExclusiveMinimum)
+			if minimum == nil || number.Cmp(minimum) <= 0 {
+				return fmt.Errorf("%s must be greater than %s", location, node.ExclusiveMinimum)
 			}
 		}
 		if node.Maximum != nil {
